@@ -1,0 +1,4 @@
+# CPython 3.13 on Linux x86_64. Run from the project root.
+# Development and runtime: pip install -r requirements.txt
+# Keep the two local framework wheels referenced by the lock file in place.
+-r requirements/airline-agent.lock
