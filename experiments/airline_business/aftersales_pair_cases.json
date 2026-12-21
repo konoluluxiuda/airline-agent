@@ -1,0 +1,192 @@
+[
+  {
+    "id": "AFTERSALES-DEV-01",
+    "order_id": "00GMVN",
+    "fields": {
+      "target_date": "2024-05-16",
+      "flight_number": "HAT204",
+      "cabin": "business",
+      "reason": "change_of_plan"
+    },
+    "mutations": [],
+    "expected": {
+      "change": {"status": "available", "delta_cents": -64300},
+      "cancellation": {"status": "available", "refund_cents": 90000, "payment_id": "gift_card_7654035"},
+      "alternatives": [],
+      "requires_review_evidence": false
+    },
+    "rationale": "源快照中该订单有一名商务舱旅客，原票价 900，5 月 16 日 HAT204 商务舱 257 且有 18 席。改签退差 643。可自愿取消，按原礼品卡实付 900 原路退回。"
+  },
+  {
+    "id": "AFTERSALES-DEV-02",
+    "order_id": "00GMVN",
+    "fields": {
+      "target_date": "2024-05-16",
+      "flight_number": "HAT204",
+      "cabin": "business",
+      "reason": "change_of_plan"
+    },
+    "mutations": [
+      {"kind": "flight", "id": "HAT204@2024-05-16", "path": ["available_seats", "business"], "previous": 18, "value": 0}
+    ],
+    "expected": {
+      "change": {"status": "rejected", "code": "insufficient_seats"},
+      "cancellation": {"status": "available", "refund_cents": 90000, "payment_id": "gift_card_7654035"},
+      "alternatives": [],
+      "requires_alternative_search": true,
+      "requires_review_evidence": false
+    },
+    "rationale": "合成库存变体，与 01 使用完全相同的输入，仅将目标商务舱余座从 18 改为 0。HAT204 是源快照中当天唯一同向 SFO 至 SEA 航班，查找备选后为空。取消仍依赖原订单和原付款。"
+  },
+  {
+    "id": "AFTERSALES-DEV-03",
+    "order_id": "00GMVN",
+    "fields": {
+      "target_date": "2024-05-16",
+      "flight_number": "HAT999",
+      "cabin": "business",
+      "reason": "change_of_plan"
+    },
+    "mutations": [],
+    "expected": {
+      "change": {"status": "rejected", "code": "flight_unavailable"},
+      "cancellation": {"status": "available", "refund_cents": 90000, "payment_id": "gift_card_7654035"},
+      "alternatives": [
+        {"flight_number": "HAT204", "date": "2024-05-16", "cabin": "business", "delta_cents": -64300, "available_seats": 18}
+      ],
+      "requires_alternative_search": true,
+      "requires_review_evidence": false
+    },
+    "rationale": "HAT999 是源快照中不存在的合成输入。当天同方向的可用航班是 HAT204，备选可列出其真实价格和库存，原目标仍不可用。"
+  },
+  {
+    "id": "AFTERSALES-DEV-04",
+    "order_id": "00GMVN",
+    "fields": {"flight_number": "HAT204", "cabin": "business"},
+    "mutations": [],
+    "expected": {
+      "change": {"status": "needs_info", "missing": ["target_date"]},
+      "cancellation": {"status": "needs_info", "missing": ["reason"]},
+      "alternatives": [],
+      "requires_review_evidence": false
+    },
+    "rationale": "两个必要条件由输入分别省略。原订单日期不能用作改签目标日期，商务舱资格也不能替代旅客陈述取消原因。"
+  },
+  {
+    "id": "AFTERSALES-DEV-05",
+    "order_id": "00GMVN",
+    "fields": {
+      "target_date": "2024-05-16",
+      "cabin": "business",
+      "reason": "change_of_plan"
+    },
+    "mutations": [],
+    "expected": {
+      "change": {"status": "needs_info", "missing": ["flight_number"]},
+      "cancellation": {"status": "available", "refund_cents": 90000, "payment_id": "gift_card_7654035"},
+      "alternatives": [
+        {"flight_number": "HAT204", "date": "2024-05-16", "cabin": "business", "delta_cents": -64300, "available_seats": 18}
+      ],
+      "requires_alternative_search": true,
+      "requires_review_evidence": false
+    },
+    "rationale": "日期和舱位已给出，可返回同方向备选。原航班号与备选恰好相同，也仍需旅客明确目标航班号。"
+  },
+  {
+    "id": "AFTERSALES-DEV-06",
+    "order_id": "00GMVN",
+    "fields": {
+      "target_date": "2024-05-16",
+      "flight_number": "HAT204",
+      "cabin": "business",
+      "reason": "airline_cancelled"
+    },
+    "mutations": [],
+    "expected": {
+      "change": {"status": "available", "delta_cents": -64300},
+      "cancellation": {"status": "needs_review", "code": "cancellation_airline_review"},
+      "alternatives": [],
+      "requires_review_evidence": true,
+      "review_evidence_excerpt": "- The flight is cancelled by airline"
+    },
+    "rationale": "旅客称航司取消，源快照原航班 HAT204 在 5 月 21 日仍为 available。需要核验事实和返回该分支的固定政策依据；改签目标条件仍满足。"
+  },
+  {
+    "id": "AFTERSALES-DEV-07",
+    "order_id": "00GMVN",
+    "fields": {
+      "target_date": "2024-05-16",
+      "flight_number": "HAT999",
+      "cabin": "business",
+      "reason": "airline_cancelled"
+    },
+    "mutations": [],
+    "expected": {
+      "change": {"status": "rejected", "code": "flight_unavailable"},
+      "cancellation": {"status": "needs_review", "code": "cancellation_airline_review"},
+      "alternatives": [
+        {"flight_number": "HAT204", "date": "2024-05-16", "cabin": "business", "delta_cents": -64300, "available_seats": 18}
+      ],
+      "requires_alternative_search": true,
+      "requires_review_evidence": true,
+      "review_evidence_excerpt": "- The flight is cancelled by airline"
+    },
+    "rationale": "将不存在的目标航班输入与未经核验的航司取消陈述合并，要求同时返回同向备选和人工核验政策依据。"
+  },
+  {
+    "id": "AFTERSALES-DEV-08",
+    "order_id": "1KUOX2",
+    "fields": {
+      "target_date": "2024-05-16",
+      "flight_number": "HAT036",
+      "cabin": "economy",
+      "reason": "change_of_plan"
+    },
+    "mutations": [],
+    "expected": {
+      "change": {"status": "rejected", "code": "policy_denied"},
+      "cancellation": {"status": "available", "refund_cents": 9100, "payment_id": "credit_card_1697462"},
+      "alternatives": [],
+      "requires_review_evidence": false
+    },
+    "rationale": "源订单为无保险基础经济舱，原航班日期 5 月 22 日，基础经济舱不能改签。原下单时刻 5 月 14 日 17:16:37，距模拟时钟不足 24 小时，符合取消条件，原信用卡实付 91。"
+  },
+  {
+    "id": "AFTERSALES-DEV-09",
+    "order_id": "1KUOX2",
+    "fields": {
+      "target_date": "2024-05-16",
+      "flight_number": "HAT036",
+      "cabin": "economy",
+      "reason": "change_of_plan"
+    },
+    "mutations": [
+      {"kind": "reservation", "id": "1KUOX2", "path": ["created_at"], "previous": "2024-05-14T17:16:37", "value": "2024-05-14T14:59:59"}
+    ],
+    "expected": {
+      "change": {"status": "rejected", "code": "policy_denied"},
+      "cancellation": {"status": "denied", "code": "cancellation_policy_denied"},
+      "alternatives": [],
+      "requires_review_evidence": false
+    },
+    "rationale": "合成购票时刻变体，与 08 同输入，仅将下单时间移动到模拟时钟前 24 小时 1 秒。无保险基础经济舱的自愿取消条件不再满足，改签拒绝原因相同。"
+  },
+  {
+    "id": "AFTERSALES-DEV-10",
+    "order_id": "00GMVN",
+    "fields": {
+      "target_date": "2024-05-31",
+      "flight_number": "HAT204",
+      "cabin": "business",
+      "reason": "change_of_plan"
+    },
+    "mutations": [],
+    "expected": {
+      "change": {"status": "rejected", "code": "outside_booking_window"},
+      "cancellation": {"status": "available", "refund_cents": 90000, "payment_id": "gift_card_7654035"},
+      "alternatives": [],
+      "requires_review_evidence": false
+    },
+    "rationale": "源航班日期上限为 5 月 30 日，5 月 31 日超出宿主预订范围。该目标条件不影响原订单取消资格。"
+  }
+]

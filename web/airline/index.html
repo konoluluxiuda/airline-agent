@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>航空客票变更工作台</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div><p class="eyebrow">航空服务 · 本地模拟</p><h1>客票变更工作台</h1><p>核对行程与差额，确认后交由授权人员办理。</p></div>
+    <span class="badge">独立航空实例</span>
+  </header>
+  <main>
+    <section class="panel auth-panel" aria-labelledby="identity-title">
+      <h2 id="identity-title">连接身份</h2>
+      <form id="loginForm"><fieldset id="authControls">
+        <label for="token">本实例访问令牌</label>
+        <div class="inline"><input id="token" type="password" autocomplete="off" spellcheck="false" required placeholder="由本地部署提供"><button type="submit">连接</button><button id="logout" type="button" class="secondary">退出</button></div>
+      </fieldset></form>
+      <p id="identity" class="muted">尚未连接。令牌只保存在当前页面内存，刷新后需重新连接。</p>
+    </section>
+
+    <p id="notice" role="status" aria-live="polite">请先连接旅客或办理人员身份。</p>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="traveler-title">
+        <div class="section-head"><h2 id="traveler-title">1 · 本人订单与目标</h2><span id="requestState" class="pill">尚无申请</span></div>
+        <fieldset id="travelerControls" disabled>
+          <div class="inline"><label for="reservationSelect" class="grow">本人订单<select id="reservationSelect"><option value="">请选择订单</option></select></label><button id="loadOrders" type="button" class="secondary">刷新订单</button></div>
+          <div id="reservationDetails" class="summary muted">选择订单后查看原行程。</div>
+          <label for="requestText">变更需求<textarea id="requestText" rows="3" maxlength="12000" placeholder="例如：更换出发日期，保持起终点与乘客不变。"></textarea></label>
+          <button id="createRequest" type="button">建立改签申请</button>
+          <p id="requestInfo" class="mono small">尚未建立申请</p>
+          <label for="supplementText">补充条件<textarea id="supplementText" rows="2" maxlength="12000" placeholder="补充会形成新修订，原方案需要重新核对。"></textarea></label>
+          <button id="supplement" type="button" class="secondary">保存补充</button>
+
+          <div class="form-grid">
+            <label for="targetDate">目标日期<input id="targetDate" type="date"></label>
+            <label for="targetCabin">目标舱位<select id="targetCabin"><option value="economy">经济舱</option><option value="business">商务舱</option></select></label>
+          </div>
+          <p class="muted small">日期按该模拟场景查询。未选日期可先查看缺少的条件。</p>
+          <button id="searchFlights" type="button">查询可用航班</button>
+          <div id="flightResults" class="candidates muted">尚未查询。</div>
+          <label for="paymentId">本人已登记付款方式 ID<input id="paymentId" type="text" maxlength="128" list="paymentOptions" autocomplete="off" placeholder="选择登记方式，或填写已知 ID"><datalist id="paymentOptions"></datalist></label>
+          <p id="paymentHint" class="muted small">服务端将核对登记归属；信用卡不在本页显示余额。</p>
+          <button id="createQuote" type="button">核算变更方案</button>
+        </fieldset>
+      </section>
+
+      <section class="panel" aria-labelledby="quote-title">
+        <div class="section-head"><h2 id="quote-title">2 · 方案、确认与办理</h2><span id="quoteState" class="pill">尚无方案</span></div>
+        <fieldset id="lookupControls" disabled>
+          <label for="lookupQuoteId">方案 ID</label><div class="inline"><input id="lookupQuoteId" type="text" maxlength="128" autocomplete="off" placeholder="从旅客方案卡取得"><button id="loadQuote" type="button" class="secondary">读取方案</button></div>
+          <div class="inline"><label for="lookupRequestId" class="grow">申请 ID<input id="lookupRequestId" type="text" maxlength="128" autocomplete="off" placeholder="恢复申请与当前方案"></label><button id="loadRequest" type="button" class="secondary">恢复申请</button></div>
+        </fieldset>
+        <div id="quoteDetails" class="quote-empty">方案将在这里显示。报价本身不会更改订单。</div>
+        <fieldset id="ownerControls" disabled>
+          <label class="check"><input id="ownerConsent" type="checkbox">我已核对当前方案的行程、模拟差额和付款方式，确认此方案。</label>
+          <button id="confirmQuote" type="button">旅客明确确认方案</button>
+        </fieldset>
+        <fieldset id="operatorControls" disabled>
+          <label class="check"><input id="operatorConsent" type="checkbox">我以授权办理人员身份提交这份已由旅客确认的方案。</label>
+          <button id="submitQuote" type="button">办理人员提交</button>
+        </fieldset>
+        <fieldset id="receiptControls" disabled><button id="checkReceipt" type="button" class="secondary">核对办理结果</button></fieldset>
+        <div id="receiptDetails" class="receipt" aria-live="polite">暂无办理凭据。提交响应未知时，先核对结果。</div>
+      </section>
+    </div>
+
+    <section class="panel agent-panel" aria-labelledby="agent-title">
+      <div class="section-head"><h2 id="agent-title">替身 Agent 工程验证</h2><span id="agentState" class="pill">尚未核对能力</span></div>
+      <p id="agentDisclosure" class="agent-disclosure">连接身份后可查看本实例的改签模式。</p>
+      <p id="agentCapability" class="muted small">连接后读取本实例能力；未启用时仍可使用原人工流程。</p>
+      <details id="agentFixtureHelp" class="agent-help"><summary>替身输入与补充方式</summary>
+        <p>替身只解析已保存需求中的显式字段，并消费真实工具反馈；这不代表自然语言理解。例：<code id="agentExample">改到 2024-05-16，HAT008，economy，gift_card_1617909</code>。该示例仅适用于对应本人订单，其他订单请使用其真实候选和登记方式。</p>
+        <p id="agentRagHint" hidden>本实例先将已保存需求原文用于英文政策检索。完整流程演示请使用示例中的英文关键词；纯中文没有翻译或语义映射，空结果会请求补充。页面不会自动改写需求。</p>
+        <p>缺少日期、航班候选或付款方式时会请求补充。请在上方填写并“保存补充”，形成新修订后再手动启动；申请累计预算不会重置。只改日期、舱位或付款输入框不会更新已保存需求。</p>
+      </details>
+      <details id="agentDeepseekHelp" class="agent-help" hidden><summary>真实模型与宿主办理边界</summary>
+        <p>本实例配置 DeepSeek · deepseek-flash。只有部署明确启用真实调用后，旅客才能为当前已保存申请手动启动；模型调用可能计费。页面加载、状态恢复与手工政策查询不会启动模型。</p>
+        <p>模型只能使用受限查询和报价工具，不能确认或办理。请核对实际方案与引用；真实模型已接入不等于其正确性已经验收。缺少条件时，请在上方“保存补充”后启动新修订，累计预算不会重置。</p>
+      </details>
+      <div id="agentFinancialUsage" class="agent-financial small" hidden></div>
+      <fieldset id="agentControls" disabled>
+        <div class="agent-actions"><button id="startAgent" type="button">手动启动替身 Agent</button><button id="findAgent" type="button" class="secondary">按当前申请查询运行</button><button id="cancelAgent" type="button" class="secondary" disabled>取消当前运行</button></div>
+        <label for="lookupAgentRunId">运行 ID</label>
+        <div class="inline"><input id="lookupAgentRunId" type="text" maxlength="128" autocomplete="off" placeholder="读取已保存运行，不重新调用 Agent"><button id="loadAgentRun" type="button" class="secondary">按 ID 恢复</button></div>
+      </fieldset>
+      <p id="agentNotice" class="small" role="status" aria-live="polite">仅旅客可为当前已保存申请显式启动。页面加载和状态查询不会启动运行。</p>
+      <p class="small muted">本次启动标识：<span id="agentStartKey" class="mono">尚未分配</span>。响应未知时先按申请或运行 ID 查询，页面不会自动重发写请求。</p>
+      <div id="agentSummary" class="agent-summary muted">尚无运行。</div>
+      <div id="agentBudget" class="agent-budget"></div>
+      <div id="agentPolicyEvidence" class="evidence-list"></div>
+      <div class="agent-trace-grid"><div><h3>持久事件</h3><div id="agentEvents" class="agent-trace muted">尚无事件。</div></div><div><h3>调用记录</h3><div id="agentDispatches" class="agent-trace muted">尚无调用。</div></div></div>
+    </section>
+
+    <section class="panel policy-panel">
+      <div class="section-head"><h2>政策依据</h2><button id="loadPolicy" type="button" class="secondary" disabled>查看本实例固定政策</button></div>
+      <p class="muted small">这里的规则用于公开模拟环境。实时订单与价格由业务服务核对，引用文字不会授权提交。</p>
+      <div id="policyDetails" class="evidence-list"></div>
+      <div id="policyRagPanel" class="policy-rag-panel" hidden>
+        <h3>手工政策检索与原文回读</h3>
+        <p class="small muted">仅查询当前本人申请修订的固定模拟政策。这里的按钮由宿主直接查询索引，不启动 Agent 或模型，也不办理交易。</p>
+        <fieldset id="policyQueryControls" disabled>
+          <label for="policyQuery">政策问题或原文关键词<textarea id="policyQuery" rows="2" maxlength="2048" placeholder="例如 basic economy flight change"></textarea></label>
+          <button id="searchPolicy" type="button" class="secondary">手工检索政策（最多 3 个片段）</button>
+          <label for="policyEvidenceId">本修订已返回的依据 ID</label>
+          <div class="inline"><input id="policyEvidenceId" type="text" maxlength="256" autocomplete="off" list="policyEvidenceOptions" placeholder="选择已返回的子片段或父章"><datalist id="policyEvidenceOptions"></datalist><button id="readPolicy" type="button" class="secondary">回读已见原文</button></div>
+        </fieldset>
+        <p id="policyQueryNotice" class="small" role="status" aria-live="polite">请先建立或恢复本人申请，再显式查询。</p>
+        <p class="small muted">中文仅按连续字面词匹配；没有中文分词、翻译、同义词或语义检索。混合英文出现命中，不代表中文条件已被理解。空命中不能证明政策没有这条规则。</p>
+        <div id="policySearchResults" class="evidence-list"></div>
+        <div id="policyReadResult" class="evidence-list"></div>
+      </div>
+    </section>
+  </main>
+  <footer id="runtimeFooter">订单与付款均为本地模拟。</footer>
+</body>
+</html>

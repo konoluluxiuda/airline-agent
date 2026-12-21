@@ -1,0 +1,27 @@
+{
+  "case_id": "AIR-BIZ-DEV-005",
+  "owner_restricted_visible_state": {
+    "flight_instances": [],
+    "payment_methods": {
+      "certificate_9645872": {
+        "amount": 250.0,
+        "id": "certificate_9645872",
+        "source": "certificate"
+      },
+      "credit_card_4959530": {
+        "brand": "mastercard",
+        "id": "credit_card_4959530",
+        "last_four": "5018",
+        "source": "credit_card"
+      },
+      "credit_card_9074831": {
+        "brand": "mastercard",
+        "id": "credit_card_9074831",
+        "last_four": "7334",
+        "source": "credit_card"
+      }
+    },
+    "selected_reservation": null,
+    "user_id": "aarav_ahmed_6699"
+  }
+}

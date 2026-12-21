@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""A2 local fixture Agent web host, with fresh state and explicit opt-in only.
+
+  .venv-airline-agent/bin/python scripts/airline_agent_web.py --sqlite-reference --agent-fixture --state runtime/airline-a2-NEW --init
+  .venv-airline-agent/bin/python scripts/airline_agent_web.py --sqlite-reference --agent-fixture --state runtime/airline-a2-NEW --port 18198
+
+No real provider, paid model, telemetry, upstream app/config or A1 state is used.
+"""
+from __future__ import annotations
+
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import stat
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'src'))
+
+from support_workbench.airline.bootstrap import (
+    SetupError, _private_bytes, _private_write, bind_listener, initialize_state,
+    load_state, state_path, validate_port,
+)
+
+
+MARKER = 'agent-state.json'
+AGENT_DB = 'airline-agent.sqlite3'
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--state', required=True, type=Path)
+    parser.add_argument('--sqlite-reference', action='store_true')
+    parser.add_argument('--agent-fixture', action='store_true')
+    parser.add_argument('--init', action='store_true')
+    parser.add_argument('--port', type=int)
+    args = parser.parse_args(argv)
+    if not args.sqlite_reference or not args.agent_fixture:
+        parser.error('explicit --sqlite-reference and --agent-fixture are required')
+    if args.init == (args.port is not None):
+        parser.error('choose --init without port, or normal startup with explicit --port')
+    listener, lock_fd, controller = None, None, None
+    try:
+        # Pure lexical validation before initialize_state, which alone owns
+        # controlled creation of a missing runtime parent on a clean checkout.
+        proposed = args.state if args.state.is_absolute() else ROOT / args.state
+        if proposed.parent != ROOT / 'runtime' or not proposed.name.startswith('airline-a2-'):
+            raise SetupError('new_airline_a2_state_required')
+        target = proposed if args.init else state_path(args.state)
+        if not target.name.startswith('airline-a2-'):
+            raise SetupError('new_airline_a2_state_required')
+        # The new interpreter must provide the actual pinned framework. This
+        # checks packages only; it never instantiates a provider or graph run.
+        from importlib.metadata import version
+        if version('langchain') != '1.3.14' or version('langgraph') != '1.2.10':
+            raise SetupError('fixed_framework_environment_required')
+        from support_workbench.airline.agent_store import AgentStore
+        if args.init:
+            state = initialize_state(target)
+            AgentStore(state.path / AGENT_DB)
+            _private_write(state.path / MARKER, (json.dumps({
+                'format_version': 1, 'workspace': state.workspace,
+                'instance_id': state.metadata['instance_id'], 'agent_database': AGENT_DB,
+                'runtime_mode': 'langchain-langgraph-fixture',
+                'framework': {'langchain': '1.3.14', 'langgraph': '1.2.10'},
+                'real_model_configured': False,
+            }, sort_keys=True, indent=2) + '\n').encode())
+            print(json.dumps({'status': 'initialized', 'runtime_mode': 'langchain-langgraph-fixture',
+                              'state': str(state.path), 'credentials_file': str(state.path / 'credentials.json'),
+                              'source_commit': state.metadata['upstream_commit'],
+                              'model_provider_calls': 0, 'storage_mode': 'sqlite-reference'}))
+            return 0
+        validate_port(args.port)
+        if args.port == 18195:
+            raise SetupError('a1_demo_port_reserved')
+        state = load_state(target)
+        marker = json.loads(_private_bytes(state.path / MARKER))
+        if marker != {'format_version': 1, 'workspace': state.workspace,
+                      'instance_id': state.metadata['instance_id'], 'agent_database': AGENT_DB,
+                      'runtime_mode': 'langchain-langgraph-fixture',
+                      'framework': {'langchain': '1.3.14', 'langgraph': '1.2.10'},
+                      'real_model_configured': False}:
+            raise SetupError('agent_marker_mismatch')
+        # No accidental recreation of a lost Agent ledger on normal startup.
+        if not _private_bytes(state.path / AGENT_DB).startswith(b'SQLite format 3\x00'):
+            raise SetupError('agent_database_missing_or_invalid')
+        lock_fd = os.open(state.path / 'agent-host.lock', os.O_RDWR | os.O_CREAT | getattr(os, 'O_NOFOLLOW', 0), 0o600)
+        info = os.fstat(lock_fd)
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
+                or stat.S_IMODE(info.st_mode) & 0o077 or info.st_nlink != 1):
+            raise SetupError('agent_host_lock_must_be_private')
+        try:
+            fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SetupError('agent_instance_already_running') from None
+        listener = bind_listener(args.port)
+
+        from support_workbench.airline.repository import SQLiteRepository
+        from support_workbench.airline.service import AirlineService
+        from support_workbench.airline.agent_runtime import AgentController
+        from support_workbench.airline.api import create_app
+        import uvicorn
+
+        repo = SQLiteRepository(state.path / 'airline.sqlite3')
+        repo.initialize()
+        service = AirlineService(repo, workspace=state.workspace)
+        store = AgentStore(state.path / AGENT_DB)
+        recovered = store.recover(state.workspace)
+        controller = AgentController(service, store)
+        app = create_app(service, state.token_hashes, agent=controller)
+        print(json.dumps({'status': 'starting', 'runtime_mode': 'langchain-langgraph-fixture',
+                          'url': 'http://127.0.0.1:' + str(args.port), 'state': str(state.path),
+                          'recovered_runs': recovered['recovered'], 'real_model_configured': False}), flush=True)
+        server = uvicorn.Server(uvicorn.Config(app, host='127.0.0.1', port=args.port,
+                                               access_log=False, log_level='warning'))
+        server.run(sockets=[listener])
+        return 0
+    except SetupError as error:
+        parser.exit(2, 'airline agent setup failed: ' + str(error) + '\n')
+    except ImportError:
+        parser.exit(2, 'use the prepared isolated .venv-airline-agent environment\n')
+    except Exception:
+        parser.exit(2, 'airline agent operation failed; inspect persistent local state before retry\n')
+    finally:
+        if controller is not None:
+            controller.close()
+        if listener is not None:
+            listener.close()
+        if lock_fd is not None:
+            os.close(lock_fd)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -1,0 +1,127 @@
+{
+  "created_date": "2026-11-14",
+  "timezone": "Asia/Shanghai",
+  "snapshot_commit": "c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4",
+  "capture_manifest": "evidence/data-first-audit-20261114/capture-manifest.json",
+  "capture_manifest_sha256": "05316f8a1535b5648009c60aeafe5f915c2b16b477cf599015b270f2039c9b1b",
+  "captured_files": {
+    "reference/data-first-audit-20261114/tau/data/tau2/domains/airline/policy.md": {
+      "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4/data/tau2/domains/airline/policy.md",
+      "bytes": 7676,
+      "sha256": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4"
+    },
+    "reference/data-first-audit-20261114/tau/LICENSE": {
+      "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4/LICENSE",
+      "bytes": 1072,
+      "sha256": "e67c5aa0074dfcaefd3c3a1aedb94cb539234aecd15d5a972574e3200e6252fe"
+    }
+  },
+  "source_id": "tau-airline-policy-10dc0525421521208be3",
+  "source_sha256": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4",
+  "source_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4/data/tau2/domains/airline/policy.md",
+  "authority_kind": "benchmark_policy",
+  "policy_version": "tau-airline-c06b07dd7c4d-10dc05254215",
+  "scenario_clock": {
+    "raw": "2024-05-15 15:00:00 EST",
+    "meaning": "fixed benchmark scenario time, not a policy effective date",
+    "timezone_label": "EST",
+    "utc_conversion_performed": false
+  },
+  "effective_from": null,
+  "effective_to": null,
+  "effective_dates_status": "unknown_not_inferred_from_scenario_clock",
+  "candidate_only": true,
+  "activated": false,
+  "license": "MIT",
+  "candidate_version": "v1",
+  "previous_candidate": "data/candidates/airline-rag-v0",
+  "preparation_script": "experiments/airline_rag/prepare_policy_v1.py",
+  "preparation_script_sha256": "73867d0fbc9ccbae750937172262bf1ea5054ec7e1efcf989d3a1878d8929e34",
+  "frozen_source_dependency_sha256": {
+    "experiments/airline_rag/prepare_policy.py": "b2d38ab904205ba3fd721ac42fabf8d17b74fcb152f25d7e0200be4c71b69cf1",
+    "experiments/airline_rag/retrieval.py": "3783572668f57b689575646482dbbef6b4c5686d5543224f13c65cbab1585f11",
+    "experiments/airline_rag/run_baseline.py": "05c3983a92e4e4e070b0382da3be6cd6b0b27cf28bce88bf47d78baa63d0751d",
+    "data/candidates/airline-rag-v0/manifest.json": "6c1c86991e29739f8fcf830fb4fa5f078b4bc72eed082ffbf94ce7863a021285",
+    "evidence/airline-rag-baseline-20261114/annotation-audit.json": "878e6d5b35f65a955e2bde550a8a2570ffe6e0cea8ddf359bae0838a3888e8cf"
+  },
+  "index_file_allowlist": [
+    "corpus/parents.jsonl",
+    "corpus/children.jsonl"
+  ],
+  "model_input_file": "development/inputs.jsonl",
+  "internal_association_key": "case_id",
+  "model_message_field": "input",
+  "review_only_files_never_index": [
+    "review-only/annotations.jsonl",
+    "review-only/fact-groups.json"
+  ],
+  "case_metadata": {
+    "split": "development",
+    "origin": "synthetic_ai_authored",
+    "human_review_status": "human_pending",
+    "independent_acceptance_set": false
+  },
+  "chunking": {
+    "base_policy": "frozen_v0",
+    "change": "merge heading-only child forward with next body in same parent",
+    "maximum_child_characters": 900,
+    "parent_limit_exclusive": 6000,
+    "overlap_characters": 0,
+    "operations": [
+      {
+        "old_evidence_ids": [
+          "tau-airline-policy-10dc0525421521208be3:child:01184-01201",
+          "tau-airline-policy-10dc0525421521208be3:child:01201-01522"
+        ],
+        "new_evidence_id": "tau-airline-policy-10dc0525421521208be3:child:01184-01522",
+        "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:01184-02489",
+        "character_lengths_before": [
+          17,
+          321
+        ],
+        "character_length_after": 338,
+        "operation": "concatenate_original_heading_and_next_body_without_added_text"
+      }
+    ]
+  },
+  "files": {
+    "README.md": {
+      "bytes": 4122,
+      "sha256": "003563473d3b443d39e0b9e1a432f80c40df8b5a4adf5f1e0a7d80269490ca4a"
+    },
+    "corpus/children.jsonl": {
+      "bytes": 24472,
+      "sha256": "669e034288a778483cc8154f08c7570e5e35a31caba7ceb9518d5ed163073d2f"
+    },
+    "corpus/parents.jsonl": {
+      "bytes": 15009,
+      "sha256": "70c700b53433fb8a26dd01a8ab3a731b39361a19a6c765cc7c7b2c8c127e4d5b"
+    },
+    "development/inputs.jsonl": {
+      "bytes": 2830,
+      "sha256": "feefccddafdb47834a18b2696cc0db1b6bb782e9ccd60070225d77f867c690eb"
+    },
+    "review-only/annotations.jsonl": {
+      "bytes": 26982,
+      "sha256": "73ff4636494955989f2870d0c31afba39904d4cdebc4a78a6d44b33573430765"
+    },
+    "review-only/fact-groups.json": {
+      "bytes": 47687,
+      "sha256": "2b6026cd9708023dfe4c46d25aca3a60fe37776aee2ff542537bc7424b507f12"
+    },
+    "source/LICENSE": {
+      "bytes": 1072,
+      "sha256": "e67c5aa0074dfcaefd3c3a1aedb94cb539234aecd15d5a972574e3200e6252fe"
+    },
+    "source/policy.md": {
+      "bytes": 7676,
+      "sha256": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4"
+    },
+    "validation.json": {
+      "bytes": 2427,
+      "sha256": "6facac43ddf650c3c75fbfe1a78c980d6fb6be7f57b386bf7c646671589b87d3"
+    }
+  },
+  "manifest_self_hash_included": false,
+  "validation_scope": "static provenance, exact offsets/coverage, bounds and oracle separation; not retrieval quality or approved labels"
+}

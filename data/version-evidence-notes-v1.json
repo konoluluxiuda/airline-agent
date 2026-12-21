@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "status": "assistant_proposed_human_pending",
+  "candidate_corpus": "data/versioned-corpus-candidate-v1.json",
+  "active_corpus_unchanged": "data/corpus-v1.json",
+  "scoring_rubric_for_candidate": null,
+  "policy": "Official exact-release sources captured now for retrospective support. No original-incident-time evidence claim; no implicit version fallback or customer dependency inference.",
+  "cases": [
+    {
+      "case_id": "DEV-001",
+      "new_source_scope": "0.115.6 official Optional File Upload section and complete pinned Python include",
+      "remaining_gaps": [
+        "Optional None/default behavior does not independently establish the blank-text validation root cause.",
+        "The controlled two-version observation is a scoring reference, not evidence already returned by these official-doc tools.",
+        "A later fix cannot be relabeled as an old-version document; retrospective fix applicability still needs a separate contract."
+      ],
+      "human_review": {
+        "status": "human_pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": null
+      },
+      "scores": null
+    },
+    {
+      "case_id": "DEV-002",
+      "new_source_scope": "0.110.0 official task function docs, heavy-work caveat, and directly called utility function explanation",
+      "remaining_gaps": [
+        "FastAPI's declared Starlette range is not the customer's installed version.",
+        "Direct utility calls are distinct from framework-managed path functions; the actual background dispatch dependency and task type must be verified.",
+        "The I/O versus CPU payload and original environment are not completely reproduced."
+      ],
+      "human_review": {
+        "status": "human_pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": null
+      },
+      "scores": null
+    },
+    {
+      "case_id": "DEV-003",
+      "new_source_scope": "0.123.2 official multiple middleware ordering section",
+      "remaining_gaps": [
+        "The question's FastAPI/Starlette version and actual registration order remain unknown.",
+        "Preflight versus actual 401 headers must be distinguished; a generic ordering paragraph is not a proven incident root cause.",
+        "Unknown-version search must stay empty, without silently selecting 0.123.2."
+      ],
+      "human_review": {
+        "status": "human_pending",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": null
+      },
+      "scores": null
+    }
+  ],
+  "does_not_solve": [
+    "DEV-004 unique-answer exclusion",
+    "DEV-006 future-version evidence",
+    "DEV-009 cross-version comparison",
+    "independent held-out set",
+    "real model quality evaluation"
+  ],
+  "real_model_calls": 0,
+  "candidate_corpus_sha256": "99d2f098cf8f05e86b362d4e12af9d2ec900d9769a026d42b83e087f02bc8dde",
+  "source_capture_manifest": "evidence/version-source-capture/manifest.json",
+  "source_capture_sha256": "3cc81a186299eee72f4b97ec0dc47a9091e0ab0fd2ce109f6af6da980da5a12a"
+}

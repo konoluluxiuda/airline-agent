@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="技术支持工作台：查阅证据，补充上下文，审核并确认内部工单。">
+  <title>Support Desk · 技术支持工作台</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">跳转到主内容</a>
+  <section id="login-view" class="login-view">
+    <div class="login-story">
+      <div class="brand"><span class="brand-mark">S</span><span>Support Desk<small>技术支持工作台</small></span></div>
+      <div class="story-content"><p class="eyebrow">从问题到有据可查的处理建议</p><h1>让每一次支持，<br>都有清晰的来路。</h1><p>补足上下文，查阅版本对应的资料，<br>在人工确认后留下可追踪的工单。</p><div class="story-steps"><span>01 · 理解问题</span><span>02 · 核对证据</span><span>03 · 审核交付</span></div></div>
+      <p class="login-foot">独立本地工作区 / FastAPI 资料领域</p>
+    </div>
+    <div class="login-panel"><form id="login-form" class="login-card">
+      <p class="eyebrow">WORKSPACE ACCESS</p><h2>进入工作台</h2><p class="muted">使用管理员提供的访问令牌登录。权限由工作区成员角色决定。</p>
+      <label for="access-token">访问令牌</label><input id="access-token" type="password" autocomplete="off" required placeholder="粘贴本地访问令牌">
+      <p id="login-error" class="error" role="alert"></p><button id="login-button" class="primary wide" type="submit">进入工作区 <span aria-hidden="true">→</span></button>
+      <p class="login-note">令牌仅保留在当前标签页会话；退出后清除。</p>
+    </form></div>
+  </section>
+
+  <div id="app-view" class="shell" hidden>
+    <aside class="rail" aria-label="工作区导航">
+      <div class="brand"><span class="brand-mark">S</span><span>Support Desk<small>技术支持工作台</small></span></div>
+      <div class="rail-label">工作空间</div><div id="workspace-name" class="workspace-name"></div>
+      <button id="inbox-nav" class="rail-nav nav-active"><span aria-hidden="true">▤</span> 支持请求 <span id="request-count" class="nav-count">0</span></button>
+      <button id="library-nav" class="rail-nav" hidden>▧ 资料管理</button>
+      <div class="rail-bottom"><div class="source-card"><span class="live-dot"></span> 本地资料库<strong>FastAPI</strong><span>引用对应版本，保留处理记录</span></div><div class="identity"><span class="avatar" aria-hidden="true">人</span><div><strong id="user-role"></strong><small id="user-name"></small></div></div><button id="logout" class="rail-logout">退出工作区 ↗</button></div>
+    </aside>
+
+    <main id="main" class="main" tabindex="-1">
+      <header class="topbar"><div><span id="page-crumb" class="breadcrumb">工作空间 / 支持请求</span><h1 id="page-title">支持请求 <span class="title-dot"></span></h1></div><div class="top-actions"><button id="compact-logout" class="compact-logout text-button">退出工作区</button><span id="mode-label" class="mode-label"></span><button id="new-request" class="primary">＋ 新建请求</button></div></header>
+      <div id="mode-note" class="mode-note"></div>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div id="page-switch" class="page-switch" hidden><button id="requests-tab" class="secondary">支持请求</button><button id="library-tab" class="secondary">资料管理</button></div>
+      <section id="library-view" hidden aria-labelledby="library-heading">
+        <div class="library-heading"><div><p class="eyebrow">KNOWLEDGE LIBRARY</p><h2 id="library-heading">让资料与软件版本一起更新</h2><p class="muted">这里管理工作区新导入的资料。新修订就绪前，原可见资料继续可用。</p></div><button id="library-refresh" class="secondary">刷新资料 ↻</button></div>
+        <div id="library-notice" class="notice" role="status" aria-live="polite" hidden></div>
+        <div class="library-layout">
+          <aside class="library-upload">
+            <form id="upload-form"><h3>导入资料</h3><p class="muted">支持 UTF-8 TXT / Markdown，单文件最多 256 KB。链接与代码块按原文保存。</p>
+              <label for="upload-title">资料标题</label><input id="upload-title" maxlength="300" required placeholder="例如：TestClient 使用说明">
+              <label for="upload-source">来源标识</label><input id="upload-source" maxlength="200" required placeholder="例如：team/testclient-guide"><p class="form-note">更新资料时沿用同一来源标识和软件版本。</p>
+              <label for="upload-version">适用软件版本</label><input id="upload-version" maxlength="64" required value="0.123.2">
+              <label for="upload-file">原件</label><input id="upload-file" type="file" accept=".txt,.md" required><p id="upload-file-note" class="form-note">只读取所选文件；不会自动开始分析支持请求。</p>
+              <button id="upload-submit" class="primary wide" type="submit">上传并导入</button>
+              <p id="upload-pending" class="form-note" hidden>上次提交结果未确认。刷新查看记录；重新选择相同原件和信息后提交，将核对同一次提交。</p>
+            </form>
+            <div id="library-readonly" hidden><h3>查阅工作区资料</h3><p class="muted">你可以查看导入进度与版本记录，预览或下载当前可见原件。上传、取消与撤回由资料管理员处理。</p></div>
+          </aside>
+          <div class="library-content">
+            <section class="library-records" aria-labelledby="imports-heading"><div class="section-heading"><h3 id="imports-heading">导入记录</h3><span id="import-count" class="subtle"></span></div><div id="import-list"></div><button id="imports-more" class="text-button" hidden>加载更早记录 ↓</button></section>
+            <section id="import-detail" class="import-detail" hidden aria-labelledby="import-title"><div class="section-heading"><h2 id="import-title"></h2><span id="import-status" class="badge"></span></div><p id="import-meta" class="muted"></p><p id="import-visibility" class="import-visibility"></p><p id="import-reason" class="notice" hidden></p><div id="import-actions" class="import-actions"><button id="import-preview" class="secondary">查看正文</button><button id="import-download" class="secondary">下载原件</button><button id="import-update" class="secondary">准备更新</button><button id="import-cancel" class="danger">取消导入</button><button id="import-withdraw" class="danger">撤回此版本资料</button></div><h3 class="activity-title">处理记录</h3><div id="import-attempts"></div><h3 class="activity-title">同一来源的版本记录</h3><div id="import-history"></div><p id="history-note" class="form-note"></p></section>
+            <div id="library-empty" class="library-empty"><span aria-hidden="true">▧</span><h3>选择一条导入记录</h3><p class="muted">查看进度、当前可见状态和版本历史。</p></div>
+          </div>
+        </div>
+      </section>
+      <div id="requests-desk" class="desk">
+        <section class="inbox" aria-labelledby="inbox-title"><div class="section-heading"><h2 id="inbox-title">请求列表</h2><button id="refresh-list" class="quiet" aria-label="刷新请求列表">↻</button></div><label for="filter" class="sr-only">筛选请求</label><select id="filter"><option value="all">全部状态</option><option value="needs_info">待补充信息</option><option value="draft">待审核草稿</option><option value="confirmed">已确认工单</option><option value="queued">排队中</option><option value="running">处理中</option></select><div id="request-list" class="request-list"></div><p class="list-note">显示最近 50 条请求</p></section>
+        <div id="empty-detail" class="empty-detail"><div class="empty-icon" aria-hidden="true">▤</div><h2>从一个具体问题开始</h2><p>记录软件版本、问题现象和相关日志，<br>再由工作台协助核对证据。</p><button id="empty-create" class="secondary">新建支持请求 →</button></div>
+        <section id="detail" class="detail" aria-labelledby="request-title" hidden>
+          <div class="detail-heading"><div class="request-kicker"><span id="request-short-id"></span><span id="status" class="badge"></span></div><h2 id="request-title"></h2><div class="detail-meta"><span id="request-version"></span><span id="request-revision"></span><button id="refresh-detail" class="text-button">刷新状态 ↻</button></div></div>
+          <div class="detail-body">
+            <section class="conversation"><div class="section-heading"><h3>问题与补充</h3><span id="message-count" class="subtle"></span></div><div id="messages"></div></section>
+            <div id="run-panel" class="run-panel"><div><strong id="run-heading"></strong><p id="run-description"></p></div><div class="run-buttons"><button id="run" class="primary">开始分析</button><button id="cancel" class="danger" hidden>停止运行</button></div></div>
+            <form id="supplement-form" class="supplement"><label for="supplement-text">补充信息</label><textarea id="supplement-text" maxlength="12000" rows="3" required placeholder="补充复现方式、版本或新的观察…"></textarea><div class="form-footer"><label class="version-field" for="supplement-version">软件版本<input id="supplement-version" maxlength="64" required></label><button id="supplement-submit" type="submit" class="secondary">保存补充</button></div><p class="form-note">保存后更新请求修订；再次分析需手动开始。</p></form>
+            <section id="draft-panel" class="draft-panel" hidden><div class="section-heading"><h3>处理建议与工单草稿</h3><span id="draft-version" class="badge"></span></div><p id="draft-unavailable" class="error" hidden>引用资料已不可用，草稿暂不可查看或确认。请补充信息后重新核对证据。</p><div id="draft-content"><label for="draft-text" class="sr-only">草稿正文</label><textarea id="draft-text" rows="6" maxlength="20000"></textarea><div id="draft-conflict" class="error" hidden>服务器上的草稿已变化，本地编辑已保留。请先载入最新版本再编辑。</div><div id="citation-list" class="citation-list"></div><div class="draft-actions"><button id="save-draft" class="secondary">保存修改</button><button id="discard-draft" class="text-button">载入已保存版本</button><span id="draft-save-state" class="subtle"></span></div><div class="approval"><div><strong>人工确认后建立内部工单</strong><p id="approval-help"></p></div><label class="check-label"><input id="review-check" type="checkbox">我已核对正文与引用，确认当前草稿</label><button id="confirm" class="primary">确认并创建工单</button></div></div></section>
+            <section id="ticket-panel" class="ticket-panel" hidden><span class="ticket-check" aria-hidden="true">✓</span><div><h3>内部工单已创建</h3><p id="ticket-id"></p><p id="ticket-detail" class="muted"></p></div></section>
+          </div>
+        </section>
+        <aside id="activity" class="activity" aria-label="运行与处理记录" hidden>
+          <div class="section-heading"><h2>运行概览</h2><span class="live-label">持久记录</span></div>
+          <div class="budget"><div><span>模型派发</span><strong id="model-count"></strong></div><progress id="model-budget" max="12" value="0"></progress><div><span>工具执行</span><strong id="tool-count"></strong></div><progress id="tool-budget" max="18" value="0"></progress><p>按请求累计，补充信息后不重置。</p></div>
+          <section id="tasks-panel" hidden><h3 class="activity-title">任务与恢复记录</h3><div id="tasks"></div></section>
+          <h3 class="activity-title">执行尝试</h3><div id="runs" class="runs"></div>
+          <h3 class="activity-title">处理记录</h3><ol id="events" class="timeline"></ol>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="new-dialog"><form id="create-form"><div class="dialog-heading"><div><p class="eyebrow">NEW REQUEST</p><h2>新建支持请求</h2></div><button type="button" id="close-new" class="quiet" aria-label="关闭新建请求">×</button></div><label for="new-text">问题描述</label><textarea id="new-text" rows="5" maxlength="12000" required placeholder="描述问题现象、预期行为和复现方式"></textarea><label for="new-version">软件版本</label><input id="new-version" value="0.123.2" maxlength="64" required><p class="muted">保存请求不会自动启动模型。可先完善上下文，再开始分析。</p><p id="create-error" class="error" role="alert"></p><div class="dialog-footer"><button type="submit" class="primary" id="create-submit">保存请求</button></div></form></dialog>
+  <dialog id="evidence-dialog"><div class="dialog-heading"><div><p class="eyebrow">SOURCE EVIDENCE</p><h2 id="evidence-title">引用资料</h2></div><button type="button" id="close-evidence" class="quiet" aria-label="关闭引用资料">×</button></div><p id="evidence-meta" class="muted"></p><pre id="evidence-body"></pre></dialog>
+  <dialog id="import-preview-dialog"><div class="dialog-heading"><h2 id="import-preview-title">资料正文</h2><button id="close-import-preview" type="button" class="quiet" aria-label="关闭资料正文">×</button></div><pre id="import-preview-body"></pre></dialog>
+</body>
+</html>

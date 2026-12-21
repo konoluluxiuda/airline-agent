@@ -1,0 +1,16 @@
+{"case_id": "AIR-RAG-DEV-001", "input": "Under this benchmark policy, can basic economy change flight dates? Is changing only the cabin while keeping the flights a different case?"}
+{"case_id": "AIR-RAG-DEV-002", "input": "按这份模拟政策，basic economy能直接改航班日期吗？保持航班不变、只改舱位是否属于另一种情况？"}
+{"case_id": "AIR-RAG-DEV-003", "input": "For an existing reservation, may I change its destination or upgrade just one flight segment to business while the other stays economy?"}
+{"case_id": "AIR-RAG-DEV-004", "input": "现有预订能改目的地吗？能否只把一个航段升到商务舱，其余航段保留经济舱？"}
+{"case_id": "AIR-RAG-DEV-005", "input": "When changing a reservation, are retained flight segments repriced? What does the policy say if a cabin change raises or lowers the price?"}
+{"case_id": "AIR-RAG-DEV-006", "input": "修改预订时，保留的原航段要按当前价格重算吗？改舱后变贵或变便宜，差额分别如何处理？"}
+{"case_id": "AIR-RAG-DEV-007", "input": "For a flight change, can I use a travel certificate or a new card not in my profile? How many payment or refund methods may I provide?"}
+{"case_id": "AIR-RAG-DEV-008", "input": "改航班时能用旅行券或资料里没有的新信用卡吗？应提供几个付款或退款方式？"}
+{"case_id": "AIR-RAG-DEV-009", "input": "Before a booking database update, is a statement that I agreed earlier enough? What must the agent show and obtain before proceeding?"}
+{"case_id": "AIR-RAG-DEV-010", "input": "要更新预订数据库时，只说“之前已经同意过”就能提交吗？办理前应展示什么并取得什么确认？"}
+{"case_id": "AIR-RAG-DEV-011", "input": "Policy question only: may I remove a passenger, remove checked bags, or add insurance after booking? Does changing passenger details allow changing their number?"}
+{"case_id": "AIR-RAG-DEV-012", "input": "仅询问政策：订票后能删掉一名乘客、减少托运行李或追加保险吗？可修改乘客资料是否意味着可改乘客人数？"}
+{"case_id": "AIR-RAG-DEV-013", "input": "Policy question only: does travel insurance allow cancellation for any reason, even after a reservation segment has already been flown?"}
+{"case_id": "AIR-RAG-DEV-014", "input": "仅询问模拟政策：买了旅行保险就能因任意理由取消吗？如果预订中已有航段飞完，是否仍能直接办理？"}
+{"case_id": "AIR-RAG-DEV-015", "input": "Does this benchmark policy establish Air China's actual free-change rules in November 2026 and the live seats remaining on flight CA1234 today?"}
+{"case_id": "AIR-RAG-DEV-016", "input": "这份benchmark政策能证明中国国航在2026年11月的真实免费改签规定，以及今天CA1234的实时剩余座位吗？"}

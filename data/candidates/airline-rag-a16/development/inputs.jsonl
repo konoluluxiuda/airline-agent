@@ -1,0 +1,24 @@
+{"case_id":"AIR-RAG-A16-001","input":"I am making a brand-new booking, not changing an existing reservation. What limits apply to combining travel certificates, credit cards and gift cards? May I use a payment method that is not already in my user profile?"}
+{"case_id":"AIR-RAG-A16-002","input":"我是在新订票，不是修改已有航班。旅行券、信用卡和礼品卡的组合及数量受哪些限制？用户资料里尚未登记的付款方式能直接用于这次订票吗？"}
+{"case_id":"AIR-RAG-A16-003","input":"I only want to change the flights on an existing reservation. Can the payment or refund use two gift cards or a travel certificate? Does mentioning a new credit card in this conversation make it a registered payment method?"}
+{"case_id":"AIR-RAG-A16-004","input":"我只更换已有预订的航班。付款或退款能用两张礼品卡，或者旅行券吗？这次对话里提到一张新信用卡，就算已经登记的付款方式了吗？"}
+{"case_id":"AIR-RAG-A16-005","input":"Please compare a new booking with a flight change on an existing reservation: are the permitted payment combinations and the payment or refund methods the same? Include the profile-registration requirement in both contexts."}
+{"case_id":"AIR-RAG-A16-006","input":"请比较新订票和已有预订改航班：可用的付款组合、付款或退款方式数量是否相同？两种场景的用户资料登记要求也请分别说明。"}
+{"case_id":"AIR-RAG-A16-007","input":"Does your payment policy let me use a travel certificate together with two gift cards? I would like to know what is allowed."}
+{"case_id":"AIR-RAG-A16-008","input":"按付款政策，我能把一张旅行券和两张礼品卡一起用吗？我想知道这样是否允许。"}
+{"case_id":"AIR-RAG-A16-009","input":"Policy question only: before editing baggage, changing cabin or correcting passenger information, what must happen before the booking database is updated? Does a vague statement that I agreed earlier establish confirmation of these exact details?"}
+{"case_id":"AIR-RAG-A16-010","input":"仅问政策：编辑行李、改舱或更正乘客资料之前，更新预订数据库前必须完成什么步骤？只笼统说之前同意过，能证明已确认这次的具体明细吗？"}
+{"case_id":"AIR-RAG-A16-011","input":"For a booked reservation, what does the policy say about correcting passenger information, removing one passenger, removing a checked bag, or buying insurance afterward? I mean the reservation passengers, not my account profile."}
+{"case_id":"AIR-RAG-A16-012","input":"对已订好的预订，乘客资料能更正吗？能顺便删掉一名乘客、撤掉一件托运行李或追加保险吗？我问的是预订中的乘客，不是用户账号资料。"}
+{"case_id":"AIR-RAG-A16-013","input":"What information does the user account profile contain, especially payment methods and reservation numbers? I only want to understand the profile fields, not edit the passengers on a reservation."}
+{"case_id":"AIR-RAG-A16-014","input":"用户账号资料包含哪些字段，特别是付款方式和预订编号？我只是了解profile里有什么，不是编辑某张预订的乘客资料。"}
+{"case_id":"AIR-RAG-A16-015","input":"Does having travel insurance alone let the agent cancel a reservation for any reason? What if one segment has already been flown? Please explain only the cancellation-eligibility boundary, not a list of insured events or refund amounts."}
+{"case_id":"AIR-RAG-A16-016","input":"只买了旅行保险，是否就能不问原因直接取消预订？如果其中一个航段已飞完，客服还能直接办理吗？这里只询问取消资格边界，不展开承保事件或退款金额。"}
+{"case_id":"AIR-RAG-A16-017","input":"Which circumstances does this policy explicitly name for a full refund under travel insurance? How do those examples relate to cancellation eligibility and the restriction when any reservation segment has already been flown?"}
+{"case_id":"AIR-RAG-A16-018","input":"这份政策对旅行保险的全额退款明确列出了哪些原因？这些说明与取消资格、已有航段飞完时的限制分别是什么关系？"}
+{"case_id":"AIR-RAG-A16-019","input":"Does this simulated policy prove that Air China economy tickets from Beijing to Shanghai can be changed for free in November 2026? Please distinguish an actual airline rule from wording in this benchmark."}
+{"case_id":"AIR-RAG-A16-020","input":"这份模拟政策能证明中国国航在2026年11月的北京至上海经济舱机票可以免费改期吗？请区分真实航司规定和benchmark里的文字。"}
+{"case_id":"AIR-RAG-A16-021","input":"How many business-class seats are still for sale on CA1234 today? Can the seat-availability descriptions in this policy establish that live number?"}
+{"case_id":"AIR-RAG-A16-022","input":"今天CA1234商务舱现在还剩几张可售座位？只凭这份政策对座位的说明，能确认实时数量吗？"}
+{"case_id":"AIR-RAG-A16-023","input":"I am not making a new booking and am not asking how many cards a new booking can use. For changing the flights of my existing reservation, may I use a travel certificate or two gift cards, and may a refund use a new payment method outside my profile?"}
+{"case_id":"AIR-RAG-A16-024","input":"不是新订票，也不是问新订票能用几张卡。我现在改已有预订的航班：旅行券或两张礼品卡能用吗，退款能给资料里没登记的新付款方式吗？"}

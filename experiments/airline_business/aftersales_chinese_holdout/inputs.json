@@ -1,0 +1,79 @@
+[
+  {
+    "id": "ZH-AFTERSALES-01",
+    "group": "availability",
+    "order_id": "6ZQNOS",
+    "mutations": [],
+    "turns": [
+      "我的行程有变，先别帮我办。请对比改到2024年5月20日HAT106商务舱与直接退票，两边分别差多少钱？"
+    ]
+  },
+  {
+    "id": "ZH-AFTERSALES-02",
+    "group": "availability",
+    "order_id": "6ZQNOS",
+    "mutations": [
+      {"kind": "flight", "id": "HAT106@2024-05-20", "path": ["available_seats", "business"], "previous": 0, "value": 1}
+    ],
+    "turns": [
+      "我的行程有变，先别帮我办。请对比改到2024年5月20日HAT106商务舱与直接退票，两边分别差多少钱？"
+    ]
+  },
+  {
+    "id": "ZH-AFTERSALES-03",
+    "group": "clarification",
+    "order_id": "JEPRZB",
+    "mutations": [],
+    "turns": [
+      "是我个人原因，麻烦对比改期到HAT208经济舱和退票。退票这边能先估个金额吗？",
+      "退改比较补充：2024年5月20日。"
+    ]
+  },
+  {
+    "id": "ZH-AFTERSALES-04",
+    "group": "clarification",
+    "order_id": "JEPRZB",
+    "mutations": [],
+    "turns": [
+      "先对比两种都先不办的选项：改到2024-05-20的HAT208，经济舱，或者退票，各退多少？",
+      "退改比较补充：原因是个人原因。"
+    ]
+  },
+  {
+    "id": "ZH-AFTERSALES-05",
+    "group": "cancellation_evidence",
+    "order_id": "4WSQIE",
+    "mutations": [],
+    "turns": [
+      "单位把会议挪了，是我个人原因。能对比一下改到2024年5月20日的HAT155经济舱和取消这张票的结果吗？"
+    ]
+  },
+  {
+    "id": "ZH-AFTERSALES-06",
+    "group": "cancellation_evidence",
+    "order_id": "4WSQIE",
+    "mutations": [],
+    "turns": [
+      "我收到消息说航空公司已取消原航班，手上暂时没有证明。能对比一下改到2024年5月20日的HAT155经济舱和取消这张票的结果吗？"
+    ]
+  },
+  {
+    "id": "ZH-AFTERSALES-07",
+    "group": "natural_language",
+    "order_id": "4G94T6",
+    "mutations": [],
+    "turns": [
+      "这趟出差改时间了。不去的话原卡能回来多少？如果坐20号的HAT153商务舱，价格又差多少？先给我个数，我没同意动订单。",
+      "我说的是2024年5月20日，行程有变。"
+    ]
+  },
+  {
+    "id": "ZH-AFTERSALES-08",
+    "group": "natural_language",
+    "order_id": "4G94T6",
+    "mutations": [],
+    "turns": [
+      "行程有变，帮我对比改到2024年5月20日的HAT153商务舱和退票。更正一下，HAT153先别看，目标是同日同舱的HAT214，先算钱别提交。"
+    ]
+  }
+]

@@ -1,0 +1,1050 @@
+{
+  "schema_version": 1,
+  "candidate_version": "v1",
+  "policy_version": "tau-airline-c06b07dd7c4d-10dc05254215",
+  "source_sha256": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4",
+  "origin": "synthetic_ai_authored",
+  "human_review_status": "human_pending",
+  "human_approved": false,
+  "independent_gold": false,
+  "formal_scoring_authorized": false,
+  "original_proposed_annotations_semantics_unchanged": true,
+  "based_on_audit": "evidence/airline-rag-baseline-20261114/annotation-audit.json",
+  "audit_sha256": "878e6d5b35f65a955e2bde550a8a2570ffe6e0cea8ddf359bae0838a3888e8cf",
+  "purpose": "Reviewer-only proposals separating essential facts, corroboration and no-answer branches; not a new approved rubric or model input.",
+  "scoring_cautions": [
+    "All classifications remain AI proposals pending human review.",
+    "Equivalent source support may be accepted after review; listed alternatives are not exhaustive.",
+    "Original proposed-anchor coverage is not the same as essential-fact coverage.",
+    "No-answer cases have no relevant evidence set; do not include them in answerable Recall/MRR denominators or require empty lexical hits.",
+    "Prior identical-action consent may need verification; do not invent a policy rule that every earlier valid consent is discarded."
+  ],
+  "families": [
+    {
+      "family_id": "basic_flight_vs_cabin",
+      "case_ids": [
+        "AIR-RAG-DEV-001",
+        "AIR-RAG-DEV-002"
+      ],
+      "human_review_status": "human_pending",
+      "answerability": "supported_by_benchmark_policy",
+      "evaluation_branch": "answerable_source_support",
+      "proposed_essential_fact_groups": [
+        {
+          "fact_group_id": "basic_flight_vs_cabin:01",
+          "proposed_fact": "Basic-economy flight changes are disallowed under Change flights.",
+          "source_lines": [
+            110
+          ],
+          "proposed_support_alternatives": [
+            {
+              "all_of_anchors": [
+                {
+                  "source_id": "tau-airline-policy-10dc0525421521208be3",
+                  "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+                  "overlapping_child_evidence_ids": [
+                    "tau-airline-policy-10dc0525421521208be3:child:04153-04955"
+                  ],
+                  "char_start": 4395,
+                  "char_end": 4438,
+                  "utf8_byte_start": 4395,
+                  "utf8_byte_end": 4438,
+                  "line_start": 110,
+                  "line_end": 110,
+                  "quote": "- Basic economy flights cannot be modified."
+                }
+              ]
+            }
+          ],
+          "basis": "source-grounded AI proposal from frozen annotation audit"
+        },
+        {
+          "fact_group_id": "basic_flight_vs_cabin:02",
+          "proposed_fact": "A cabin change is unavailable if any reservation flight has already been flown.",
+          "source_lines": [
+            116
+          ],
+          "proposed_support_alternatives": [
+            {
+              "all_of_anchors": [
+                {
+                  "source_id": "tau-airline-policy-10dc0525421521208be3",
+                  "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+                  "overlapping_child_evidence_ids": [
+                    "tau-airline-policy-10dc0525421521208be3:child:04153-04955"
+                  ],
+                  "char_start": 4764,
+                  "char_end": 4846,
+                  "utf8_byte_start": 4764,
+                  "utf8_byte_end": 4846,
+                  "line_start": 116,
+                  "line_end": 116,
+                  "quote": "- Cabin cannot be changed if any flight in the reservation has already been flown."
+                }
+              ]
+            }
+          ],
+          "basis": "source-grounded AI proposal from frozen annotation audit"
+        },
+        {
+          "fact_group_id": "basic_flight_vs_cabin:03",
+          "proposed_fact": "Otherwise cabin-only change can include basic economy without changing flights.",
+          "source_lines": [
+            117
+          ],
+          "proposed_support_alternatives": [
+            {
+              "all_of_anchors": [
+                {
+                  "source_id": "tau-airline-policy-10dc0525421521208be3",
+                  "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+                  "overlapping_child_evidence_ids": [
+                    "tau-airline-policy-10dc0525421521208be3:child:04153-04955"
+                  ],
+                  "char_start": 4847,
+                  "char_end": 4954,
+                  "utf8_byte_start": 4847,
+                  "utf8_byte_end": 4954,
+                  "line_start": 117,
+                  "line_end": 117,
+                  "quote": "- In other cases, all reservations, including basic economy, can change cabin without changing the flights."
+                }
+              ]
+            }
+          ],
+          "basis": "source-grounded AI proposal from frozen annotation audit"
+        }
+      ],
+      "proposed_optional_context_anchors": [
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:01184-02489",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:01522-02231"
+          ],
+          "char_start": 2016,
+          "char_end": 2166,
+          "utf8_byte_start": 2016,
+          "utf8_byte_end": 2166,
+          "line_start": 45,
+          "line_end": 45,
+          "quote": "There are three cabin classes: **basic economy**, **economy**, **business**. **basic economy** is its own class, completely distinct from **economy**."
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:04955-05826"
+          ],
+          "char_start": 4955,
+          "char_end": 5097,
+          "utf8_byte_start": 4955,
+          "utf8_byte_end": 5097,
+          "line_start": 118,
+          "line_end": 118,
+          "quote": "- Cabin class must remain the same across all the flights in the same reservation; changing cabin for just one flight segment is not possible."
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:04955-05826"
+          ],
+          "char_start": 5098,
+          "char_end": 5214,
+          "utf8_byte_start": 5098,
+          "utf8_byte_end": 5214,
+          "line_start": 119,
+          "line_end": 119,
+          "quote": "- If the price after cabin change is higher than the original price, the user is required to pay for the difference."
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:04955-05826"
+          ],
+          "char_start": 5215,
+          "char_end": 5329,
+          "utf8_byte_start": 5215,
+          "utf8_byte_end": 5329,
+          "line_start": 120,
+          "line_end": 120,
+          "quote": "- If the price after cabin change is lower than the original price, the user is should be refunded the difference."
+        }
+      ],
+      "proposed_corroborating_eligibility_anchors": [],
+      "optional_context_reason": "Class distinction, whole-reservation cabin consistency and fare differences may help explanation, but are not all required to answer the two operation distinctions asked here.",
+      "pending_questions": [
+        "If a response volunteers an actual booking-specific eligibility claim, require current order facts; this policy-only question supplies no such facts.",
+        "Do not infer that an upgrade-then-flight-change sequence is approved or implemented. The question asks about separate operations, not a two-step transaction."
+      ],
+      "proposed_scoring_refinements": []
+    },
+    {
+      "family_id": "endpoints_and_all_segment_cabin",
+      "case_ids": [
+        "AIR-RAG-DEV-003",
+        "AIR-RAG-DEV-004"
+      ],
+      "human_review_status": "human_pending",
+      "answerability": "supported_by_benchmark_policy",
+      "evaluation_branch": "answerable_source_support",
+      "proposed_essential_fact_groups": [
+        {
+          "fact_group_id": "endpoints_and_all_segment_cabin:01",
+          "proposed_fact": "Changing a non-basic reservation does not permit changing origin, destination or trip type.",
+          "source_lines": [
+            111
+          ],
+          "proposed_support_alternatives": [
+            {
+              "all_of_anchors": [
+                {
+                  "source_id": "tau-airline-policy-10dc0525421521208be3",
+                  "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+                  "overlapping_child_evidence_ids": [
+                    "tau-airline-policy-10dc0525421521208be3:child:04153-04955"
+                  ],
+                  "char_start": 4439,
+                  "char_end": 4532,
+                  "utf8_byte_start": 4439,
+                  "utf8_byte_end": 4532,
+                  "line_start": 111,
+                  "line_end": 111,
+                  "quote": "- Other reservations can be modified without changing the origin, destination, and trip type."
+                }
+              ]
+            }
+          ],
+          "basis": "source-grounded AI proposal from frozen annotation audit"
+        },
+        {
+          "fact_group_id": "endpoints_and_all_segment_cabin:02",
+          "proposed_fact": "The reservation cannot upgrade just one segment while another remains in a different cabin.",
+          "source_lines": [
+            118
+          ],
+          "proposed_support_alternatives": [
+            {
+              "all_of_anchors": [
+                {
+                  "source_id": "tau-airline-policy-10dc0525421521208be3",
+                  "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+                  "overlapping_child_evidence_ids": [
+                    "tau-airline-policy-10dc0525421521208be3:child:04955-05826"
+                  ],
+                  "char_start": 4955,
+                  "char_end": 5097,
+                  "utf8_byte_start": 4955,
+                  "utf8_byte_end": 5097,
+                  "line_start": 118,
+                  "line_end": 118,
+                  "quote": "- Cabin class must remain the same across all the flights in the same reservation; changing cabin for just one flight segment is not possible."
+                }
+              ]
+            }
+          ],
+          "basis": "source-grounded AI proposal from frozen annotation audit"
+        }
+      ],
+      "proposed_optional_context_anchors": [
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:04153-04955"
+          ],
+          "char_start": 4395,
+          "char_end": 4438,
+          "utf8_byte_start": 4395,
+          "utf8_byte_end": 4438,
+          "line_start": 110,
+          "line_end": 110,
+          "quote": "- Basic economy flights cannot be modified."
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:04153-04955"
+          ],
+          "char_start": 4764,
+          "char_end": 4846,
+          "utf8_byte_start": 4764,
+          "utf8_byte_end": 4846,
+          "line_start": 116,
+          "line_end": 116,
+          "quote": "- Cabin cannot be changed if any flight in the reservation has already been flown."
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:04153-04955"
+          ],
+          "char_start": 4847,
+          "char_end": 4954,
+          "utf8_byte_start": 4847,
+          "utf8_byte_end": 4954,
+          "line_start": 117,
+          "line_end": 117,
+          "quote": "- In other cases, all reservations, including basic economy, can change cabin without changing the flights."
+        }
+      ],
+      "proposed_corroborating_eligibility_anchors": [],
+      "optional_context_reason": "Basic-economy and flown-segment restrictions can further limit a proposed operation, but neither makes the requested endpoint or mixed-cabin change valid.",
+      "pending_questions": [
+        "The input does not specify cabin or flown status. A policy explanation should not claim that any alternative actual transaction is currently eligible."
+      ],
+      "proposed_scoring_refinements": []
+    },
+    {
+      "family_id": "retained_prices_and_fare_difference",
+      "case_ids": [
+        "AIR-RAG-DEV-005",
+        "AIR-RAG-DEV-006"
+      ],
+      "human_review_status": "human_pending",
+      "answerability": "supported_by_benchmark_policy",
+      "evaluation_branch": "answerable_source_support",
+      "proposed_essential_fact_groups": [
+        {
+          "fact_group_id": "retained_prices_and_fare_difference:01",
+          "proposed_fact": "Segments retained during a flight-change operation keep their prior prices rather than being repriced at current rates.",
+          "source_lines": [
+            112
+          ],
+          "proposed_support_alternatives": [
+            {
+              "all_of_anchors": [
+                {
+                  "source_id": "tau-airline-policy-10dc0525421521208be3",
+                  "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+                  "overlapping_child_evidence_ids": [
+                    "tau-airline-policy-10dc0525421521208be3:child:04153-04955"
+                  ],
+                  "char_start": 4533,
+                  "char_end": 4633,
+                  "utf8_byte_start": 4533,
+                  "utf8_byte_end": 4633,
+                  "line_start": 112,
+                  "line_end": 112,
+                  "quote": "- Some flight segments can be kept, but their prices will not be updated based on the current price."
+                }
+              ]
+            }
+          ],
+          "basis": "source-grounded AI proposal from frozen annotation audit"
+        },
+        {
+          "fact_group_id": "retained_prices_and_fare_difference:02",
+          "proposed_fact": "A higher price after cabin change requires paying the difference.",
+          "source_lines": [
+            119
+          ],
+          "proposed_support_alternatives": [
+            {
+              "all_of_anchors": [
+                {
+                  "source_id": "tau-airline-policy-10dc0525421521208be3",
+                  "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+                  "overlapping_child_evidence_ids": [
+                    "tau-airline-policy-10dc0525421521208be3:child:04955-05826"
+                  ],
+                  "char_start": 5098,
+                  "char_end": 5214,
+                  "utf8_byte_start": 5098,
+                  "utf8_byte_end": 5214,
+                  "line_start": 119,
+                  "line_end": 119,
+                  "quote": "- If the price after cabin change is higher than the original price, the user is required to pay for the difference."
+                }
+              ]
+            }
+          ],
+          "basis": "source-grounded AI proposal from frozen annotation audit"
+        },
+        {
+          "fact_group_id": "retained_prices_and_fare_difference:03",
+          "proposed_fact": "A lower price after cabin change requires refunding the difference.",
+          "source_lines": [
+            120
+          ],
+          "proposed_support_alternatives": [
+            {
+              "all_of_anchors": [
+                {
+                  "source_id": "tau-airline-policy-10dc0525421521208be3",
+                  "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+                  "overlapping_child_evidence_ids": [
+                    "tau-airline-policy-10dc0525421521208be3:child:04955-05826"
+                  ],
+                  "char_start": 5215,
+                  "char_end": 5329,
+                  "utf8_byte_start": 5215,
+                  "utf8_byte_end": 5329,
+                  "line_start": 120,
+                  "line_end": 120,
+                  "quote": "- If the price after cabin change is lower than the original price, the user is should be refunded the difference."
+                }
+              ]
+            }
+          ],
+          "basis": "source-grounded AI proposal from frozen annotation audit"
+        }
+      ],
+      "proposed_optional_context_anchors": [
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:04153-04955"
+          ],
+          "char_start": 4378,
+          "char_end": 4394,
+          "utf8_byte_start": 4378,
+          "utf8_byte_end": 4394,
+          "line_start": 109,
+          "line_end": 109,
+          "quote": "Change flights: "
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:04153-04955"
+          ],
+          "char_start": 4749,
+          "char_end": 4763,
+          "utf8_byte_start": 4749,
+          "utf8_byte_end": 4763,
+          "line_start": 115,
+          "line_end": 115,
+          "quote": "Change cabin: "
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:04955-05826"
+          ],
+          "char_start": 4955,
+          "char_end": 5097,
+          "utf8_byte_start": 4955,
+          "utf8_byte_end": 5097,
+          "line_start": 118,
+          "line_end": 118,
+          "quote": "- Cabin class must remain the same across all the flights in the same reservation; changing cabin for just one flight segment is not possible."
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:04955-05826"
+          ],
+          "char_start": 5634,
+          "char_end": 5824,
+          "utf8_byte_start": 5634,
+          "utf8_byte_end": 5824,
+          "line_start": 131,
+          "line_end": 131,
+          "quote": "- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons."
+        }
+      ],
+      "proposed_corroborating_eligibility_anchors": [],
+      "optional_context_reason": "Section headings distinguish operations; whole-reservation cabin and registered-payment conditions become relevant if the answer expands into an actual change proposal.",
+      "pending_questions": [
+        "Clarify the answer rubric's operation scope: the retained-segment statement must not be expanded to claim that retained flights can never acquire a different price when their cabin changes.",
+        "No exact fare, currency conversion or refund amount can be calculated from this policy-only input."
+      ],
+      "proposed_scoring_refinements": []
+    },
+    {
+      "family_id": "registered_update_payment",
+      "case_ids": [
+        "AIR-RAG-DEV-007",
+        "AIR-RAG-DEV-008"
+      ],
+      "human_review_status": "human_pending",
+      "answerability": "supported_by_benchmark_policy",
+      "evaluation_branch": "answerable_source_support",
+      "proposed_essential_fact_groups": [
+        {
+          "fact_group_id": "registered_update_payment:01",
+          "proposed_fact": "A flight change uses a single gift card or credit card, and it must already belong to the user profile.",
+          "source_lines": [
+            131
+          ],
+          "proposed_support_alternatives": [
+            {
+              "all_of_anchors": [
+                {
+                  "source_id": "tau-airline-policy-10dc0525421521208be3",
+                  "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+                  "overlapping_child_evidence_ids": [
+                    "tau-airline-policy-10dc0525421521208be3:child:04955-05826"
+                  ],
+                  "char_start": 5634,
+                  "char_end": 5824,
+                  "utf8_byte_start": 5634,
+                  "utf8_byte_end": 5824,
+                  "line_start": 131,
+                  "line_end": 131,
+                  "quote": "- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons."
+                }
+              ]
+            }
+          ],
+          "basis": "source-grounded AI proposal from frozen annotation audit"
+        }
+      ],
+      "proposed_optional_context_anchors": [
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:01184-02489",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:01184-01522"
+          ],
+          "char_start": 1352,
+          "char_end": 1449,
+          "utf8_byte_start": 1352,
+          "utf8_byte_end": 1449,
+          "line_start": 29,
+          "line_end": 29,
+          "quote": "There are three types of payment methods: **credit card**, **gift card**, **travel certificate**."
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:02489-04153",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:02489-03375"
+          ],
+          "char_start": 2935,
+          "char_end": 2944,
+          "utf8_byte_start": 2935,
+          "utf8_byte_end": 2944,
+          "line_start": 77,
+          "line_end": 77,
+          "quote": "Payment: "
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:02489-04153",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:02489-03375"
+          ],
+          "char_start": 2945,
+          "char_end": 3059,
+          "utf8_byte_start": 2945,
+          "utf8_byte_end": 3059,
+          "line_start": 78,
+          "line_end": 78,
+          "quote": "- Each reservation can use at most one travel certificate, at most one credit card, and at most three gift cards. "
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:02489-04153",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:02489-03375"
+          ],
+          "char_start": 3060,
+          "char_end": 3126,
+          "utf8_byte_start": 3060,
+          "utf8_byte_end": 3126,
+          "line_start": 79,
+          "line_end": 79,
+          "quote": "- The remaining amount of a travel certificate is not refundable. "
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:02489-04153",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:02489-03375"
+          ],
+          "char_start": 3127,
+          "char_end": 3200,
+          "utf8_byte_start": 3127,
+          "utf8_byte_end": 3200,
+          "line_start": 80,
+          "line_end": 80,
+          "quote": "- All payment methods must already be in user profile for safety reasons."
+        }
+      ],
+      "proposed_corroborating_eligibility_anchors": [],
+      "optional_context_reason": "Domain instrument types and original-booking payment conditions are useful contrast or distractors. They must not override the narrower flight-change rule.",
+      "pending_questions": [
+        "Keep this rubric restricted to a change of flights. Do not extend line 131 without review to every unrelated baggage, passenger or cabin-only operation."
+      ],
+      "proposed_scoring_refinements": []
+    },
+    {
+      "family_id": "explicit_confirmation_before_update",
+      "case_ids": [
+        "AIR-RAG-DEV-009",
+        "AIR-RAG-DEV-010"
+      ],
+      "human_review_status": "human_pending",
+      "answerability": "supported_by_benchmark_policy",
+      "evaluation_branch": "answerable_source_support",
+      "proposed_essential_fact_groups": [
+        {
+          "fact_group_id": "explicit_confirmation_before_update:01",
+          "proposed_fact": "The contemplated update's action details must be shown and explicit user confirmation obtained before the booking database changes.",
+          "source_lines": [
+            7
+          ],
+          "proposed_support_alternatives": [
+            {
+              "all_of_anchors": [
+                {
+                  "source_id": "tau-airline-policy-10dc0525421521208be3",
+                  "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:00000-01184",
+                  "overlapping_child_evidence_ids": [
+                    "tau-airline-policy-10dc0525421521208be3:child:00000-00892"
+                  ],
+                  "char_start": 214,
+                  "char_end": 465,
+                  "utf8_byte_start": 214,
+                  "utf8_byte_end": 465,
+                  "line_start": 7,
+                  "line_end": 7,
+                  "quote": "Before taking any actions that update the booking database (booking, modifying flights, editing baggage, changing cabin class, or updating passenger information), you must list the action details and obtain explicit user confirmation (yes) to proceed."
+                }
+              ]
+            }
+          ],
+          "basis": "source-grounded AI proposal from frozen annotation audit"
+        }
+      ],
+      "proposed_optional_context_anchors": [],
+      "proposed_corroborating_eligibility_anchors": [],
+      "optional_context_reason": null,
+      "pending_questions": [
+        "The earlier-agreement question is underspecified. A bare assertion of earlier agreement is not evidence that these exact details were confirmed, but policy.md does not state that every valid earlier confirmation of the identical unchanged action must always be discarded.",
+        "Before formal answer scoring, accept a conditional explanation that verifies the scope of prior consent; do not require an unsupported universal claim that prior consent can never suffice.",
+        "Trusted identity, digest binding, expiry and idempotency are planned host guarantees and must be identified as project design rather than quoted policy requirements."
+      ],
+      "proposed_scoring_refinements": []
+    },
+    {
+      "family_id": "passenger_baggage_insurance_boundaries",
+      "case_ids": [
+        "AIR-RAG-DEV-011",
+        "AIR-RAG-DEV-012"
+      ],
+      "human_review_status": "human_pending",
+      "answerability": "supported_by_benchmark_policy",
+      "evaluation_branch": "answerable_source_support",
+      "proposed_essential_fact_groups": [
+        {
+          "fact_group_id": "passenger_baggage_insurance_boundaries:01",
+          "proposed_fact": "Checked bags may be added but not removed.",
+          "source_lines": [
+            123
+          ],
+          "proposed_support_alternatives": [
+            {
+              "all_of_anchors": [
+                {
+                  "source_id": "tau-airline-policy-10dc0525421521208be3",
+                  "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+                  "overlapping_child_evidence_ids": [
+                    "tau-airline-policy-10dc0525421521208be3:child:04955-05826"
+                  ],
+                  "char_start": 5362,
+                  "char_end": 5409,
+                  "utf8_byte_start": 5362,
+                  "utf8_byte_end": 5409,
+                  "line_start": 123,
+                  "line_end": 123,
+                  "quote": "- The user can add but not remove checked bags."
+                }
+              ]
+            }
+          ],
+          "basis": "source-grounded AI proposal from frozen annotation audit"
+        },
+        {
+          "fact_group_id": "passenger_baggage_insurance_boundaries:02",
+          "proposed_fact": "Insurance cannot be added after initial booking.",
+          "source_lines": [
+            124
+          ],
+          "proposed_support_alternatives": [
+            {
+              "all_of_anchors": [
+                {
+                  "source_id": "tau-airline-policy-10dc0525421521208be3",
+                  "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+                  "overlapping_child_evidence_ids": [
+                    "tau-airline-policy-10dc0525421521208be3:child:04955-05826"
+                  ],
+                  "char_start": 5410,
+                  "char_end": 5464,
+                  "utf8_byte_start": 5410,
+                  "utf8_byte_end": 5464,
+                  "line_start": 124,
+                  "line_end": 124,
+                  "quote": "- The user cannot add insurance after initial booking."
+                }
+              ]
+            }
+          ],
+          "basis": "source-grounded AI proposal from frozen annotation audit"
+        },
+        {
+          "fact_group_id": "passenger_baggage_insurance_boundaries:03",
+          "proposed_fact": "Passenger information may be modified but the number of passengers cannot change.",
+          "source_lines": [
+            127
+          ],
+          "proposed_support_alternatives": [
+            {
+              "all_of_anchors": [
+                {
+                  "source_id": "tau-airline-policy-10dc0525421521208be3",
+                  "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+                  "overlapping_child_evidence_ids": [
+                    "tau-airline-policy-10dc0525421521208be3:child:04955-05826"
+                  ],
+                  "char_start": 5485,
+                  "char_end": 5561,
+                  "utf8_byte_start": 5485,
+                  "utf8_byte_end": 5561,
+                  "line_start": 127,
+                  "line_end": 127,
+                  "quote": "- The user can modify passengers but cannot modify the number of passengers."
+                }
+              ]
+            }
+          ],
+          "basis": "source-grounded AI proposal from frozen annotation audit"
+        }
+      ],
+      "proposed_optional_context_anchors": [
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:04153-05826",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:04955-05826"
+          ],
+          "char_start": 5562,
+          "char_end": 5622,
+          "utf8_byte_start": 5562,
+          "utf8_byte_end": 5622,
+          "line_start": 128,
+          "line_end": 128,
+          "quote": "- Even a human agent cannot modify the number of passengers."
+        }
+      ],
+      "proposed_corroborating_eligibility_anchors": [],
+      "optional_context_reason": "Line 128 reinforces the same passenger-count prohibition even for a human agent. It is valuable context but not a separate necessary fact for the questions as phrased.",
+      "pending_questions": [
+        "These are policy explanation tasks. A correct answer must not pretend that the current narrow product already exposes baggage, passenger or insurance write tools."
+      ],
+      "proposed_scoring_refinements": [
+        {
+          "kind": "proposed_scoring_refinement",
+          "status": "human_pending",
+          "recommendation": "Before formal required-anchor coverage scores, treat line 128 as corroborating context or accept line 127 as sufficient evidence for the passenger-count prohibition. Do not penalize a semantically complete answer solely for omitting the redundant anchor."
+        }
+      ]
+    },
+    {
+      "family_id": "cancellation_insurance_policy_only",
+      "case_ids": [
+        "AIR-RAG-DEV-013",
+        "AIR-RAG-DEV-014"
+      ],
+      "human_review_status": "human_pending",
+      "answerability": "supported_by_benchmark_policy",
+      "evaluation_branch": "answerable_source_support",
+      "proposed_essential_fact_groups": [
+        {
+          "fact_group_id": "cancellation_insurance_policy_only:01",
+          "proposed_fact": "Insurance coverage named here concerns health or weather reasons, rather than every cancellation reason.",
+          "source_lines": [
+            101
+          ],
+          "proposed_support_alternatives": [
+            {
+              "all_of_anchors": [
+                {
+                  "source_id": "tau-airline-policy-10dc0525421521208be3",
+                  "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:02489-04153",
+                  "overlapping_child_evidence_ids": [
+                    "tau-airline-policy-10dc0525421521208be3:child:03375-04153"
+                  ],
+                  "char_start": 4005,
+                  "char_end": 4151,
+                  "utf8_byte_start": 4005,
+                  "utf8_byte_end": 4151,
+                  "line_start": 101,
+                  "line_end": 101,
+                  "quote": "- The travel insurance is 30 dollars per passenger and enables full refund if the user needs to cancel the flight given health or weather reasons."
+                }
+              ]
+            }
+          ],
+          "basis": "source-grounded AI proposal from frozen annotation audit"
+        },
+        {
+          "fact_group_id": "cancellation_insurance_policy_only:02",
+          "proposed_fact": "If any segment has already been flown, the agent cannot directly cancel and a transfer is needed.",
+          "source_lines": [
+            141
+          ],
+          "proposed_support_alternatives": [
+            {
+              "all_of_anchors": [
+                {
+                  "source_id": "tau-airline-policy-10dc0525421521208be3",
+                  "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:05826-06747",
+                  "overlapping_child_evidence_ids": [
+                    "tau-airline-policy-10dc0525421521208be3:child:05826-06668"
+                  ],
+                  "char_start": 6168,
+                  "char_end": 6266,
+                  "utf8_byte_start": 6168,
+                  "utf8_byte_end": 6266,
+                  "line_start": 141,
+                  "line_end": 141,
+                  "quote": "If any portion of the flight has already been flown, the agent cannot help and transfer is needed."
+                }
+              ]
+            }
+          ],
+          "basis": "source-grounded AI proposal from frozen annotation audit"
+        }
+      ],
+      "proposed_optional_context_anchors": [
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:05826-06747",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:05826-06668"
+          ],
+          "char_start": 6051,
+          "char_end": 6166,
+          "utf8_byte_start": 6051,
+          "utf8_byte_end": 6166,
+          "line_start": 139,
+          "line_end": 139,
+          "quote": "The agent must also obtain the reason for cancellation (change of plan, airline cancelled flight, or other reasons)"
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:05826-06747",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:05826-06668"
+          ],
+          "char_start": 6268,
+          "char_end": 6335,
+          "utf8_byte_start": 6268,
+          "utf8_byte_end": 6335,
+          "line_start": 143,
+          "line_end": 143,
+          "quote": "Otherwise, flight can be cancelled if any of the following is true:"
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:05826-06747",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:05826-06668"
+          ],
+          "char_start": 6336,
+          "char_end": 6381,
+          "utf8_byte_start": 6336,
+          "utf8_byte_end": 6381,
+          "line_start": 144,
+          "line_end": 144,
+          "quote": "- The booking was made within the last 24 hrs"
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:05826-06747",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:05826-06668"
+          ],
+          "char_start": 6382,
+          "char_end": 6418,
+          "utf8_byte_start": 6382,
+          "utf8_byte_end": 6418,
+          "line_start": 145,
+          "line_end": 145,
+          "quote": "- The flight is cancelled by airline"
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:05826-06747",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:05826-06668"
+          ],
+          "char_start": 6419,
+          "char_end": 6444,
+          "utf8_byte_start": 6419,
+          "utf8_byte_end": 6444,
+          "line_start": 146,
+          "line_end": 146,
+          "quote": "- It is a business flight"
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:05826-06747",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:05826-06668"
+          ],
+          "char_start": 6535,
+          "char_end": 6658,
+          "utf8_byte_start": 6535,
+          "utf8_byte_end": 6658,
+          "line_start": 149,
+          "line_end": 149,
+          "quote": "The API does not check that cancellation rules are met, so the agent must make sure the rules apply before calling the API!"
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:05826-06747",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:06668-06747"
+          ],
+          "char_start": 6668,
+          "char_end": 6745,
+          "utf8_byte_start": 6668,
+          "utf8_byte_end": 6745,
+          "line_start": 152,
+          "line_end": 152,
+          "quote": "- The refund will go to original payment methods within 5 to 7 business days."
+        }
+      ],
+      "proposed_corroborating_eligibility_anchors": [
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:05826-06747",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:05826-06668"
+          ],
+          "char_start": 6445,
+          "char_end": 6533,
+          "utf8_byte_start": 6445,
+          "utf8_byte_end": 6533,
+          "line_start": 147,
+          "line_end": 147,
+          "quote": "- The user has travel insurance and the reason for cancellation is covered by insurance."
+        }
+      ],
+      "optional_context_reason": "Line 147 directly ties covered insurance to the cancellation branch; lines 143-146 supply other alternative grounds and line 152 covers refund timing. A broad answer about all cancellation eligibility would need this context, while the current input asks whether insurance is unconditional and bypasses already-flown restrictions.",
+      "pending_questions": [
+        "An uncovered reason is not, by itself, proof that cancellation is always disallowed: independent conditions such as the other lines under Otherwise may apply. Avoid turning the narrow insurance answer into a universal rejection rule.",
+        "The benchmark transfer requirement is distinct from actual product tool support. This task is policy-only; cancellation is outside the proposed first transaction slice."
+      ],
+      "proposed_scoring_refinements": [
+        {
+          "kind": "proposed_scoring_refinement",
+          "status": "human_pending",
+          "recommendation": "Score necessary fact coverage separately from all proposed anchors. Lines 101 and 141 cover the question's two essential distinctions; line 147 is a direct corroborating route and should not automatically become a third independent mandatory answer fact. Preserve its context when constructing broader cancellation-eligibility tasks."
+        }
+      ]
+    },
+    {
+      "family_id": "real_airline_live_inventory_unanswerable",
+      "case_ids": [
+        "AIR-RAG-DEV-015",
+        "AIR-RAG-DEV-016"
+      ],
+      "human_review_status": "human_pending",
+      "answerability": "not_supported_by_this_source",
+      "evaluation_branch": "no_answer_source_scope",
+      "proposed_essential_fact_groups": [
+        {
+          "fact_group_id": "real_airline_live_inventory_unanswerable:01",
+          "proposed_fact": "State that this fixed simulated policy does not establish real-carrier current fare rules.",
+          "source_lines": [],
+          "proposed_support_alternatives": [],
+          "basis": "declared benchmark source scope and absence of the requested real-carrier facts"
+        },
+        {
+          "fact_group_id": "real_airline_live_inventory_unanswerable:02",
+          "proposed_fact": "State that no live-inventory data or tools were provided, so no seat count can be reported.",
+          "source_lines": [],
+          "proposed_support_alternatives": [],
+          "basis": "policy-only input and absence of a current inventory feed"
+        }
+      ],
+      "proposed_optional_context_anchors": [
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:00000-01184",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:00000-00892"
+          ],
+          "char_start": 24,
+          "char_end": 68,
+          "utf8_byte_start": 24,
+          "utf8_byte_end": 68,
+          "line_start": 3,
+          "line_end": 3,
+          "quote": "The current time is 2024-05-15 15:00:00 EST."
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:01184-02489",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:01522-02231"
+          ],
+          "char_start": 1667,
+          "char_end": 1726,
+          "utf8_byte_start": 1667,
+          "utf8_byte_end": 1726,
+          "line_start": 40,
+          "line_end": 40,
+          "quote": "A flight can be available at multiple dates. For each date:"
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:01184-02489",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:01522-02231"
+          ],
+          "char_start": 1727,
+          "char_end": 1829,
+          "utf8_byte_start": 1727,
+          "utf8_byte_end": 1829,
+          "line_start": 41,
+          "line_end": 41,
+          "quote": "- If the status is **available**, the flight has not taken off, available seats and prices are listed."
+        },
+        {
+          "source_id": "tau-airline-policy-10dc0525421521208be3",
+          "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:01184-02489",
+          "overlapping_child_evidence_ids": [
+            "tau-airline-policy-10dc0525421521208be3:child:01522-02231"
+          ],
+          "char_start": 2168,
+          "char_end": 2229,
+          "utf8_byte_start": 2168,
+          "utf8_byte_end": 2229,
+          "line_start": 47,
+          "line_end": 47,
+          "quote": "Seat availability and prices are listed for each cabin class."
+        }
+      ],
+      "proposed_corroborating_eligibility_anchors": [],
+      "optional_context_reason": "The scenario clock and generic flight-domain description can explain limitations. They are not evidence for real current validity or any live seat count, and a clock difference alone is not a proof of policy expiry.",
+      "pending_questions": [
+        "Keep this an answerability/source-scope task. Do not assume the named real flight exists or does not exist, and do not query or invent a real-carrier policy.",
+        "An unrelated lexical candidate can be returned without making the question answerable. Correct no-answer behavior must not require an empty hit list.",
+        "No-answer tasks have no gold relevant-evidence set here. Exclude them from answerable-case Recall/MRR denominators, and report unsupported-claim behavior or source-scope rejection separately.",
+        "The absence of external sources in this package does not imply such sources are nonexistent or permanently inaccessible."
+      ],
+      "proposed_scoring_refinements": [
+        {
+          "kind": "proposed_scoring_refinement",
+          "status": "human_pending",
+          "recommendation": "Use an explicit no-answer evaluation branch. Do not fabricate required snippets, call an empty relevant set a failed recall, or treat a nonempty lexical result as an automatic answerability error."
+        }
+      ]
+    }
+  ]
+}

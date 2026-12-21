@@ -1,0 +1,110 @@
+{
+  "case_id": "AIR-BIZ-V1-DEV-005",
+  "owner_restricted_visible_state": {
+    "flight_instances": [
+      {
+        "available_seats": {
+          "basic_economy": 14,
+          "business": 12,
+          "economy": 5
+        },
+        "date": "2024-05-28",
+        "destination": "MSP",
+        "flight_number": "HAT237",
+        "origin": "DTW",
+        "prices": {
+          "basic_economy": 84,
+          "business": 430,
+          "economy": 184
+        },
+        "scheduled_arrival_time_est": "22:00:00",
+        "scheduled_departure_time_est": "20:00:00",
+        "status": "available"
+      },
+      {
+        "available_seats": {
+          "basic_economy": 6,
+          "business": 16,
+          "economy": 5
+        },
+        "date": "2024-05-20",
+        "destination": "MSP",
+        "flight_number": "HAT111",
+        "origin": "DTW",
+        "prices": {
+          "basic_economy": 60,
+          "business": 248,
+          "economy": 144
+        },
+        "scheduled_arrival_time_est": "07:00:00",
+        "scheduled_departure_time_est": "05:00:00",
+        "status": "available"
+      }
+    ],
+    "payment_methods": {
+      "certificate_7135104": {
+        "amount": 150.0,
+        "id": "certificate_7135104",
+        "source": "certificate"
+      },
+      "credit_card_2704119": {
+        "brand": "visa",
+        "id": "credit_card_2704119",
+        "last_four": "8019",
+        "source": "credit_card"
+      },
+      "credit_card_3786623": {
+        "brand": "visa",
+        "id": "credit_card_3786623",
+        "last_four": "1848",
+        "source": "credit_card"
+      },
+      "credit_card_5476036": {
+        "brand": "visa",
+        "id": "credit_card_5476036",
+        "last_four": "2090",
+        "source": "credit_card"
+      },
+      "gift_card_7218676": {
+        "amount": 126.0,
+        "id": "gift_card_7218676",
+        "source": "gift_card"
+      }
+    },
+    "selected_reservation": {
+      "cabin": "economy",
+      "created_at": "2024-05-04T09:24:39",
+      "destination": "MSP",
+      "flight_type": "one_way",
+      "flights": [
+        {
+          "date": "2024-05-28",
+          "destination": "MSP",
+          "flight_number": "HAT237",
+          "origin": "DTW",
+          "price": 139
+        }
+      ],
+      "insurance": "yes",
+      "nonfree_baggages": 0,
+      "origin": "DTW",
+      "passengers": [
+        {
+          "dob": "1993-06-15",
+          "first_name": "Emma",
+          "last_name": "Kim"
+        }
+      ],
+      "payment_history": [
+        {
+          "amount": 169,
+          "payment_id": "credit_card_5476036"
+        }
+      ],
+      "reservation_id": "4FDFNE",
+      "total_baggages": 0,
+      "user_id": "emma_kim_4489"
+    },
+    "user_id": "emma_kim_4489"
+  }
+}

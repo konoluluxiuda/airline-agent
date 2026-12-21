@@ -1,0 +1,85 @@
+{
+  "case_id": "AIR-BIZ-DEV-003",
+  "owner_restricted_visible_state": {
+    "flight_instances": [
+      {
+        "available_seats": {
+          "basic_economy": 4,
+          "business": 14,
+          "economy": 16
+        },
+        "date": "2024-05-18",
+        "destination": "ATL",
+        "flight_number": "HAT136",
+        "origin": "JFK",
+        "prices": {
+          "basic_economy": 74,
+          "business": 437,
+          "economy": 116
+        },
+        "scheduled_arrival_time_est": "21:30:00",
+        "scheduled_departure_time_est": "19:00:00",
+        "status": "available"
+      }
+    ],
+    "payment_methods": {
+      "certificate_5220820": {
+        "amount": 250.0,
+        "id": "certificate_5220820",
+        "source": "certificate"
+      },
+      "credit_card_5433008": {
+        "brand": "visa",
+        "id": "credit_card_5433008",
+        "last_four": "2194",
+        "source": "credit_card"
+      },
+      "credit_card_7817515": {
+        "brand": "visa",
+        "id": "credit_card_7817515",
+        "last_four": "9149",
+        "source": "credit_card"
+      },
+      "gift_card_1845925": {
+        "amount": 277.0,
+        "id": "gift_card_1845925",
+        "source": "gift_card"
+      }
+    },
+    "selected_reservation": {
+      "cabin": "business",
+      "created_at": "2024-05-09T09:16:52",
+      "destination": "ATL",
+      "flight_type": "one_way",
+      "flights": [
+        {
+          "date": "2024-05-18",
+          "destination": "ATL",
+          "flight_number": "HAT136",
+          "origin": "JFK",
+          "price": 1444
+        }
+      ],
+      "insurance": "yes",
+      "nonfree_baggages": 0,
+      "origin": "JFK",
+      "passengers": [
+        {
+          "dob": "1974-12-28",
+          "first_name": "Yusuf",
+          "last_name": "Muller"
+        }
+      ],
+      "payment_history": [
+        {
+          "amount": 1474,
+          "payment_id": "credit_card_5433008"
+        }
+      ],
+      "reservation_id": "1WFIRL",
+      "total_baggages": 2,
+      "user_id": "yusuf_muller_4960"
+    },
+    "user_id": "yusuf_muller_4960"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "case_id": "AIR-BIZ-V1-DEV-010",
+  "owner_restricted_visible_state": {
+    "flight_instances": [],
+    "payment_methods": {
+      "credit_card_5100220": {
+        "brand": "mastercard",
+        "id": "credit_card_5100220",
+        "last_four": "8119",
+        "source": "credit_card"
+      },
+      "credit_card_5252591": {
+        "brand": "visa",
+        "id": "credit_card_5252591",
+        "last_four": "5537",
+        "source": "credit_card"
+      },
+      "gift_card_5333120": {
+        "amount": 264.0,
+        "id": "gift_card_5333120",
+        "source": "gift_card"
+      }
+    },
+    "selected_reservation": null,
+    "user_id": "aarav_anderson_6237"
+  }
+}

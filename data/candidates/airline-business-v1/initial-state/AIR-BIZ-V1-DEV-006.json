@@ -1,0 +1,79 @@
+{
+  "case_id": "AIR-BIZ-V1-DEV-006",
+  "owner_restricted_visible_state": {
+    "flight_instances": [
+      {
+        "available_seats": {
+          "basic_economy": 8,
+          "business": 1,
+          "economy": 15
+        },
+        "date": "2024-05-16",
+        "destination": "LAS",
+        "flight_number": "HAT027",
+        "origin": "PHX",
+        "prices": {
+          "basic_economy": 60,
+          "business": 301,
+          "economy": 139
+        },
+        "scheduled_arrival_time_est": "14:00:00",
+        "scheduled_departure_time_est": "13:00:00",
+        "status": "available"
+      }
+    ],
+    "payment_methods": {
+      "certificate_9001327": {
+        "amount": 100.0,
+        "id": "certificate_9001327",
+        "source": "certificate"
+      },
+      "credit_card_8191674": {
+        "brand": "mastercard",
+        "id": "credit_card_8191674",
+        "last_four": "1609",
+        "source": "credit_card"
+      }
+    },
+    "selected_reservation": {
+      "cabin": "economy",
+      "created_at": "2024-05-05T04:23:47",
+      "destination": "LAS",
+      "flight_type": "one_way",
+      "flights": [
+        {
+          "date": "2024-05-16",
+          "destination": "LAS",
+          "flight_number": "HAT027",
+          "origin": "PHX",
+          "price": 200
+        }
+      ],
+      "insurance": "yes",
+      "nonfree_baggages": 0,
+      "origin": "PHX",
+      "passengers": [
+        {
+          "dob": "1992-03-25",
+          "first_name": "Chen",
+          "last_name": "Rossi"
+        },
+        {
+          "dob": "1955-09-07",
+          "first_name": "Aarav",
+          "last_name": "Rossi"
+        }
+      ],
+      "payment_history": [
+        {
+          "amount": 460,
+          "payment_id": "credit_card_8191674"
+        }
+      ],
+      "reservation_id": "2KC8YP",
+      "total_baggages": 1,
+      "user_id": "chen_rossi_8135"
+    },
+    "user_id": "chen_rossi_8135"
+  }
+}

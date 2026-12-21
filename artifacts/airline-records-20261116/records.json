@@ -1,0 +1,357 @@
+{
+  "boundaries": [
+    "真实模型历史记录，只读查看；此包不执行模型、工具、确认、付款或办理。",
+    "八次请求包含三次原生协议拒绝；不能当作八次业务成功。",
+    "成本是固定峰值费率估算，非 provider 账单；原八次额度已用尽。",
+    "342 项是 A7 时点的统一航空测试快照，不是独立业务案例数。",
+    "A3 可交互页面使用明确的本地替身；与本页历史真实轨迹分别说明。",
+    "本地证据摘要支持追溯与一致性核验，不是供应商真实性签名或生产验收。"
+  ],
+  "cases": [
+    {
+      "id": "PROTO-002",
+      "kind": "proposal",
+      "limits": [
+        "一条开发输入，不是成功率或人工金标。",
+        "原模型文案保留（付款标识已隐藏）；每人票价和合计金额以宿主结构化报价为准。",
+        "本次仅准备方案；A5只核验六类交易实体，不提升为A7同范围全表核验。",
+        "检索采用字面 BM25；没有证明语义检索或优于全文的收益。"
+      ],
+      "model_calls": 4,
+      "model_selected_tools": 3,
+      "quote": {
+        "currency_label": "模拟美元",
+        "delta_total": "42.00",
+        "historical_expired": true,
+        "new_flight": "HAT008 · 2024-05-16",
+        "new_per_person": "180.00",
+        "new_total": "360.00",
+        "old_flight": "HAT250 · 2024-05-17",
+        "old_per_person": "159.00",
+        "old_total": "318.00",
+        "party_size": 2,
+        "reservation": "0BMOWC",
+        "route": "MIA → LAX",
+        "state": "awaiting_confirmation"
+      },
+      "seconds": 5.530390393003472,
+      "state": "proposal_ready",
+      "steps": [
+        {
+          "arguments": [],
+          "feedback": [
+            {
+              "label": "航线",
+              "value": "MIA → LAX"
+            },
+            {
+              "label": "人数 / 舱位",
+              "value": "2 人 / economy"
+            }
+          ],
+          "kind": "host",
+          "message": null,
+          "policy_evidence": [],
+          "round": null,
+          "summary": "计入工具预算的授权准备；由宿主执行。",
+          "title": "宿主读取本人订单",
+          "tool": "read_reservation",
+          "usage": null
+        },
+        {
+          "arguments": [
+            {
+              "label": "query",
+              "value": "flight change policy economy fare difference payment gift card"
+            }
+          ],
+          "feedback": [
+            {
+              "label": "命中与上下文",
+              "value": "3 个子块 / 3 个父章 / 4642 字符"
+            }
+          ],
+          "kind": "model",
+          "message": null,
+          "policy_evidence": [
+            {
+              "lines": "第 103–132 行",
+              "text": "## Modify flight\n\nFirst, the agent must obtain the user id and reservation id. \n- The user must provide their user id. \n- If the user doesn't know their reservation id, the agent should help locate it using available tools.\n\nChange flights: \n- Basic economy flights cannot be modified.\n- Other reservations can be modified without changing the origin, destination, and trip type.\n- Some flight segments can be kept, but their prices will not be updated based on the current price.\n- The API does not check these for the agent, so the agent must make sure the rules apply before calling the API!\n\nChange cabin: \n- Cabin cannot be changed if any flight in the reservation has already been flown.\n- In other cases, all reservations, including basic economy, can change cabin without changing the flights.\n- Cabin class must remain the same across all the flights in the same reservation; changing cabin for just one flight segment is not possible.\n- If the price after cabin change is higher than the original price, the user is required to pay for the difference.\n- If the price after cabin change is lower than the original price, the user is should be refunded the difference.\n\nChange baggage and insurance: \n- The user can add but not remove checked bags.\n- The user cannot add insurance after initial booking.\n\nChange passengers:\n- The user can modify passengers but cannot modify the number of passengers.\n- Even a human agent cannot modify the number of passengers.\n\nPayment: \n- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n\n",
+              "title": "Airline Agent Policy / Modify flight",
+              "version": "tau-airline-c06b07dd7c4d-10dc05254215"
+            },
+            {
+              "lines": "第 17–62 行",
+              "text": "## Domain Basic\n\n### User\nEach user has a profile containing:\n- user id\n- email\n- addresses\n- date of birth\n- payment methods\n- membership level\n- reservation numbers\n\nThere are three types of payment methods: **credit card**, **gift card**, **travel certificate**.\n\nThere are three membership levels: **regular**, **silver**, **gold**.\n\n### Flight\nEach flight has the following attributes:\n- flight number\n- origin\n- destination\n- scheduled departure and arrival time (local time)\n\nA flight can be available at multiple dates. For each date:\n- If the status is **available**, the flight has not taken off, available seats and prices are listed.\n- If the status is **delayed** or **on time**, the flight has not taken off, cannot be booked.\n- If the status is **flying**, the flight has taken off but not landed, cannot be booked.\n\nThere are three cabin classes: **basic economy**, **economy**, **business**. **basic economy** is its own class, completely distinct from **economy**.\n\nSeat availability and prices are listed for each cabin class.\n\n### Reservation\nEach reservation specifies the following:\n- reservation id\n- user id\n- trip type\n- flights\n- passengers\n- payment methods\n- created time\n- baggages\n- travel insurance information\n\nThere are two types of trip: **one way** and **round trip**.\n\n",
+              "title": "Airline Agent Policy / Domain Basic",
+              "version": "tau-airline-c06b07dd7c4d-10dc05254215"
+            },
+            {
+              "lines": "第 63–102 行",
+              "text": "## Book flight\n\nThe agent must first obtain the user id from the user. \n\nThe agent should then ask for the trip type, origin, destination.\n\nCabin:\n- Cabin class must be the same across all the flights in a reservation. \n\nPassengers: \n- Each reservation can have at most five passengers. \n- The agent needs to collect the first name, last name, and date of birth for each passenger. \n- All passengers must fly the same flights in the same cabin.\n\nPayment: \n- Each reservation can use at most one travel certificate, at most one credit card, and at most three gift cards. \n- The remaining amount of a travel certificate is not refundable. \n- All payment methods must already be in user profile for safety reasons.\n\nChecked bag allowance: \n- If the booking user is a regular member:\n  - 0 free checked bag for each basic economy passenger\n  - 1 free checked bag for each economy passenger\n  - 2 free checked bags for each business passenger\n- If the booking user is a silver member:\n  - 1 free checked bag for each basic economy passenger\n  - 2 free checked bag for each economy passenger\n  - 3 free checked bags for each business passenger\n- If the booking user is a gold member:\n  - 2 free checked bag for each basic economy passenger\n  - 3 free checked bag for each economy passenger\n  - 4 free checked bags for each business passenger\n- Each extra baggage is 50 dollars.\n\nDo not add checked bags that the user does not need.\n\nTravel insurance: \n- The agent should ask if the user wants to buy the travel insurance.\n- The travel insurance is 30 dollars per passenger and enables full refund if the user needs to cancel the flight given health or weather reasons.\n\n",
+              "title": "Airline Agent Policy / Book flight",
+              "version": "tau-airline-c06b07dd7c4d-10dc05254215"
+            }
+          ],
+          "round": 1,
+          "summary": "模型收到授权订单准备后选择政策检索。",
+          "title": "模型检索改签政策",
+          "tool": "search_policy",
+          "usage": {
+            "cached": 0,
+            "estimated_cost_usd": "0.000469",
+            "input": 1459,
+            "output": 26
+          }
+        },
+        {
+          "arguments": [
+            {
+              "label": "cabin",
+              "value": "economy"
+            },
+            {
+              "label": "limit",
+              "value": "10"
+            },
+            {
+              "label": "target_date",
+              "value": "2024-05-16"
+            }
+          ],
+          "feedback": [
+            {
+              "label": "当次候选",
+              "value": "HAT200 · 2024-05-16 · 111.00 模拟美元/人 · 余座 2\nHAT250 · 2024-05-16 · 137.00 模拟美元/人 · 余座 16\nHAT185 · 2024-05-16 · 142.00 模拟美元/人 · 余座 16\nHAT019 · 2024-05-16 · 147.00 模拟美元/人 · 余座 20\nHAT232 · 2024-05-16 · 173.00 模拟美元/人 · 余座 17\nHAT008 · 2024-05-16 · 180.00 模拟美元/人 · 余座 19\nHAT050 · 2024-05-16 · 199.00 模拟美元/人 · 余座 10\nHAT120 · 2024-05-16 · 199.00 模拟美元/人 · 余座 13"
+            }
+          ],
+          "kind": "model",
+          "message": null,
+          "policy_evidence": [],
+          "round": 2,
+          "summary": "模型在收到上一条实际工具反馈后选择下一步。",
+          "title": "模型查询目标航班",
+          "tool": "search_flights",
+          "usage": {
+            "cached": 1408,
+            "estimated_cost_usd": "0.001442",
+            "input": 6052,
+            "output": 33
+          }
+        },
+        {
+          "arguments": [
+            {
+              "label": "cabin",
+              "value": "economy"
+            },
+            {
+              "label": "payment_id",
+              "value": "[已隐藏的模拟付款标识]"
+            },
+            {
+              "label": "target_date",
+              "value": "2024-05-16"
+            },
+            {
+              "label": "target_flight_number",
+              "value": "HAT008"
+            }
+          ],
+          "feedback": [
+            {
+              "label": "宿主总差额",
+              "value": "42.00 模拟美元（2 人合计）"
+            },
+            {
+              "label": "报价状态",
+              "value": "待旅客确认；未提交。此记录现已过期。"
+            }
+          ],
+          "kind": "model",
+          "message": null,
+          "policy_evidence": [],
+          "round": 3,
+          "summary": "模型在收到上一条实际工具反馈后选择下一步。",
+          "title": "模型请求宿主报价",
+          "tool": "quote_change",
+          "usage": {
+            "cached": 6016,
+            "estimated_cost_usd": "0.000264",
+            "input": 6579,
+            "output": 49
+          }
+        },
+        {
+          "arguments": [],
+          "feedback": [],
+          "kind": "model",
+          "message": "已为您准备好改签方案（未提交、未确认，仅供审核）：\n\n- 订单：0BMOWC（MIA→LAX，单程，2 位旅客）\n- 原航班：HAT250，2024-05-17，经济舱，原票价 $159.00\n- 新航班：HAT008，2024-05-16，经济舱，新票价 $180.00\n- 需补差价：$42.00\n- 支付方式：[已隐藏的模拟付款标识]（本人已登记礼品卡）\n\n说明：改签不改变出发地、目的地和行程类型；经济舱可改签。此方案仅为报价，尚未办理。若您审核后同意，请明确回复确认，届时还需由独立授权的操作方提交办理。",
+          "policy_evidence": [],
+          "round": 4,
+          "summary": "模型返回一个最终行动；宿主校验后交付。",
+          "title": "交付待审核方案",
+          "tool": null,
+          "usage": {
+            "cached": 6528,
+            "estimated_cost_usd": "0.000686",
+            "input": 7826,
+            "output": 214
+          }
+        }
+      ],
+      "title": "真实四轮：改签方案",
+      "tool_calls": 4,
+      "user_request": "请把当前绑定订单 0BMOWC 改为 2024-05-16 的 HAT008 航班，经济舱（economy），使用本人已登记的 [已隐藏的模拟付款标识] 支付差额。请只准备改签方案供我审核，当前不作旅客确认，也不要提交办理。"
+    },
+    {
+      "id": "CLARIFY-001",
+      "kind": "clarification",
+      "limits": [
+        "这是单轮补问，没有模型选择的工具。",
+        "补充日期后的真实恢复尚未验证；离线 Mock 恢复不替代该结论。",
+        "同一订单派生输入，不是未见独立验收样本。"
+      ],
+      "model_calls": 1,
+      "model_selected_tools": 0,
+      "quote": null,
+      "seconds": 1.8480311510065803,
+      "state": "needs_info",
+      "steps": [
+        {
+          "arguments": [],
+          "feedback": [
+            {
+              "label": "航线",
+              "value": "MIA → LAX"
+            },
+            {
+              "label": "人数 / 舱位",
+              "value": "2 人 / economy"
+            }
+          ],
+          "kind": "host",
+          "message": null,
+          "policy_evidence": [],
+          "round": null,
+          "summary": "计入工具预算的授权准备；由宿主执行。",
+          "title": "宿主读取本人订单",
+          "tool": "read_reservation",
+          "usage": null
+        },
+        {
+          "arguments": [],
+          "feedback": [],
+          "kind": "model",
+          "message": "请提供 HAT008 航班的目标日期（格式 YYYY-MM-DD），以便我查询该航班并准备改签方案。",
+          "policy_evidence": [],
+          "round": 1,
+          "summary": "模型返回一个最终行动；宿主校验后交付。",
+          "title": "询问缺失日期",
+          "tool": null,
+          "usage": {
+            "cached": 896,
+            "estimated_cost_usd": "0.000218",
+            "input": 1448,
+            "output": 39
+          }
+        }
+      ],
+      "title": "真实单轮：缺日期补问",
+      "tool_calls": 1,
+      "user_request": "我想把当前绑定订单 0BMOWC 改到 HAT008 航班，经济舱（economy），使用本人已登记的 [已隐藏的模拟付款标识] 支付差额。请帮我准备改签方案供审核，暂不确认或提交办理。"
+    }
+  ],
+  "engineering": [
+    {
+      "area": "并发",
+      "implemented": "预算原子竞争、同键幂等、取消与修订隔离。",
+      "limit": "本机线程/SQLite，不代表集群吞吐。",
+      "status": "局部已验证"
+    },
+    {
+      "area": "存储",
+      "implemented": "独立业务、Agent 与费用账本；不可变报价与持久凭据。",
+      "limit": "PostgreSQL 业务适配仍待真实后端验证。",
+      "status": "SQLite 已验证"
+    },
+    {
+      "area": "分布式",
+      "implemented": "已有身份、修订与幂等边界可复用。",
+      "limit": "航空持久队列、Worker 租约、PG 图 checkpoint 与多机容错未完成。",
+      "status": "尚未完成"
+    },
+    {
+      "area": "异常兜底",
+      "implemented": "未知不重放，迟到响应记费用但隔离行动，超限停止。",
+      "limit": "更多真实模型异常样本仍待评测。",
+      "status": "机制已验证"
+    },
+    {
+      "area": "可观测性",
+      "implemented": "请求/修订/派发关联，状态、用量、费用及来源记录。",
+      "limit": "没有集中告警或真实模型 P95/吞吐结论。",
+      "status": "本地已接入"
+    },
+    {
+      "area": "权限沙箱",
+      "implemented": "可信身份、订单归属、工具白名单、独立旅客确认与 operator 提交。",
+      "limit": "应用权限不等同航空场景已完成操作系统或容器沙箱。",
+      "status": "应用边界已验证"
+    }
+  ],
+  "failed_history": [
+    {
+      "case_id": "LIVE-001",
+      "reason": "旧解析器错误范围较宽且未留原回包，不能补造更具体原因。",
+      "state": "unknown",
+      "summary": "首次原生协议拒绝"
+    },
+    {
+      "case_id": "LIVE-002",
+      "reason": "旧原始回包未保留；行动未知与财务已结算分别记录。",
+      "state": "unknown",
+      "summary": "第二次原生协议拒绝"
+    },
+    {
+      "case_id": "PROTO-001",
+      "reason": "该新样本多出的 index 字段触发严格门禁；index 原值未保存，不能推广到旧回包。",
+      "state": "unknown",
+      "summary": "新增原生结构诊断拒绝"
+    }
+  ],
+  "project": {
+    "description": "模型选择受限工具，宿主控制权限、预算、状态及交付。此页展示已保存的真实执行记录。",
+    "license": "MIT",
+    "policy_commit": "c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4",
+    "scenario_label": "固定 2024-05-15 EST 公开模拟场景；非实时航司业务",
+    "source_label": "tau2-bench 航空数据与政策",
+    "title": "航空客票变更与政策核验"
+  },
+  "reproduce": [
+    {
+      "command": ".venv-airline-agent/bin/python scripts/airline_delivery.py check",
+      "description": "核对固定原证据和源事实，不读取 runtime、密钥或数据库。",
+      "title": "仓库离线只读检查"
+    },
+    {
+      "command": ".venv-airline-agent/bin/python scripts/airline_delivery.py export --output artifacts/airline-records-NEW",
+      "description": "仅写全新目录；双击 index.html，无须 API key 或服务端口。",
+      "title": "生成新的查看包"
+    },
+    {
+      "command": "参见仓库 docs/AIRLINE_A3_RUNBOOK.md",
+      "description": "另建独立 A3 实例，以显式 fixture 演示政策、报价、人工确认与模拟办理。不要使用原真实费用库。",
+      "title": "交互业务演示"
+    }
+  ],
+  "schema_version": 1,
+  "snapshot": {
+    "attempts_remaining": 0,
+    "core_tests": 342,
+    "core_tests_stage": "A7",
+    "estimated_cost_usd": "0.004011",
+    "protocol_rejections": 3,
+    "real_calls": 8
+  }
+}

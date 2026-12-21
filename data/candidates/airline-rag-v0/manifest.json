@@ -1,0 +1,97 @@
+{
+  "created_date": "2026-11-14",
+  "timezone": "Asia/Shanghai",
+  "candidate_only": true,
+  "activated": false,
+  "preparation_script": "experiments/airline_rag/prepare_policy.py",
+  "preparation_script_sha256": "b2d38ab904205ba3fd721ac42fabf8d17b74fcb152f25d7e0200be4c71b69cf1",
+  "snapshot_commit": "c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4",
+  "capture_manifest": "evidence/data-first-audit-20261114/capture-manifest.json",
+  "capture_manifest_sha256": "05316f8a1535b5648009c60aeafe5f915c2b16b477cf599015b270f2039c9b1b",
+  "captured_files": {
+    "reference/data-first-audit-20261114/tau/data/tau2/domains/airline/policy.md": {
+      "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4/data/tau2/domains/airline/policy.md",
+      "bytes": 7676,
+      "sha256": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4"
+    },
+    "reference/data-first-audit-20261114/tau/LICENSE": {
+      "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4/LICENSE",
+      "bytes": 1072,
+      "sha256": "e67c5aa0074dfcaefd3c3a1aedb94cb539234aecd15d5a972574e3200e6252fe"
+    }
+  },
+  "source_id": "tau-airline-policy-10dc0525421521208be3",
+  "source_sha256": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4",
+  "source_url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4/data/tau2/domains/airline/policy.md",
+  "authority_kind": "benchmark_policy",
+  "policy_version": "tau-airline-c06b07dd7c4d-10dc05254215",
+  "scenario_clock": {
+    "raw": "2024-05-15 15:00:00 EST",
+    "meaning": "fixed benchmark scenario time, not a policy effective date",
+    "timezone_label": "EST",
+    "utc_conversion_performed": false
+  },
+  "effective_from": null,
+  "effective_to": null,
+  "effective_dates_status": "unknown_not_inferred_from_scenario_clock",
+  "license": "MIT",
+  "index_file_allowlist": [
+    "corpus/parents.jsonl",
+    "corpus/children.jsonl"
+  ],
+  "model_input_file": "development/inputs.jsonl",
+  "internal_association_key": "case_id",
+  "model_message_field": "input",
+  "review_only_files_never_index": [
+    "review-only/annotations.jsonl"
+  ],
+  "case_metadata": {
+    "split": "development",
+    "origin": "synthetic_ai_authored",
+    "human_review_status": "human_pending",
+    "independent_acceptance_set": false
+  },
+  "chunking": {
+    "parent": "level1 intro and each level2 section",
+    "children": "level3 boundaries then bounded original spans",
+    "maximum_child_characters": 900,
+    "parent_limit_exclusive": 6000,
+    "overlap_characters": 0
+  },
+  "files": {
+    "README.md": {
+      "bytes": 4460,
+      "sha256": "c92c9a527f3d10844ebfbd86ab596bb54330b3b6255acd0bf001bcbec92b5271"
+    },
+    "corpus/children.jsonl": {
+      "bytes": 25749,
+      "sha256": "5a299c884bcca7fd51070f50cc0fc9c8d7b3727741e97f95c8d79b6788505507"
+    },
+    "corpus/parents.jsonl": {
+      "bytes": 15009,
+      "sha256": "70c700b53433fb8a26dd01a8ab3a731b39361a19a6c765cc7c7b2c8c127e4d5b"
+    },
+    "development/inputs.jsonl": {
+      "bytes": 2830,
+      "sha256": "feefccddafdb47834a18b2696cc0db1b6bb782e9ccd60070225d77f867c690eb"
+    },
+    "review-only/annotations.jsonl": {
+      "bytes": 26982,
+      "sha256": "73ff4636494955989f2870d0c31afba39904d4cdebc4a78a6d44b33573430765"
+    },
+    "source/LICENSE": {
+      "bytes": 1072,
+      "sha256": "e67c5aa0074dfcaefd3c3a1aedb94cb539234aecd15d5a972574e3200e6252fe"
+    },
+    "source/policy.md": {
+      "bytes": 7676,
+      "sha256": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4"
+    },
+    "validation.json": {
+      "bytes": 1110,
+      "sha256": "ae32af6b2d40227afadb2c61624168b5f1334b16b28775f0870e079009cecea8"
+    }
+  },
+  "manifest_self_hash_included": false,
+  "validation_scope": "static provenance, exact offsets/coverage, bounds and oracle separation; not retrieval quality or approved labels"
+}

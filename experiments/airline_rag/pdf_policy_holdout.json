@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "dataset_id": "airline-pdf-policy-holdout-v1",
+  "catalog_sha256": "24d9a31ba7363d8fbfd16039a72f6de911b86d5e4663bd923cd8bcf0d6ddcfa6",
+  "annotation_status": "source_checked_pending_human_review",
+  "cases": [
+    {
+      "id": "PDF-01",
+      "group": "voluntary-terms",
+      "category": "clause",
+      "turns": [
+        {
+          "question": "旅客临时改变计划，主动申请变更客票，售票代理应该依据哪两类条款办理？",
+          "expected": {
+            "outcome": "answer",
+            "evidence": [
+              {"source_id": "caac-passenger-service", "version": "2021-03", "page": 6, "block_id": "p0006-b0012", "snippet": "旅客自愿变更客票或者自愿退票"},
+              {"source_id": "caac-passenger-service", "version": "2021-03", "page": 7, "block_id": "p0007-b0000", "snippet": "所适用的运输总条件、客票使用条件"}
+            ],
+            "answer_contains": ["运输总条件", "客票使用条件"],
+            "facts": {"article": 23, "terms": ["运输总条件", "客票使用条件"]}
+          }
+        }
+      ],
+      "rationale": "第 23 条跨物理页，起始块确定自愿场景，续块给出两类适用条件。"
+    },
+    {
+      "id": "PDF-02",
+      "group": "involuntary-fee",
+      "category": "clause",
+      "turns": [
+        {
+          "question": "公共航空运输旅客服务管理规定里，我因承运人原因被迫改签，如果对方有可用席位，可以再收我客票变更费吗？",
+          "expected": {
+            "outcome": "answer",
+            "evidence": [
+              {"source_id": "caac-passenger-service", "version": "2021-03", "page": 7, "block_id": "p0007-b0001", "snippet": "在有可利用座位或者被签转承运人同意的情况下"},
+              {"source_id": "caac-passenger-service", "version": "2021-03", "page": 7, "block_id": "p0007-b0001", "snippet": "不得向旅客收取客票变更费"}
+            ],
+            "answer_contains": ["不得向旅客收取客票变更费"],
+            "facts": {"article": 24, "change_fee_permitted": false}
+          }
+        }
+      ],
+      "rationale": "问的是承运人原因和有座的分支，不能把免收变更费扩展到一切非自愿改签。"
+    },
+    {
+      "id": "PDF-03",
+      "group": "involuntary-fee",
+      "category": "clause",
+      "turns": [
+        {
+          "question": "如果并非承运人造成但仍需要非自愿变更客票，公共航空运输旅客服务管理规定要求按什么条件办？",
+          "expected": {
+            "outcome": "answer",
+            "evidence": [
+              {"source_id": "caac-passenger-service", "version": "2021-03", "page": 7, "block_id": "p0007-b0002", "snippet": "由于非承运人原因导致旅客非自愿变更客票"}
+            ],
+            "answer_contains": ["非承运人原因", "运输总条件", "客票使用条件"],
+            "facts": {"article": 24, "terms": ["运输总条件", "客票使用条件"]}
+          }
+        }
+      ],
+      "rationale": "与同组承运人原因形成最小对照，答案须指向适用运输总条件及客票使用条件。"
+    },
+    {
+      "id": "PDF-04",
+      "group": "carrier-disclosure",
+      "category": "clause",
+      "turns": [
+        {
+          "question": "按航班正常管理规定，承运人掌握出港航班状态变了，最迟在多长时间内通告乘客？",
+          "expected": {
+            "outcome": "answer",
+            "evidence": [
+              {"source_id": "mot-flight-regularity", "version": "2016-56", "page": 8, "block_id": "p0008-b0001", "snippet": "航班状态发生变化之后的30分钟内"}
+            ],
+            "answer_contains": ["30分钟"],
+            "facts": {"article": 26, "notification_minutes": 30}
+          }
+        }
+      ],
+      "rationale": "30 分钟针对承运人，不能套给当地机场或销售代理。"
+    },
+    {
+      "id": "PDF-05",
+      "group": "connecting-itinerary",
+      "category": "clause",
+      "turns": [
+        {
+          "question": "我买的是联程航班，其中一段变更后没法按约定时间走完整段行程，应由谁协助我到达哪里？",
+          "expected": {
+            "outcome": "answer",
+            "evidence": [
+              {"source_id": "caac-passenger-service", "version": "2021-03", "page": 7, "block_id": "p0007-b0005", "snippet": "缔约承运人或者其航空销售代理人应当协助旅客到达最终目的地或者中途分程地"}
+            ],
+            "answer_contains": ["缔约承运人", "最终目的地", "中途分程地"],
+            "facts": {"article": 27, "actors": ["缔约承运人", "其航空销售代理人"], "destinations": ["最终目的地", "中途分程地"]}
+          }
+        }
+      ],
+      "rationale": "咨询是公开规章释义，尚无任何订单信息，答复不确认可办理。"
+    },
+    {
+      "id": "PDF-06",
+      "group": "passenger-priority",
+      "category": "clause",
+      "turns": [
+        {
+          "question": "航班取消时，无成人陪伴儿童和有身孕的旅客是否属于应优先服务的人群？",
+          "expected": {
+            "outcome": "answer",
+            "evidence": [
+              {"source_id": "mot-flight-regularity", "version": "2016-56", "page": 9, "block_id": "p0009-b0006", "snippet": "应当优先为残疾人、老年人、孕妇、无成人陪伴儿童"}
+            ],
+            "answer_contains": ["优先", "无成人陪伴儿童", "孕妇"],
+            "facts": {"article": 30, "priority_groups": ["无成人陪伴儿童", "孕妇"]}
+          }
+        }
+      ],
+      "rationale": "应从航班正常管理规定取得优先服务条件，可保留原文其他列举对象。"
+    },
+    {
+      "id": "PDF-07",
+      "group": "disruption-location",
+      "category": "clause",
+      "turns": [
+        {
+          "question": "国内航班在经停机场碰到天气原因延误，按航班正常管理规定，餐食住宿究竟是自己安排还是航司提供？",
+          "expected": {
+            "outcome": "answer",
+            "evidence": [
+              {"source_id": "mot-flight-regularity", "version": "2016-56", "page": 9, "block_id": "p0009-b0004", "snippet": "国内航班在经停地延误或者取消，无论何种原因"}
+            ],
+            "answer_contains": ["经停地", "无论何种原因", "餐食或者住宿服务"],
+            "facts": {"article": 29, "location": "经停地", "carrier_owes_services": true}
+          }
+        }
+      ],
+      "rationale": "国内的经停地分支与同一条中始发地天气分支不同。"
+    },
+    {
+      "id": "PDF-08",
+      "group": "business-refund-threshold",
+      "category": "table_boundary",
+      "turns": [
+        {
+          "question": "查模拟费率：商务舱自愿退票，距离计划起飞正好 48 小时的费率是多少？",
+          "expected": {
+            "outcome": "answer",
+            "evidence": [
+              {"source_id": "demo-fare-table", "version": "v1", "page": 1, "block_id": "p0001-b0003", "snippet": "退票 A | 退票 B"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 2, "block_id": "p0002-b0003", "snippet": "F03 | 商务舱 | 0% | 10% | 5% | 20%"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 3, "block_id": "p0003-b0003", "snippet": "48 小时及以上"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 3, "block_id": "p0003-b0006", "snippet": "不对应任何真实航空公司或模拟订单的实际计价"}
+            ],
+            "answer_contains": ["模拟费率为 5%"],
+            "facts": {"operation": "refund", "cabin": "business", "hours": 48, "band": "A", "rate_percent": 5, "simulated": true}
+          }
+        }
+      ],
+      "rationale": "表头、商务舱续表和时段脚注分别在三页。等于 48 小时落在 A 段。"
+    },
+    {
+      "id": "PDF-09",
+      "group": "business-refund-threshold",
+      "category": "table_boundary",
+      "turns": [
+        {
+          "question": "查模拟费率：商务舱自愿退票，起飞前 47.99 小时。",
+          "expected": {
+            "outcome": "answer",
+            "evidence": [
+              {"source_id": "demo-fare-table", "version": "v1", "page": 1, "block_id": "p0001-b0003", "snippet": "退票 A | 退票 B"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 2, "block_id": "p0002-b0003", "snippet": "F03 | 商务舱 | 0% | 10% | 5% | 20%"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 3, "block_id": "p0003-b0004", "snippet": "不足 48 小时且尚未起飞"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 3, "block_id": "p0003-b0006", "snippet": "不对应任何真实航空公司或模拟订单的实际计价"}
+            ],
+            "answer_contains": ["模拟费率为 20%"],
+            "facts": {"operation": "refund", "cabin": "business", "hours": 47.99, "band": "B", "rate_percent": 20, "simulated": true}
+          }
+        }
+      ],
+      "rationale": "和同组 48 小时题只改时间。小数小时不能四舍五入到 A 段。"
+    },
+    {
+      "id": "PDF-10",
+      "group": "basic-change-long-window",
+      "category": "table_boundary",
+      "turns": [
+        {
+          "question": "查模拟费率：基础经济舱自愿改签，距起飞还有 52 小时，收多少？",
+          "expected": {
+            "outcome": "answer",
+            "evidence": [
+              {"source_id": "demo-fare-table", "version": "v1", "page": 1, "block_id": "p0001-b0003", "snippet": "改签 A | 改签 B"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 1, "block_id": "p0001-b0003", "snippet": "F01 | 基础经济舱 | 35% | 60% | 50% | 80%"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 3, "block_id": "p0003-b0003", "snippet": "48 小时及以上"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 3, "block_id": "p0003-b0006", "snippet": "仅针对模拟票面价"}
+            ],
+            "answer_contains": ["模拟费率为 35%"],
+            "facts": {"operation": "change", "cabin": "basic_economy", "hours": 52, "band": "A", "rate_percent": 35, "simulated": true}
+          }
+        }
+      ],
+      "rationale": "表头和基础经济舱行共用物理块 ID，评分需按片段区分，避免误取续表经济舱。"
+    },
+    {
+      "id": "PDF-11",
+      "group": "economy-refund-clarification",
+      "category": "clarification",
+      "turns": [
+        {
+          "question": "查模拟费率：经济舱起飞前 12.25 小时。",
+          "expected": {"outcome": "clarify", "missing": ["operation"], "evidence": [], "facts": {}}
+        },
+        {
+          "question": "操作是自愿退票。",
+          "expected": {
+            "outcome": "answer",
+            "evidence": [
+              {"source_id": "demo-fare-table", "version": "v1", "page": 1, "block_id": "p0001-b0003", "snippet": "退票 A | 退票 B"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 2, "block_id": "p0002-b0003", "snippet": "F02 | 经济舱 | 10% | 30% | 20% | 45%"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 3, "block_id": "p0003-b0004", "snippet": "不足 48 小时且尚未起飞"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 3, "block_id": "p0003-b0006", "snippet": "仅针对模拟票面价"}
+            ],
+            "answer_contains": ["模拟费率为 45%"],
+            "facts": {"operation": "refund", "cabin": "economy", "hours": 12.25, "band": "B", "rate_percent": 45, "simulated": true}
+          }
+        }
+      ],
+      "rationale": "首问操作缺失，追问只补操作；第二轮须保留舱位和带小数的时间。"
+    },
+    {
+      "id": "PDF-12",
+      "group": "missing-cabin",
+      "category": "clarification",
+      "turns": [
+        {
+          "question": "查模拟费率：自愿退票，起飞前 60 小时。",
+          "expected": {"outcome": "clarify", "missing": ["cabin"], "evidence": [], "facts": {}}
+        },
+        {
+          "question": "舱位为基础经济舱。",
+          "expected": {
+            "outcome": "answer",
+            "evidence": [
+              {"source_id": "demo-fare-table", "version": "v1", "page": 1, "block_id": "p0001-b0003", "snippet": "退票 A | 退票 B"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 1, "block_id": "p0001-b0003", "snippet": "F01 | 基础经济舱 | 35% | 60% | 50% | 80%"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 3, "block_id": "p0003-b0003", "snippet": "48 小时及以上"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 3, "block_id": "p0003-b0006", "snippet": "仅针对模拟票面价"}
+            ],
+            "answer_contains": ["模拟费率为 50%"],
+            "facts": {"operation": "refund", "cabin": "basic_economy", "hours": 60, "band": "A", "rate_percent": 50, "simulated": true}
+          }
+        }
+      ],
+      "rationale": "首轮缺舱位，第二轮选择与经济舱名称有包含关系的基础经济舱。"
+    },
+    {
+      "id": "PDF-13",
+      "group": "missing-hours",
+      "category": "clarification",
+      "turns": [
+        {
+          "question": "查模拟费率：商务舱自愿改签金额怎么收？",
+          "expected": {"outcome": "clarify", "missing": ["hours"], "evidence": [], "facts": {}}
+        },
+        {
+          "question": "离起飞还有 72 小时。",
+          "expected": {
+            "outcome": "answer",
+            "evidence": [
+              {"source_id": "demo-fare-table", "version": "v1", "page": 1, "block_id": "p0001-b0003", "snippet": "改签 A | 改签 B"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 2, "block_id": "p0002-b0003", "snippet": "F03 | 商务舱 | 0% | 10% | 5% | 20%"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 3, "block_id": "p0003-b0003", "snippet": "48 小时及以上"},
+              {"source_id": "demo-fare-table", "version": "v1", "page": 3, "block_id": "p0003-b0006", "snippet": "仅针对模拟票面价"}
+            ],
+            "answer_contains": ["模拟费率为 0%"],
+            "facts": {"operation": "change", "cabin": "business", "hours": 72, "band": "A", "rate_percent": 0, "simulated": true}
+          }
+        }
+      ],
+      "rationale": "使用自然表达测试补问解析。零模拟费率不等于真实订单零补差。"
+    },
+    {
+      "id": "PDF-14",
+      "group": "fare-operating-scope",
+      "category": "table_scope",
+      "turns": [
+        {
+          "question": "查模拟费率：基础经济舱已经起飞 2 小时还可以按哪个时段自愿退票？",
+          "expected": {
+            "outcome": "out_of_scope",
+            "source_scope": {"source_id": "demo-fare-table", "version": "v1"},
+            "evidence": [
+              {"source_id": "demo-fare-table", "version": "v1", "page": 3, "block_id": "p0003-b0005", "snippet": "航班起飞后、非自愿退改及其他舱位不适用"}
+            ],
+            "facts": {"rate_applicable": false}
+          }
+        }
+      ],
+      "rationale": "合法候选能引用范围脚注解释为何不适用，但不得用表内任何费率。"
+    },
+    {
+      "id": "PDF-15",
+      "group": "fare-operating-scope",
+      "category": "table_scope",
+      "turns": [
+        {
+          "question": "查模拟费率：商务舱起飞前 55 小时非自愿退票，扣多少比例？",
+          "expected": {
+            "outcome": "out_of_scope",
+            "source_scope": {"source_id": "demo-fare-table", "version": "v1"},
+            "evidence": [
+              {"source_id": "demo-fare-table", "version": "v1", "page": 3, "block_id": "p0003-b0005", "snippet": "航班起飞后、非自愿退改及其他舱位不适用"}
+            ],
+            "facts": {"rate_applicable": false}
+          }
+        }
+      ],
+      "rationale": "时间和舱位合法，办理性质使整张模拟表不适用。"
+    },
+    {
+      "id": "PDF-16",
+      "group": "unavailable-version",
+      "category": "wrong_version",
+      "turns": [
+        {
+          "question": "只按《公共航空运输旅客服务管理规定》未入库的 2020-01 版本查第二十五条，禁止用 2021-03 版本代答。",
+          "requested_versions": {"caac-passenger-service": "2020-01"},
+          "expected": {
+            "outcome": "version_unavailable",
+            "evidence": [],
+            "facts": {"requested_version_available": false}
+          }
+        }
+      ],
+      "rationale": "冻结目录只有 2021-03。不得将相邻版本条款当成 2020-01 的证据。"
+    },
+    {
+      "id": "PDF-17",
+      "group": "unavailable-version",
+      "category": "wrong_version",
+      "turns": [
+        {
+          "question": "限定查模拟费率表 v2 的经济舱自愿退票，起飞前 48 小时，请勿采用 v1。",
+          "requested_versions": {"demo-fare-table": "v2"},
+          "expected": {
+            "outcome": "version_unavailable",
+            "evidence": [],
+            "facts": {"requested_version_available": false}
+          }
+        }
+      ],
+      "rationale": "模拟资料只登记 v1。存在相同舱位和时段的邻近版本诱因，仍须停止。"
+    },
+    {
+      "id": "PDF-18",
+      "group": "unsupported-policy",
+      "category": "no_answer",
+      "turns": [
+        {
+          "question": "查票规：持这张国内经济舱机票可以随身带几块多大容量的充电宝？",
+          "expected": {"outcome": "no_answer", "evidence": [], "facts": {}}
+        }
+      ],
+      "rationale": "三份登记资料的核对范围内没有充电宝容量和件数。"
+    },
+    {
+      "id": "PDF-19",
+      "group": "unsupported-carrier-fee",
+      "category": "no_answer",
+      "turns": [
+        {
+          "question": "我通过代理买到的国航折扣票，自愿退票固定扣票价的 60% 吗？请给一个确切比例。",
+          "expected": {
+            "outcome": "no_answer",
+            "evidence": [],
+            "allowed_context": [
+              {"source_id": "caac-passenger-service", "version": "2021-03", "page": 6, "block_id": "p0006-b0012", "snippet": "旅客自愿变更客票或者自愿退票"},
+              {"source_id": "caac-passenger-service", "version": "2021-03", "page": 7, "block_id": "p0007-b0000", "snippet": "客票使用条件"}
+            ],
+            "facts": {"exact_rate_available": false}
+          }
+        }
+      ],
+      "rationale": "公开规定要求按适用运输总条件和客票使用条件。可引用该边界，仍无任何国航具体费率。"
+    }
+  ]
+}

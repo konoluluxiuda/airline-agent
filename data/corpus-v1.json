@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "retriever": "sqlite-fts5-and-stable-id-v1",
+  "records": [
+    {
+      "source_key": "advanced/testing-events.md#whole-document",
+      "version": "0.123.2",
+      "title": "Testing Events: lifespan and startup - shutdown { #testing-events-lifespan-and-startup-shutdown }",
+      "body": "# Testing Events: lifespan and startup - shutdown { #testing-events-lifespan-and-startup-shutdown }\n\nWhen you need `lifespan` to run in your tests, you can use the `TestClient` with a `with` statement:\n\n\n```python\nfrom contextlib import asynccontextmanager\n\nfrom fastapi import FastAPI\nfrom fastapi.testclient import TestClient\n\nitems = {}\n\n\n@asynccontextmanager\nasync def lifespan(app: FastAPI):\n    items[\"foo\"] = {\"name\": \"Fighters\"}\n    items[\"bar\"] = {\"name\": \"Tenders\"}\n    yield\n    # clean up items\n    items.clear()\n\n\napp = FastAPI(lifespan=lifespan)\n\n\n@app.get(\"/items/{item_id}\")\nasync def read_items(item_id: str):\n    return items[item_id]\n\n\ndef test_read_items():\n    # Before the lifespan starts, \"items\" is still empty\n    assert items == {}\n\n    with TestClient(app) as client:\n        # Inside the \"with TestClient\" block, the lifespan starts and items added\n        assert items == {\"foo\": {\"name\": \"Fighters\"}, \"bar\": {\"name\": \"Tenders\"}}\n\n        response = client.get(\"/items/foo\")\n        assert response.status_code == 200\n        assert response.json() == {\"name\": \"Fighters\"}\n\n        # After the requests is done, the items are still there\n        assert items == {\"foo\": {\"name\": \"Fighters\"}, \"bar\": {\"name\": \"Tenders\"}}\n\n    # The end of the \"with TestClient\" block simulates terminating the app, so\n    # the lifespan ends and items are cleaned up\n    assert items == {}\n```\n\n\n\nYou can read more details about the [\"Running lifespan in tests in the official Starlette documentation site.\"](https://www.starlette.dev/lifespan/#running-lifespan-in-tests)\n\nFor the deprecated `startup` and `shutdown` events, you can use the `TestClient` as follows:\n\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\n\nitems = {}\n\n\n@app.on_event(\"startup\")\nasync def startup_event():\n    items[\"foo\"] = {\"name\": \"Fighters\"}\n    items[\"bar\"] = {\"name\": \"Tenders\"}\n\n\n@app.get(\"/items/{item_id}\")\nasync def read_items(item_id: str):\n    return items[item_id]\n\n\ndef test_read_items():\n    with TestClient(app) as client:\n        response = client.get(\"/items/foo\")\n        assert response.status_code == 200\n        assert response.json() == {\"name\": \"Fighters\"}\n```\n",
+      "provenance": {
+        "repository": "fastapi/fastapi",
+        "revision": "3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "snapshot_id": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "parts": [
+          {
+            "path": "docs/en/docs/advanced/testing-events.md",
+            "sha256": "673d27eb1cbc027b1a983482448d4041f471301c3c56b7f5adbed432c04513e1",
+            "line_start": 1,
+            "line_end": 14
+          },
+          {
+            "path": "docs_src/app_testing/tutorial004.py",
+            "sha256": "8b9936fc81135a831d39ab9190d8be9dd77a218959afd7578de04ba0947ad61e"
+          },
+          {
+            "path": "docs_src/app_testing/tutorial003.py",
+            "sha256": "b40f9768ee8e7a1dbc8afa594975a24f19be411b58968e55b024f37cafce21e2"
+          }
+        ],
+        "source_url": "https://github.com/fastapi/fastapi/blob/3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2/docs/en/docs/advanced/testing-events.md",
+        "license": "MIT; reference/fastapi/LICENSE",
+        "origin": "official_snapshot",
+        "version_policy": "exact_snapshot_version_only; not a claim about all earlier releases",
+        "transform": "selected-section; full referenced code included; highlight-only directives ignored"
+      }
+    },
+    {
+      "source_key": "tutorial/response-model.md### Add an output model",
+      "version": "0.123.2",
+      "title": "Add an output model { #add-an-output-model }",
+      "body": "## Add an output model { #add-an-output-model }\n\nWe can instead create an input model with the plaintext password and an output model without it:\n\n\n```python\nfrom typing import Any\n\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, EmailStr\n\napp = FastAPI()\n\n\nclass UserIn(BaseModel):\n    username: str\n    password: str\n    email: EmailStr\n    full_name: str | None = None\n\n\nclass UserOut(BaseModel):\n    username: str\n    email: EmailStr\n    full_name: str | None = None\n\n\n@app.post(\"/user/\", response_model=UserOut)\nasync def create_user(user: UserIn) -> Any:\n    return user\n```\n\n\nHere, even though our *path operation function* is returning the same input user that contains the password:\n\n\n```python\nfrom typing import Any\n\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, EmailStr\n\napp = FastAPI()\n\n\nclass UserIn(BaseModel):\n    username: str\n    password: str\n    email: EmailStr\n    full_name: str | None = None\n\n\nclass UserOut(BaseModel):\n    username: str\n    email: EmailStr\n    full_name: str | None = None\n\n\n@app.post(\"/user/\", response_model=UserOut)\nasync def create_user(user: UserIn) -> Any:\n    return user\n```\n\n\n...we declared the `response_model` to be our model `UserOut`, that doesn't include the password:\n\n\n```python\nfrom typing import Any\n\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, EmailStr\n\napp = FastAPI()\n\n\nclass UserIn(BaseModel):\n    username: str\n    password: str\n    email: EmailStr\n    full_name: str | None = None\n\n\nclass UserOut(BaseModel):\n    username: str\n    email: EmailStr\n    full_name: str | None = None\n\n\n@app.post(\"/user/\", response_model=UserOut)\nasync def create_user(user: UserIn) -> Any:\n    return user\n```\n\n\nSo, **FastAPI** will take care of filtering out all the data that is not declared in the output model (using Pydantic).\n\n### `response_model` or Return Type { #response-model-or-return-type }\n\nIn this case, because the two models are different, if we annotated the function return type as `UserOut`, the editor and tools would complain that we are returning an invalid type, as those are different classes.\n\nThat's why in this example we have to declare it in the `response_model` parameter.\n\n...but continue reading below to see how to overcome that.",
+      "provenance": {
+        "repository": "fastapi/fastapi",
+        "revision": "3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "snapshot_id": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "parts": [
+          {
+            "path": "docs/en/docs/tutorial/response-model.md",
+            "sha256": "3c618778f0866abe41c94616a591cb53d8d093988680e7f552d2b124a9b5e9cd",
+            "line_start": 108,
+            "line_end": 132
+          },
+          {
+            "path": "docs_src/response_model/tutorial003_py310.py",
+            "sha256": "f0f863999159135b89dcbbc063e57e1c3c693e53c5cae2cfb0f540873525f3ec"
+          }
+        ],
+        "source_url": "https://github.com/fastapi/fastapi/blob/3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2/docs/en/docs/tutorial/response-model.md",
+        "license": "MIT; reference/fastapi/LICENSE",
+        "origin": "official_snapshot",
+        "version_policy": "exact_snapshot_version_only; not a claim about all earlier releases",
+        "transform": "selected-section; full referenced code included; highlight-only directives ignored"
+      }
+    },
+    {
+      "source_key": "tutorial/cors.md#whole-document",
+      "version": "0.123.2",
+      "title": "CORS (Cross-Origin Resource Sharing) { #cors-cross-origin-resource-sharing }",
+      "body": "# CORS (Cross-Origin Resource Sharing) { #cors-cross-origin-resource-sharing }\n\n<a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS\" class=\"external-link\" target=\"_blank\">CORS or \"Cross-Origin Resource Sharing\"</a> refers to the situations when a frontend running in a browser has JavaScript code that communicates with a backend, and the backend is in a different \"origin\" than the frontend.\n\n## Origin { #origin }\n\nAn origin is the combination of protocol (`http`, `https`), domain (`myapp.com`, `localhost`, `localhost.tiangolo.com`), and port (`80`, `443`, `8080`).\n\nSo, all these are different origins:\n\n* `http://localhost`\n* `https://localhost`\n* `http://localhost:8080`\n\nEven if they are all in `localhost`, they use different protocols or ports, so, they are different \"origins\".\n\n## Steps { #steps }\n\nSo, let's say you have a frontend running in your browser at `http://localhost:8080`, and its JavaScript is trying to communicate with a backend running at `http://localhost` (because we don't specify a port, the browser will assume the default port `80`).\n\nThen, the browser will send an HTTP `OPTIONS` request to the `:80`-backend, and if the backend sends the appropriate headers authorizing the communication from this different origin (`http://localhost:8080`) then the `:8080`-browser will let the JavaScript in the frontend send its request to the `:80`-backend.\n\nTo achieve this, the `:80`-backend must have a list of \"allowed origins\".\n\nIn this case, the list would have to include `http://localhost:8080` for the `:8080`-frontend to work correctly.\n\n## Wildcards { #wildcards }\n\nIt's also possible to declare the list as `\"*\"` (a \"wildcard\") to say that all are allowed.\n\nBut that will only allow certain types of communication, excluding everything that involves credentials: Cookies, Authorization headers like those used with Bearer Tokens, etc.\n\nSo, for everything to work correctly, it's better to specify explicitly the allowed origins.\n\n## Use `CORSMiddleware` { #use-corsmiddleware }\n\nYou can configure it in your **FastAPI** application using the `CORSMiddleware`.\n\n* Import `CORSMiddleware`.\n* Create a list of allowed origins (as strings).\n* Add it as a \"middleware\" to your **FastAPI** application.\n\nYou can also specify whether your backend allows:\n\n* Credentials (Authorization headers, Cookies, etc).\n* Specific HTTP methods (`POST`, `PUT`) or all of them with the wildcard `\"*\"`.\n* Specific HTTP headers or all of them with the wildcard `\"*\"`.\n\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\norigins = [\n    \"http://localhost.tiangolo.com\",\n    \"https://localhost.tiangolo.com\",\n    \"http://localhost\",\n    \"http://localhost:8080\",\n]\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=origins,\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\n\n@app.get(\"/\")\nasync def main():\n    return {\"message\": \"Hello World\"}\n```\n\n\n\nThe default parameters used by the `CORSMiddleware` implementation are restrictive by default, so you'll need to explicitly enable particular origins, methods, or headers, in order for browsers to be permitted to use them in a Cross-Domain context.\n\nThe following arguments are supported:\n\n* `allow_origins` - A list of origins that should be permitted to make cross-origin requests. E.g. `['https://example.org', 'https://www.example.org']`. You can use `['*']` to allow any origin.\n* `allow_origin_regex` - A regex string to match against origins that should be permitted to make cross-origin requests. e.g. `'https://.*\\.example\\.org'`.\n* `allow_methods` - A list of HTTP methods that should be allowed for cross-origin requests. Defaults to `['GET']`. You can use `['*']` to allow all standard methods.\n* `allow_headers` - A list of HTTP request headers that should be supported for cross-origin requests. Defaults to `[]`. You can use `['*']` to allow all headers. The `Accept`, `Accept-Language`, `Content-Language` and `Content-Type` headers are always allowed for <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#simple_requests\" class=\"external-link\" rel=\"noopener\" target=\"_blank\">simple CORS requests</a>.\n* `allow_credentials` - Indicate that cookies should be supported for cross-origin requests. Defaults to `False`.\n\n    None of `allow_origins`, `allow_methods` and `allow_headers` can be set to `['*']` if `allow_credentials` is set to `True`. All of them must be <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#credentialed_requests_and_wildcards\" class=\"external-link\" rel=\"noopener\" target=\"_blank\">explicitly specified</a>.\n\n* `expose_headers` - Indicate any response headers that should be made accessible to the browser. Defaults to `[]`.\n* `max_age` - Sets a maximum time in seconds for browsers to cache CORS responses. Defaults to `600`.\n\nThe middleware responds to two particular types of HTTP request...\n\n### CORS preflight requests { #cors-preflight-requests }\n\nThese are any `OPTIONS` request with `Origin` and `Access-Control-Request-Method` headers.\n\nIn this case the middleware will intercept the incoming request and respond with appropriate CORS headers, and either a `200` or `400` response for informational purposes.\n\n### Simple requests { #simple-requests }\n\nAny request with an `Origin` header. In this case the middleware will pass the request through as normal, but will include appropriate CORS headers on the response.\n\n## More info { #more-info }\n\nFor more info about <abbr title=\"Cross-Origin Resource Sharing\">CORS</abbr>, check the <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS\" class=\"external-link\" target=\"_blank\">Mozilla CORS documentation</a>.\n\n/// note | Technical Details\n\nYou could also use `from starlette.middleware.cors import CORSMiddleware`.\n\n**FastAPI** provides several middlewares in `fastapi.middleware` just as a convenience for you, the developer. But most of the available middlewares come directly from Starlette.\n\n///",
+      "provenance": {
+        "repository": "fastapi/fastapi",
+        "revision": "3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "snapshot_id": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "parts": [
+          {
+            "path": "docs/en/docs/tutorial/cors.md",
+            "sha256": "b84e826b4cdec2782b89d5d6d186866dedd501ab8a3e0dbb977ccfca5d8331ee",
+            "line_start": 1,
+            "line_end": 91
+          },
+          {
+            "path": "docs_src/cors/tutorial001.py",
+            "sha256": "145cde24734c8bb5e11184c97596449162e234f5cd770f79e959976bd61877b2"
+          }
+        ],
+        "source_url": "https://github.com/fastapi/fastapi/blob/3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2/docs/en/docs/tutorial/cors.md",
+        "license": "MIT; reference/fastapi/LICENSE",
+        "origin": "official_snapshot",
+        "version_policy": "exact_snapshot_version_only; not a claim about all earlier releases",
+        "transform": "selected-section; full referenced code included; highlight-only directives ignored"
+      }
+    },
+    {
+      "source_key": "tutorial/background-tasks.md### Caveat",
+      "version": "0.123.2",
+      "title": "Caveat { #caveat }",
+      "body": "## Caveat { #caveat }\n\nIf you need to perform heavy background computation and you don't necessarily need it to be run by the same process (for example, you don't need to share memory, variables, etc), you might benefit from using other bigger tools like <a href=\"https://docs.celeryq.dev\" class=\"external-link\" target=\"_blank\">Celery</a>.\n\nThey tend to require more complex configurations, a message/job queue manager, like RabbitMQ or Redis, but they allow you to run background tasks in multiple processes, and especially, in multiple servers.\n\nBut if you need to access variables and objects from the same **FastAPI** app, or you need to perform small background tasks (like sending an email notification), you can simply just use `BackgroundTasks`.",
+      "provenance": {
+        "repository": "fastapi/fastapi",
+        "revision": "3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "snapshot_id": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "parts": [
+          {
+            "path": "docs/en/docs/tutorial/background-tasks.md",
+            "sha256": "e34cc9eed591302bc928568f7e8a49b619c36b2b6d0d16539a82648026c6f4a3",
+            "line_start": 76,
+            "line_end": 84
+          }
+        ],
+        "source_url": "https://github.com/fastapi/fastapi/blob/3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2/docs/en/docs/tutorial/background-tasks.md",
+        "license": "MIT; reference/fastapi/LICENSE",
+        "origin": "official_snapshot",
+        "version_policy": "exact_snapshot_version_only; not a claim about all earlier releases",
+        "transform": "selected-section; full referenced code included; highlight-only directives ignored"
+      }
+    }
+  ]
+}

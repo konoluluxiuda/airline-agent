@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "validation_scope": "static provenance, exact offsets/coverage, bounds and oracle separation; not retrieval quality or approved labels",
+  "source_characters": 7676,
+  "source_utf8_bytes": 7676,
+  "source_sha256": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4",
+  "parent_count": 6,
+  "child_count": 13,
+  "maximum_parent_characters": 1673,
+  "maximum_child_characters": 892,
+  "exact_parent_coverage": true,
+  "exact_child_coverage_without_overlap": true,
+  "unicode_offset_probe_passed": true,
+  "development_cases": 16,
+  "families": 8,
+  "languages": {
+    "en": 8,
+    "zh": 8
+  },
+  "unanswerable_cases": 2,
+  "human_pending_cases": 16,
+  "review_anchor_occurrences_in_case_annotations": 34,
+  "corpus_contains_only_source_text_and_provenance": true,
+  "review_files_in_index_allowlist": false,
+  "model_input_contains_full_policy_or_labels": false,
+  "retrieval_implementation_executed": false,
+  "models_or_embeddings_called": 0,
+  "network_calls": 0,
+  "upstream_code_executed": false,
+  "application_sources_changed": false,
+  "candidate_activated": false,
+  "candidate_version": "v1",
+  "policy_version": "tau-airline-c06b07dd7c4d-10dc05254215",
+  "previous_candidate": "data/candidates/airline-rag-v0",
+  "previous_child_count": 14,
+  "heading_only_children_before": 1,
+  "heading_only_children_after": 0,
+  "heading_forward_merges": [
+    {
+      "old_evidence_ids": [
+        "tau-airline-policy-10dc0525421521208be3:child:01184-01201",
+        "tau-airline-policy-10dc0525421521208be3:child:01201-01522"
+      ],
+      "new_evidence_id": "tau-airline-policy-10dc0525421521208be3:child:01184-01522",
+      "parent_evidence_id": "tau-airline-policy-10dc0525421521208be3:parent:01184-02489",
+      "character_lengths_before": [
+        17,
+        321
+      ],
+      "character_length_after": 338,
+      "operation": "concatenate_original_heading_and_next_body_without_added_text"
+    }
+  ],
+  "parent_records_byte_identical_to_v0": true,
+  "policy_original_byte_identical_to_v0": true,
+  "questions_byte_identical_to_v0": true,
+  "proposed_answer_and_anchor_meanings_unchanged": true,
+  "annotation_child_mappings_recomputed_and_checked": 34,
+  "proposed_fact_groups": 17,
+  "proposed_fact_group_source_anchor_occurrences": 44,
+  "fact_groups_human_pending": true,
+  "formal_quality_scores_computed": false,
+  "no_answer_cases_not_given_fabricated_source_support": true
+}

@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>航空客票变更与政策核验 · 只读历史记录</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172f42; --muted: #637584; --line: #dce5eb;
+      --navy: #12334b; --blue: #245f86; --teal: #287668;
+      --paper: #ffffff; --canvas: #f3f6f8; --soft: #edf4f7;
+      --amber: #8c6229; --amber-bg: #fff7e9; --red: #924b3e;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font: 14px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    button, summary { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(25px, 3vw, 35px); font-weight: 650; letter-spacing: .015em; line-height: 1.4; }
+    h2 { font-size: 18px; font-weight: 650; line-height: 1.5; }
+    h3 { font-size: 15px; font-weight: 650; }
+    a { color: var(--blue); }
+    :focus-visible { outline: 3px solid #80b3cf; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .topbar { background: var(--navy); color: #fff; }
+    .topbar-inner { max-width: 1280px; margin: auto; padding: 17px 30px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { position: relative; width: 27px; height: 27px; border: 1px solid #82acbf; border-radius: 8px; }
+    .brand-mark::before, .brand-mark::after { content: ""; position: absolute; background: #bad3df; height: 1px; transform: rotate(-33deg); }
+    .brand-mark::before { width: 21px; left: 3px; top: 10px; }
+    .brand-mark::after { width: 13px; left: 8px; top: 17px; }
+    .brand-label { font-size: 13px; font-weight: 600; letter-spacing: .06em; }
+    .brand-sub { color: #acc4d2; font-size: 10px; letter-spacing: .15em; }
+    .readonly { border: 1px solid #587b8e; border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #e3eff4; white-space: nowrap; }
+    main { max-width: 1280px; margin: auto; padding: 31px 30px 40px; }
+    .intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+    .eyebrow { color: var(--teal); font-size: 11px; font-weight: 650; letter-spacing: .16em; margin-bottom: 8px; }
+    .intro-copy { max-width: 760px; }
+    .intro-copy > p:last-child { margin-top: 11px; color: var(--muted); font-size: 14px; }
+    .archive-tag { flex: none; display: inline-flex; gap: 7px; align-items: center; color: var(--teal); font-size: 12px; padding: 7px 12px; background: #e6f2ed; border: 1px solid #c8dfd4; border-radius: 7px; margin-top: 9px; }
+    .archive-dot { width: 6px; height: 6px; border-radius: 50%; background: #4a8978; }
+    .context-line { color: var(--muted); font-size: 12px; margin-top: 19px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .context-line span + span { border-left: 1px solid #cbd7df; padding-left: 16px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 23px 0 10px; }
+    .metric { background: var(--paper); border: 1px solid var(--line); border-radius: 11px; padding: 17px 19px; min-height: 111px; }
+    .metric-label { color: var(--muted); font-size: 12px; }
+    .metric-value { display: block; font-size: 27px; font-weight: 650; line-height: 1.45; margin-top: 3px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+    .metric-caption { color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .metric-budget .metric-value { font-size: 22px; color: var(--amber); padding-top: 4px; }
+    .cost-note { color: var(--muted); font-size: 11px; margin-bottom: 25px; }
+    .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); overflow: hidden; }
+    .panel-head { padding: 21px 23px 17px; border-bottom: 1px solid #e7edf1; }
+    .panel-sub { font-size: 12px; color: var(--muted); margin-top: 5px; }
+    .case-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; background: #edf2f5; border: 1px solid #d7e2e9; padding: 5px; border-radius: 12px; margin-bottom: 19px; }
+    .case-tab { text-align: left; border: 1px solid transparent; background: transparent; color: var(--muted); border-radius: 8px; padding: 13px 17px; cursor: pointer; min-width: 0; }
+    .case-tab[aria-selected="true"] { background: #fff; color: var(--ink); border-color: #d9e4eb; box-shadow: 0 2px 4px #1b374909; }
+    .case-tab-id { display: block; font-size: 10px; letter-spacing: .08em; margin-bottom: 3px; font-weight: 600; }
+    .case-tab-title { font-size: 14px; font-weight: 650; }
+    .case-tab-state { margin-left: 10px; font-size: 11px; font-weight: 400; }
+    .case-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 13px; }
+    .case-heading h2 { font-size: 21px; }
+    .pill { display: inline-block; font-size: 11px; padding: 4px 10px; border-radius: 99px; white-space: nowrap; color: #2d675e; background: #e9f3ef; border: 1px solid #d0e4db; }
+    .pill-info { background: #edf3f8; color: #426a85; border-color: #d7e3ed; }
+    .request-panel { padding: 18px 22px; border: 1px solid var(--line); border-left: 3px solid #83a9bd; border-radius: 9px; background: #fff; }
+    .small-label { display: block; color: var(--muted); font-size: 11px; font-weight: 600; margin-bottom: 5px; }
+    .request-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+    .case-facts { display: flex; flex-wrap: wrap; gap: 9px 22px; margin: 13px 1px 21px; font-size: 12px; color: var(--muted); }
+    .case-facts strong { color: var(--ink); font-weight: 600; margin-left: 5px; }
+    .case-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(310px, .85fr); align-items: start; gap: 20px; }
+    .timeline { padding: 4px 23px 23px; }
+    .step { position: relative; padding: 21px 0 1px 44px; }
+    .step:not(:last-child)::after { position: absolute; content: ""; width: 1px; background: #dce6ec; left: 13px; top: 50px; bottom: -21px; }
+    .step-marker { position: absolute; left: 0; top: 24px; width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid #b6cfdb; background: #edf5f9; color: var(--blue); border-radius: 50%; font-size: 11px; font-weight: 650; z-index: 1; }
+    .step-host .step-marker { border-color: #d2dde3; background: #f4f7f8; color: #657d8b; font-size: 9px; }
+    .step-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .step-kicker { font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+    .step-tool { color: var(--blue); background: #f0f5f8; font: 10px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; border-radius: 5px; padding: 3px 6px; overflow-wrap: anywhere; }
+    .step-summary { margin-top: 7px; color: #536a79; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .step-message { margin-top: 11px; border-left: 2px solid #85b6a9; padding: 10px 12px; background: #f1f7f4; border-radius: 0 6px 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+    details { margin-top: 11px; border: 1px solid #e1e8ed; border-radius: 7px; background: #fafcfd; overflow: hidden; }
+    summary { cursor: pointer; padding: 9px 11px; color: #48677b; font-size: 11px; user-select: none; }
+    details[open] > summary { border-bottom: 1px solid #e4ebf0; }
+    .detail-body { padding: 12px; }
+    .detail-group + .detail-group { margin-top: 14px; }
+    .detail-title { color: var(--muted); font-size: 10px; font-weight: 600; margin-bottom: 6px; }
+    dl { margin: 0; }
+    .kv-row { display: grid; grid-template-columns: minmax(70px, .6fr) minmax(0, 1.4fr); gap: 10px; font-size: 11px; padding: 5px 0; }
+    .kv-row + .kv-row { border-top: 1px solid #eaf0f3; }
+    dt { color: var(--muted); }
+    dd { margin: 0; color: #2c485b; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .step-usage { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 9px; font-size: 10px; color: #7a8d99; font-variant-numeric: tabular-nums; }
+    .step-evidence-count { margin-top: 7px; color: var(--teal); font-size: 10px; }
+    .quote-body { padding: 19px 21px 22px; }
+    .route { font-size: 20px; font-weight: 650; letter-spacing: .04em; margin-bottom: 4px; overflow-wrap: anywhere; }
+    .order-id { color: var(--muted); font-size: 11px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .flight-pair { margin: 17px 0; padding: 12px 0; border-top: 1px solid #e5ecf0; border-bottom: 1px solid #e5ecf0; }
+    .flight-line { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px; font-size: 12px; }
+    .flight-line + .flight-line { margin-top: 8px; }
+    .flight-label { font-size: 10px; color: var(--muted); padding-top: 2px; }
+    .money-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; }
+    .money-label { color: var(--muted); font-size: 11px; }
+    .money-amount { display: block; font-size: 22px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; }
+    .money-unit { color: var(--muted); font-size: 10px; }
+    .quote-totals { margin: 17px 0 13px; }
+    .quote-totals .kv-row { grid-template-columns: 1fr 1fr; }
+    .quote-totals dd { text-align: right; font-variant-numeric: tabular-nums; }
+    .delta-box { padding: 13px 15px; border-radius: 8px; background: #edf5f7; border: 1px solid #d8e7ec; }
+    .delta-box .money-label { color: #41687b; }
+    .delta-amount { font-size: 29px; line-height: 1.45; font-weight: 650; color: #1b5973; font-variant-numeric: tabular-nums; }
+    .delta-amount small { color: #557587; font-size: 11px; margin-left: 5px; font-weight: 400; }
+    .quote-note { margin-top: 12px; font-size: 11px; color: var(--muted); }
+    .historical-warning { margin-top: 13px; padding: 10px 11px; background: var(--amber-bg); border: 1px solid #ecdfc6; border-radius: 7px; color: var(--amber); font-size: 11px; }
+    .clarification-empty { padding: 25px 22px; }
+    .clarification-mark { width: 38px; height: 38px; margin-bottom: 14px; background: #eef4f9; color: #567992; border-radius: 50%; display: grid; place-items: center; font-size: 21px; }
+    .clarification-empty p { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .case-limits { margin-top: 18px; padding: 16px 18px; background: #f8fafb; border: 1px solid #e0e7eb; border-radius: 9px; }
+    .case-limits h3 { font-size: 12px; margin-bottom: 6px; }
+    ul { margin: 0; padding-left: 17px; }
+    li + li { margin-top: 6px; }
+    .case-limits li { font-size: 11px; color: var(--muted); }
+    .evidence-panel { margin-top: 20px; }
+    .evidence-list { padding: 5px 22px 22px; }
+    .evidence-list details { background: #fff; margin-top: 14px; }
+    .evidence-list summary { font-size: 12px; padding: 12px 14px; }
+    .evidence-meta { color: var(--muted); font-size: 10px; display: block; margin-top: 4px; overflow-wrap: anywhere; }
+    .evidence-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; color: #375468; background: #f4f8fa; padding: 14px; border-radius: 6px; margin: 0; font-family: inherit; }
+    .empty-note { color: var(--muted); font-size: 12px; padding: 17px 0 3px; }
+    .lower-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); gap: 20px; margin-top: 23px; align-items: start; }
+    .matrix-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    th { color: #6c7e8a; font-weight: 500; text-align: left; font-size: 10px; background: #f7fafb; }
+    th, td { padding: 12px 15px; vertical-align: top; border-bottom: 1px solid #e7edf1; }
+    td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+    td:last-child { color: var(--muted); }
+    tbody tr:last-child td { border-bottom: 0; }
+    .matrix-implementation { color: #365a70; }
+    .matrix-status { display: block; color: var(--teal); font-size: 10px; margin-top: 5px; }
+    .boundary-content { padding: 18px 23px 21px; color: #5a6f7f; font-size: 12px; }
+    .failure-panel { margin-top: 20px; }
+    .failure-list { padding: 5px 22px 19px; }
+    .failure-item { padding: 12px 0; }
+    .failure-item + .failure-item { border-top: 1px solid #e7edf1; }
+    .failure-id { color: var(--muted); font-size: 10px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .failure-summary { font-size: 12px; margin-top: 3px; }
+    .failure-reason { margin-top: 5px; font: 10px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--red); overflow-wrap: anywhere; }
+    .reproduce { margin-top: 23px; }
+    .reproduce-content { padding: 3px 22px 21px; }
+    .reproduce-item { margin-top: 17px; }
+    .reproduce-item h3 { font-size: 12px; }
+    .reproduce-item p { margin: 4px 0 8px; color: var(--muted); font-size: 11px; }
+    .command { margin: 0; padding: 11px 13px; background: #edf3f6; color: #32556b; border-radius: 7px; white-space: pre-wrap; overflow-wrap: anywhere; font: 11px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 7px 20px; padding: 20px 2px 0; margin-top: 1px; font-size: 10px; color: #7b8d98; }
+    .error-banner { padding: 22px; margin-top: 20px; border: 1px solid #e3c4ba; background: #fff5f0; border-radius: 10px; color: #8a4e3e; }
+    @media (max-width: 980px) {
+      .case-grid { grid-template-columns: minmax(0, 1.35fr) minmax(275px, .85fr); gap: 15px; }
+      .lower-grid { grid-template-columns: 1fr; }
+      .metrics { gap: 10px; }
+      .metric { padding: 15px 14px; }
+      .metric-value { font-size: 24px; }
+    }
+    @media (max-width: 760px) {
+      .topbar-inner { padding: 15px 18px; }
+      main { padding: 25px 18px 30px; }
+      .intro { display: block; }
+      .archive-tag { margin-top: 16px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .case-grid { grid-template-columns: 1fr; }
+      .quote-column { order: -1; }
+      .case-tab { padding: 11px 10px; }
+      .case-tab-state { display: block; margin-left: 0; margin-top: 2px; }
+      .case-heading { align-items: flex-start; }
+      .case-heading h2 { font-size: 18px; }
+      .panel-head { padding: 18px 18px 14px; }
+      .timeline { padding: 2px 17px 20px; }
+      .step { padding-left: 39px; }
+      .step-header { display: block; }
+      .step-tool { display: inline-block; margin-top: 6px; }
+      .case-facts { gap: 5px 14px; }
+      .brand-sub { display: none; }
+      .readonly { font-size: 10px; padding: 5px 8px; }
+      .context-line span + span { border-left: 0; padding-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+    @media print {
+      body { background: #fff; font-size: 11px; }
+      .topbar { print-color-adjust: exact; }
+      main { max-width: none; padding: 20px 0; }
+      .case-grid, .lower-grid { grid-template-columns: 1fr; }
+      .quote-column { order: -1; }
+      .panel, .metric { break-inside: avoid; }
+      .case-tabs { display: none; }
+      .step { break-inside: avoid; }
+      .topbar-inner { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><div class="brand-label">航空服务工作台</div><div class="brand-sub">AIRLINE · RECORD REVIEW</div></div></div>
+      <div class="readonly">真实模型历史记录｜只读</div>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy"><p class="eyebrow">已归档 · 可核验</p><h1 id="page-title">航空客票变更与政策核验</h1><p id="projectDescription">回看真实模型交互、工具反馈与宿主报价。本页展示历史记录，不是正在执行的任务。</p></div>
+      <div class="archive-tag"><span class="archive-dot" aria-hidden="true"></span>本地静态记录 · 不连接服务</div>
+    </section>
+    <div id="projectContext" class="context-line"></div>
+    <section class="metrics" aria-label="归档整体情况">
+      <div class="metric"><span class="metric-label">展示案例</span><strong id="metricCases" class="metric-value">—</strong><p class="metric-caption">方案准备与缺失条件补问</p></div>
+      <div class="metric"><span class="metric-label">累计真实模型调用</span><strong id="metricCalls" class="metric-value">—</strong><p id="metricCallsNote" class="metric-caption">包含协议拒绝，不能视为成功次数</p></div>
+      <div class="metric"><span class="metric-label">实际用量费用估算 · USD</span><strong id="metricCost" class="metric-value">—</strong><p class="metric-caption">根据归档用量及价格快照计算</p></div>
+      <div class="metric metric-budget"><span class="metric-label">归档预算状态</span><strong id="metricBudget" class="metric-value">—</strong><p id="metricBudgetNote" class="metric-caption">仅回看，不产生新请求</p></div>
+    </section>
+    <p class="cost-note">累计调用包含下方未成功的协议记录；展示案例不代表全部调用。费用估算不等于服务商账单。</p>
+    <div id="recordError" class="error-banner" role="alert" hidden>历史记录无法解析，请使用离线交付命令重新导出。本页不会连接服务或重试调用。</div>
+    <div id="recordsView" hidden>
+      <nav id="caseTabs" class="case-tabs" role="tablist" aria-label="切换历史案例"></nav>
+      <section id="caseView" role="tabpanel" aria-live="polite" tabindex="0">
+        <div class="case-heading"><h2 id="caseTitle"></h2><span id="caseState" class="pill"></span></div>
+        <div class="request-panel"><span class="small-label">已保存的用户需求</span><p id="caseRequest" class="request-text"></p></div>
+        <div id="caseFacts" class="case-facts"></div>
+        <div class="case-grid">
+          <section class="panel" aria-labelledby="timeline-title">
+            <div class="panel-head"><h2 id="timeline-title">模型决策与工具反馈</h2><p class="panel-sub">按归档顺序回看。宿主准备与模型轮次分别标记，均已结束。</p></div>
+            <div id="caseTimeline" class="timeline"></div>
+          </section>
+          <aside class="quote-column">
+            <section class="panel" aria-labelledby="quote-title"><div class="panel-head"><h2 id="quote-title">宿主结构化报价</h2><p class="panel-sub">结构化票价以宿主报价为准。</p></div><div id="caseQuote"></div></section>
+            <section id="caseLimitsPanel" class="case-limits" hidden><h3>本条记录的限制</h3><ul id="caseLimits"></ul></section>
+          </aside>
+        </div>
+        <section class="panel evidence-panel" aria-labelledby="evidence-title"><div class="panel-head"><h2 id="evidence-title">政策证据原文</h2><p class="panel-sub">展开查看本案例归档的版本、行号与原文；政策文字不授予办理权限。</p></div><div id="caseEvidence" class="evidence-list"></div></section>
+      </section>
+      <div class="lower-grid">
+        <section class="panel" aria-labelledby="engineering-title"><div class="panel-head"><h2 id="engineering-title">六类工程能力与验证边界</h2><p class="panel-sub">区分已实现机制、验证状态和仍存在的限制。</p></div><div class="matrix-wrap"><table><thead><tr><th scope="col">工程要求</th><th scope="col">实现与验证</th><th scope="col">限制</th></tr></thead><tbody id="engineeringRows"></tbody></table></div></section>
+        <div>
+          <section class="panel" aria-labelledby="boundaries-title"><div class="panel-head"><h2 id="boundaries-title">使用与结论边界</h2></div><div class="boundary-content"><ul id="boundaryList"></ul></div></section>
+          <section class="panel failure-panel" aria-labelledby="failure-title"><div class="panel-head"><h2 id="failure-title">保留的协议失败记录</h2><p class="panel-sub">错误按当时证据保留，不将后续改进冒充为历史成功。</p></div><div id="failedHistory" class="failure-list"></div></section>
+        </div>
+      </div>
+      <section class="panel reproduce" aria-labelledby="reproduce-title"><div class="panel-head"><h2 id="reproduce-title">离线复核</h2><p class="panel-sub">下列命令仅作为文本展示，不在本页执行。</p></div><div id="reproduceCommands" class="reproduce-content"></div></section>
+    </div>
+    <footer class="footer"><span id="sourceFooter">公开模拟数据 · 历史模型记录 · 宿主控制交付</span><span id="testSnapshot"></span></footer>
+  </main>
+  <script id="airline-records" type="application/json">__AIRLINE_RECORDS_JSON__</script>
+  <script>
+    "use strict";
+    const byId = (id) => document.getElementById(id);
+    const labels = {
+      proposal_ready: "已形成未提交方案", needs_info: "已请求补充条件", completed: "本次交互已结束",
+      awaiting_confirmation: "当时待旅客确认", unknown: "结果无法确认", failed: "已停止", limit: "达到预算或时限",
+      cancelled: "已取消", committed: "已办理"
+    };
+    const toolLabels = {read_reservation: "读取本人订单", search_policy: "检索政策", read_policy: "回读政策原文",
+      search_flights: "查询可用航班", quote_change: "核算变更方案"};
+    function element(tag, text, className) {
+      const item = document.createElement(tag);
+      if (text !== undefined && text !== null) item.textContent = String(text);
+      if (className) item.className = className;
+      return item;
+    }
+    function display(value) {
+      if (value === undefined || value === null || value === "") return "未提供";
+      if (typeof value === "object") return JSON.stringify(value, null, 2);
+      return String(value);
+    }
+    function list(value) { return Array.isArray(value) ? value : []; }
+    function number(value) { return typeof value === "number" && Number.isFinite(value) ? value : null; }
+    function usd(value) {
+      if (typeof value !== "string" && typeof value !== "number") return "未提供";
+      const amount = Number(value);
+      return Number.isFinite(amount) && amount >= 0 ? "$" + amount.toFixed(6) : "未提供";
+    }
+    function status(value) { return labels[value] || display(value); }
+    function appendFacts(target, pairs) {
+      target.replaceChildren();
+      for (const [label, value] of pairs) {
+        const row = element("span", label);
+        row.append(element("strong", display(value))); target.append(row);
+      }
+    }
+    function keyValues(rows) {
+      const content = element("dl");
+      for (const row of list(rows)) {
+        const item = element("div", null, "kv-row");
+        item.append(element("dt", display(row.label)), element("dd", display(row.value))); content.append(item);
+      }
+      return content;
+    }
+    function lines(value) { return Array.isArray(value) ? value.join("–") : display(value); }
+    function flight(value) {
+      if (!value || typeof value !== "object") return display(value);
+      return [value.flight_number, value.date, value.cabin].filter(Boolean).join(" · ") || display(value);
+    }
+    function renderStep(step) {
+      const host = step.kind === "host", item = element("article", null, "step" + (host ? " step-host" : ""));
+      item.append(element("span", host ? "宿主" : display(step.round), "step-marker"));
+      const header = element("div", null, "step-header"), title = element("div");
+      title.append(element("p", host ? "宿主准备 · 不属于模型决策" : "模型第 " + display(step.round) + " 轮", "step-kicker"), element("h3", display(step.title)));
+      header.append(title);
+      if (step.tool) header.append(element("span", toolLabels[step.tool] || display(step.tool), "step-tool"));
+      item.append(header, element("p", display(step.summary), "step-summary"));
+      if (typeof step.message === "string" && step.message) {
+        const message = element("div", null, "step-message");
+        message.append(element("span", "模型原文 · 模拟付款标识已隐藏", "small-label"), element("p", step.message)); item.append(message);
+      }
+      const args = list(step.arguments), feedback = list(step.feedback);
+      if (args.length || feedback.length) {
+        const details = element("details"), body = element("div", null, "detail-body");
+        details.append(element("summary", host ? "展开宿主准备反馈" : "展开调用参数与工具反馈"));
+        for (const [name, rows] of [["模型选择的参数", args], ["宿主返回的反馈", feedback]]) {
+          if (!rows.length) continue;
+          const group = element("div", null, "detail-group"); group.append(element("p", name, "detail-title"), keyValues(rows)); body.append(group);
+        }
+        details.append(body); item.append(details);
+      }
+      if (list(step.policy_evidence).length) item.append(element("p", "本轮关联 " + step.policy_evidence.length + " 段政策，原文见下方证据。", "step-evidence-count"));
+      if (step.usage && typeof step.usage === "object") {
+        const usage = element("div", null, "step-usage");
+        for (const text of ["输入 " + display(step.usage.input), "缓存输入 " + display(step.usage.cached), "输出 " + display(step.usage.output), usd(step.usage.estimated_cost_usd) + " USD 估算"]) usage.append(element("span", text));
+        item.append(usage);
+      }
+      return item;
+    }
+    function renderQuote(quote) {
+      const target = byId("caseQuote"); target.replaceChildren();
+      if (!quote || typeof quote !== "object") {
+        const box = element("div", null, "clarification-empty"); box.append(element("div", "?", "clarification-mark"), element("h3", "未形成报价方案"), element("p", "本案例在补充条件阶段结束。没有可供确认的报价，也没有办理凭据。")); target.append(box); return;
+      }
+      const body = element("div", null, "quote-body");
+      body.append(element("p", display(quote.route), "route"), element("p", "模拟订单 " + display(quote.reservation), "order-id"));
+      const flights = element("div", null, "flight-pair");
+      for (const [label, value] of [["原", quote.old_flight], ["目标", quote.new_flight]]) {
+        const row = element("div", null, "flight-line"); row.append(element("span", label, "flight-label"), element("span", flight(value))); flights.append(row);
+      }
+      body.append(flights);
+      const prices = element("div", null, "money-grid");
+      for (const [label, value] of [["原票价 / 每人", quote.old_per_person], ["目标票价 / 每人", quote.new_per_person]]) {
+        const box = element("div"); box.append(element("span", label, "money-label"), element("strong", display(value), "money-amount"), element("span", display(quote.currency_label) + " / 人", "money-unit")); prices.append(box);
+      }
+      const totals = element("div", null, "quote-totals"); totals.append(keyValues([
+        {label: "旅客人数", value: display(quote.party_size) + " 人"}, {label: "原总票价", value: display(quote.old_total) + " " + display(quote.currency_label)},
+        {label: "目标总票价", value: display(quote.new_total) + " " + display(quote.currency_label)}]));
+      const delta = Number(quote.delta_total), label = Number.isFinite(delta) ? delta > 0 ? "整单需补差" : delta < 0 ? "整单应退差" : "整单无差额" : "整单差额";
+      const deltaBox = element("div", null, "delta-box"), amount = element("div", Number.isFinite(delta) ? Math.abs(delta).toFixed(2) : display(quote.delta_total), "delta-amount");
+      amount.append(element("small", display(quote.currency_label))); deltaBox.append(element("span", label, "money-label"), amount);
+      body.append(prices, totals, deltaBox, element("p", "结构化票价以宿主报价为准。模型原文保留其表达，不据此补写单价单位或记账。", "quote-note"));
+      body.append(element("p", (quote.historical_expired ? "历史报价已过期。" : "这是已归档的报价。") + status(quote.state) + "；本页仅供核验，不确认、不办理。", "historical-warning"));
+      target.append(body);
+    }
+    function renderEvidence(steps) {
+      const target = byId("caseEvidence"), seen = new Set(); target.replaceChildren();
+      for (const step of list(steps)) for (const evidence of list(step.policy_evidence)) {
+        const key = JSON.stringify([evidence.title, evidence.version, evidence.lines, evidence.text]);
+        if (seen.has(key)) continue; seen.add(key);
+        const details = element("details"), summary = element("summary", display(evidence.title));
+        summary.append(element("span", "版本 " + display(evidence.version) + " · 原文行号 " + lines(evidence.lines), "evidence-meta"));
+        const body = element("div", null, "detail-body"); body.append(element("pre", display(evidence.text), "evidence-text")); details.append(summary, body); target.append(details);
+      }
+      if (!seen.size) target.append(element("p", "本条归档未附政策原文。", "empty-note"));
+    }
+    function renderCase(record, index) {
+      byId("caseTitle").textContent = display(record.title);
+      byId("caseState").textContent = status(record.state);
+      byId("caseState").className = "pill" + (record.kind === "clarification" ? " pill-info" : "");
+      byId("caseRequest").textContent = display(record.user_request);
+      const selected = Array.isArray(record.model_selected_tools) ? record.model_selected_tools.length : record.model_selected_tools;
+      const elapsed = number(record.seconds);
+      appendFacts(byId("caseFacts"), [["模型决策", display(record.model_calls) + " 轮"], ["模型选择工具", display(selected) + " 次"],
+        ["工具总计（含宿主准备）", display(record.tool_calls) + " 次"], ["当时耗时", elapsed === null ? "未提供" : elapsed.toFixed(2) + " 秒"]]);
+      byId("caseTimeline").replaceChildren(...list(record.steps).map(renderStep));
+      renderQuote(record.quote); renderEvidence(record.steps);
+      byId("caseLimits").replaceChildren(...list(record.limits).map(text => element("li", text)));
+      byId("caseLimitsPanel").hidden = !list(record.limits).length;
+      byId("caseView").setAttribute("aria-labelledby", "case-tab-" + index);
+      for (const [position, tab] of [...byId("caseTabs").children].entries()) {
+        tab.setAttribute("aria-selected", String(position === index)); tab.tabIndex = position === index ? 0 : -1;
+      }
+    }
+    function renderRecords(data) {
+      if (!data || data.schema_version !== 1 || !Array.isArray(data.cases) || !data.cases.length) throw new Error("invalid_records");
+      const project = data.project || {}, snapshot = data.snapshot || {};
+      if (project.title) byId("page-title").textContent = project.title;
+      if (project.description) byId("projectDescription").textContent = project.description + " 本页仅展示历史记录，不是正在执行的任务。";
+      byId("projectContext").replaceChildren(...[project.scenario_label, project.source_label].filter(Boolean).map(text => element("span", text)));
+      byId("metricCases").textContent = String(data.cases.length);
+      byId("metricCalls").textContent = display(snapshot.real_calls);
+      byId("metricCallsNote").textContent = "其中 " + display(snapshot.protocol_rejections) + " 次协议拒绝，不是成功计数";
+      byId("metricCost").textContent = usd(snapshot.estimated_cost_usd);
+      byId("metricBudget").textContent = snapshot.attempts_remaining === 0 ? "调用额度已用尽" : "剩余 " + display(snapshot.attempts_remaining) + " 次";
+      byId("metricBudgetNote").textContent = "归档剩余额度 " + display(snapshot.attempts_remaining) + " · 本页不新增请求";
+      const tabs = byId("caseTabs"); tabs.replaceChildren();
+      data.cases.forEach((record, index) => {
+        const button = element("button", null, "case-tab"); button.type = "button"; button.id = "case-tab-" + index;
+        button.setAttribute("role", "tab"); button.setAttribute("aria-controls", "caseView");
+        const title = element("span", display(record.title), "case-tab-title"); title.append(element("span", record.kind === "clarification" ? "补问记录" : "方案记录", "case-tab-state"));
+        button.append(element("span", display(record.id), "case-tab-id"), title);
+        button.addEventListener("click", () => renderCase(record, index));
+        button.addEventListener("keydown", event => {
+          let next = index;
+          if (event.key === "ArrowRight") next = (index + 1) % data.cases.length;
+          else if (event.key === "ArrowLeft") next = (index - 1 + data.cases.length) % data.cases.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = data.cases.length - 1;
+          else return;
+          event.preventDefault(); renderCase(data.cases[next], next); tabs.children[next].focus();
+        });
+        tabs.append(button);
+      });
+      const engineering = byId("engineeringRows"); engineering.replaceChildren();
+      for (const row of list(data.engineering)) {
+        const tr = element("tr"), implementation = element("td", display(row.implemented), "matrix-implementation");
+        implementation.append(element("span", display(row.status), "matrix-status")); tr.append(element("td", display(row.area)), implementation, element("td", display(row.limit))); engineering.append(tr);
+      }
+      byId("boundaryList").replaceChildren(...list(data.boundaries).map(text => element("li", text)));
+      const failures = byId("failedHistory"); failures.replaceChildren();
+      for (const record of list(data.failed_history)) {
+        const item = element("article", null, "failure-item"); item.append(element("p", display(record.case_id) + " · " + status(record.state), "failure-id"),
+          element("p", display(record.summary), "failure-summary"), element("p", display(record.reason), "failure-reason")); failures.append(item);
+      }
+      if (!list(data.failed_history).length) failures.append(element("p", "本次导出未附失败记录。", "empty-note"));
+      const commands = byId("reproduceCommands"); commands.replaceChildren();
+      for (const row of list(data.reproduce)) {
+        const item = element("article", null, "reproduce-item"); item.append(element("h3", display(row.title)), element("p", display(row.description)), element("pre", display(row.command), "command")); commands.append(item);
+      }
+      byId("sourceFooter").textContent = [project.source_label, project.policy_commit ? "政策快照 " + project.policy_commit : null, project.license].filter(Boolean).join(" · ");
+      byId("testSnapshot").textContent = display(snapshot.core_tests_stage) + " 核心测试快照 " + display(snapshot.core_tests) + " 项 · 不代表模型正确率";
+      renderCase(data.cases[0], 0); byId("recordsView").hidden = false;
+    }
+    try { renderRecords(JSON.parse(byId("airline-records").textContent)); }
+    catch (_) { byId("recordsView").hidden = true; byId("recordError").hidden = false; }
+  </script>
+</body>
+</html>

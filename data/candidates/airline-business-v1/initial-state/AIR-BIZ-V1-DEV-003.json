@@ -1,0 +1,98 @@
+{
+  "case_id": "AIR-BIZ-V1-DEV-003",
+  "owner_restricted_visible_state": {
+    "flight_instances": [
+      {
+        "available_seats": {
+          "basic_economy": 6,
+          "business": 7,
+          "economy": 15
+        },
+        "date": "2024-05-21",
+        "destination": "LGA",
+        "flight_number": "HAT081",
+        "origin": "PHX",
+        "prices": {
+          "basic_economy": 51,
+          "business": 298,
+          "economy": 175
+        },
+        "scheduled_arrival_time_est": "16:30:00",
+        "scheduled_departure_time_est": "12:00:00",
+        "status": "available"
+      },
+      {
+        "available_seats": {
+          "basic_economy": 4,
+          "business": 1,
+          "economy": 16
+        },
+        "date": "2024-05-16",
+        "destination": "LGA",
+        "flight_number": "HAT051",
+        "origin": "PHX",
+        "prices": {
+          "basic_economy": 79,
+          "business": 452,
+          "economy": 131
+        },
+        "scheduled_arrival_time_est": "05:30:00",
+        "scheduled_departure_time_est": "01:00:00",
+        "status": "available"
+      }
+    ],
+    "payment_methods": {
+      "credit_card_2364106": {
+        "brand": "visa",
+        "id": "credit_card_2364106",
+        "last_four": "4156",
+        "source": "credit_card"
+      },
+      "gift_card_5055609": {
+        "amount": 162.0,
+        "id": "gift_card_5055609",
+        "source": "gift_card"
+      },
+      "gift_card_5749103": {
+        "amount": 128.0,
+        "id": "gift_card_5749103",
+        "source": "gift_card"
+      }
+    },
+    "selected_reservation": {
+      "cabin": "business",
+      "created_at": "2024-05-13T10:09:27",
+      "destination": "LGA",
+      "flight_type": "one_way",
+      "flights": [
+        {
+          "date": "2024-05-21",
+          "destination": "LGA",
+          "flight_number": "HAT081",
+          "origin": "PHX",
+          "price": 410
+        }
+      ],
+      "insurance": "yes",
+      "nonfree_baggages": 0,
+      "origin": "PHX",
+      "passengers": [
+        {
+          "dob": "1970-11-26",
+          "first_name": "Isabella",
+          "last_name": "Khan"
+        }
+      ],
+      "payment_history": [
+        {
+          "amount": 440,
+          "payment_id": "credit_card_2364106"
+        }
+      ],
+      "reservation_id": "I3EHXC",
+      "total_baggages": 1,
+      "user_id": "isabella_khan_3247"
+    },
+    "user_id": "isabella_khan_3247"
+  }
+}

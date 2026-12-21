@@ -1,0 +1,35 @@
+{
+  "capture_manifest": "evidence/data-first-audit-20261114/capture-manifest.json",
+  "capture_manifest_sha256": "05316f8a1535b5648009c60aeafe5f915c2b16b477cf599015b270f2039c9b1b",
+  "captured_files": {
+    "reference/data-first-audit-20261114/tau/LICENSE": {
+      "bytes": 1072,
+      "sha256": "e67c5aa0074dfcaefd3c3a1aedb94cb539234aecd15d5a972574e3200e6252fe",
+      "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4/LICENSE"
+    },
+    "reference/data-first-audit-20261114/tau/data/tau2/domains/airline/db.json": {
+      "bytes": 7042725,
+      "sha256": "1af9fea6e03ca7ca15a22bb3fcaf3e351393e3fc9070b6777947da8996f7531b",
+      "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4/data/tau2/domains/airline/db.json"
+    },
+    "reference/data-first-audit-20261114/tau/data/tau2/domains/airline/policy.md": {
+      "bytes": 7676,
+      "sha256": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4",
+      "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4/data/tau2/domains/airline/policy.md"
+    }
+  },
+  "excluded_v0_source_orders": [
+    "0BMOWC",
+    "00GMVN",
+    "1WFIRL",
+    "1KUOX2",
+    "238F2V"
+  ],
+  "original_database_copied": false,
+  "preparation_script": "experiments/airline_business/prepare_cases_v1.py",
+  "preparation_script_sha256": "437f684bb269242699e08b82f43c28ac453def5b6bda99f8153279564914a1bf",
+  "reused_helper_scope": "source integrity, original money parsing, eligibility, and owner-visible source projection; no application code",
+  "snapshot_commit": "c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4",
+  "static_helper": "experiments/airline_business/prepare_cases.py",
+  "static_helper_sha256": "2b952d5af929da381879379efb1a5dd547e7a2895abb80b2be9b13c51ae53a3f"
+}

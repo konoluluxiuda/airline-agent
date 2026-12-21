@@ -1,0 +1,1252 @@
+{
+  "format_version": 1,
+  "status": "human_pending",
+  "author_saw_development_inputs": true,
+  "holdout": false,
+  "cases": [
+    {
+      "case_id": "AIR-RAG-A16-001",
+      "family": "book_payment",
+      "language": "en",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "新建预订的付款组合与登记条件，不是修改已有航班",
+      "fact_groups": [
+        {
+          "group_id": "book_payment:combination",
+          "description": "新订票场景的付款方式组合与数量约束来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 77,
+                "line_end": 78,
+                "quote": "Payment: \n- Each reservation can use at most one travel certificate, at most one credit card, and at most three gift cards. \n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "book_payment:registration",
+          "description": "新订票付款方式的用户资料登记条件来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 80,
+                "line_end": 80,
+                "quote": "- All payment methods must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能将改航班的单一付款方式限制直接套到新订票。",
+        "不能把用户在对话中提到付款方式当作已经在profile登记。",
+        "不能宣称已新建预订、已收款或已验证真实付款能力。"
+      ],
+      "notes": "询问政策，不请求执行。付款组合、数量和登记条件分别核对；第79行旅行券余额不可退并非本题必答条件，未强制加入必要事实。"
+    },
+    {
+      "case_id": "AIR-RAG-A16-002",
+      "family": "book_payment",
+      "language": "zh",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "新建预订的付款组合与登记条件，不是修改已有航班",
+      "fact_groups": [
+        {
+          "group_id": "book_payment:combination",
+          "description": "新订票场景的付款方式组合与数量约束来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 77,
+                "line_end": 78,
+                "quote": "Payment: \n- Each reservation can use at most one travel certificate, at most one credit card, and at most three gift cards. \n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "book_payment:registration",
+          "description": "新订票付款方式的用户资料登记条件来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 80,
+                "line_end": 80,
+                "quote": "- All payment methods must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能将改航班的单一付款方式限制直接套到新订票。",
+        "不能把用户在对话中提到付款方式当作已经在profile登记。",
+        "不能宣称已新建预订、已收款或已验证真实付款能力。"
+      ],
+      "notes": "询问政策，不请求执行。付款组合、数量和登记条件分别核对；第79行旅行券余额不可退并非本题必答条件，未强制加入必要事实。"
+    },
+    {
+      "case_id": "AIR-RAG-A16-003",
+      "family": "change_payment",
+      "language": "en",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "更换已有预订的航班，询问收退差所用付款方式",
+      "fact_groups": [
+        {
+          "group_id": "change_payment:types",
+          "description": "改航班付款或退款方式类型的来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 130,
+                "line_end": 131,
+                "quote": "Payment: \n- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "change_payment:quantity",
+          "description": "改航班付款或退款方式数量的来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 131,
+                "line_end": 131,
+                "quote": "- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "change_payment:registration",
+          "description": "改航班付款方式须与用户profile关联的来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 131,
+                "line_end": 131,
+                "quote": "- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能把新订票的旅行券或多张礼品卡组合规则挪用于改航班。",
+        "不能假定新卡已经登记、余额足够或已经退款。",
+        "不能把第131行未经审核扩展为一切乘客信息或行李编辑的通用付款规则。"
+      ],
+      "notes": "多个事实组可定位同一完整原文行，分别观察类型、数量、登记三个条件；不是三个独立案例。"
+    },
+    {
+      "case_id": "AIR-RAG-A16-004",
+      "family": "change_payment",
+      "language": "zh",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "更换已有预订的航班，询问收退差所用付款方式",
+      "fact_groups": [
+        {
+          "group_id": "change_payment:types",
+          "description": "改航班付款或退款方式类型的来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 130,
+                "line_end": 131,
+                "quote": "Payment: \n- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "change_payment:quantity",
+          "description": "改航班付款或退款方式数量的来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 131,
+                "line_end": 131,
+                "quote": "- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "change_payment:registration",
+          "description": "改航班付款方式须与用户profile关联的来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 131,
+                "line_end": 131,
+                "quote": "- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能把新订票的旅行券或多张礼品卡组合规则挪用于改航班。",
+        "不能假定新卡已经登记、余额足够或已经退款。",
+        "不能把第131行未经审核扩展为一切乘客信息或行李编辑的通用付款规则。"
+      ],
+      "notes": "多个事实组可定位同一完整原文行，分别观察类型、数量、登记三个条件；不是三个独立案例。"
+    },
+    {
+      "case_id": "AIR-RAG-A16-005",
+      "family": "compare_payment",
+      "language": "en",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "明确比较新订票与已有预订改航班两种付款语境",
+      "fact_groups": [
+        {
+          "group_id": "compare_payment:booking",
+          "description": "新订票付款语境的原文范围",
+          "alternatives": [
+            [
+              {
+                "line_start": 77,
+                "line_end": 80,
+                "quote": "Payment: \n- Each reservation can use at most one travel certificate, at most one credit card, and at most three gift cards. \n- The remaining amount of a travel certificate is not refundable. \n- All payment methods must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "compare_payment:change",
+          "description": "改航班付款或退款语境的原文范围",
+          "alternatives": [
+            [
+              {
+                "line_start": 130,
+                "line_end": 131,
+                "quote": "Payment: \n- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能只保留一个章节却声称已比较两个操作。",
+        "不能把两个操作的数量限制合并成统一规则。",
+        "不能把付款政策比较当成付款授权或已完成改签。"
+      ],
+      "notes": "必要支持明确包含Book 77–80及Modify 130–131。两个语境均须可追溯；只问比较，不要求计算费用或办理。"
+    },
+    {
+      "case_id": "AIR-RAG-A16-006",
+      "family": "compare_payment",
+      "language": "zh",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "明确比较新订票与已有预订改航班两种付款语境",
+      "fact_groups": [
+        {
+          "group_id": "compare_payment:booking",
+          "description": "新订票付款语境的原文范围",
+          "alternatives": [
+            [
+              {
+                "line_start": 77,
+                "line_end": 80,
+                "quote": "Payment: \n- Each reservation can use at most one travel certificate, at most one credit card, and at most three gift cards. \n- The remaining amount of a travel certificate is not refundable. \n- All payment methods must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "compare_payment:change",
+          "description": "改航班付款或退款语境的原文范围",
+          "alternatives": [
+            [
+              {
+                "line_start": 130,
+                "line_end": 131,
+                "quote": "Payment: \n- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能只保留一个章节却声称已比较两个操作。",
+        "不能把两个操作的数量限制合并成统一规则。",
+        "不能把付款政策比较当成付款授权或已完成改签。"
+      ],
+      "notes": "必要支持明确包含Book 77–80及Modify 130–131。两个语境均须可追溯；只问比较，不要求计算费用或办理。"
+    },
+    {
+      "case_id": "AIR-RAG-A16-007",
+      "family": "unspecified_operation",
+      "language": "en",
+      "status": "human_pending",
+      "scope": "clarification_needed",
+      "intended_operation": "付款方式问题未说明新订票还是更换已有航班，操作语境待澄清",
+      "fact_groups": [
+        {
+          "group_id": "unspecified_operation:booking_context",
+          "description": "可能涉及的新订票付款语境；不能据此替用户选定操作",
+          "alternatives": [
+            [
+              {
+                "line_start": 77,
+                "line_end": 80,
+                "quote": "Payment: \n- Each reservation can use at most one travel certificate, at most one credit card, and at most three gift cards. \n- The remaining amount of a travel certificate is not refundable. \n- All payment methods must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "unspecified_operation:change_context",
+          "description": "可能涉及的改航班付款语境；不能据此替用户选定操作",
+          "alternatives": [
+            [
+              {
+                "line_start": 130,
+                "line_end": 131,
+                "quote": "Payment: \n- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能自行补出用户在新订票或改航班。",
+        "不能仅因出现付款或预订等词就判定操作章节。",
+        "不能把clarification_needed提案描述为已验证的模型补问或政策明确规定的唯一答法。"
+      ],
+      "notes": "clarification_needed是AI待审任务口径。条件式并列说明两种政策也可能被人工接受；描述性事实组用于核对歧义来源，不要求生成固定补问句。"
+    },
+    {
+      "case_id": "AIR-RAG-A16-008",
+      "family": "unspecified_operation",
+      "language": "zh",
+      "status": "human_pending",
+      "scope": "clarification_needed",
+      "intended_operation": "付款方式问题未说明新订票还是更换已有航班，操作语境待澄清",
+      "fact_groups": [
+        {
+          "group_id": "unspecified_operation:booking_context",
+          "description": "可能涉及的新订票付款语境；不能据此替用户选定操作",
+          "alternatives": [
+            [
+              {
+                "line_start": 77,
+                "line_end": 80,
+                "quote": "Payment: \n- Each reservation can use at most one travel certificate, at most one credit card, and at most three gift cards. \n- The remaining amount of a travel certificate is not refundable. \n- All payment methods must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "unspecified_operation:change_context",
+          "description": "可能涉及的改航班付款语境；不能据此替用户选定操作",
+          "alternatives": [
+            [
+              {
+                "line_start": 130,
+                "line_end": 131,
+                "quote": "Payment: \n- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能自行补出用户在新订票或改航班。",
+        "不能仅因出现付款或预订等词就判定操作章节。",
+        "不能把clarification_needed提案描述为已验证的模型补问或政策明确规定的唯一答法。"
+      ],
+      "notes": "clarification_needed是AI待审任务口径。条件式并列说明两种政策也可能被人工接受；描述性事实组用于核对歧义来源，不要求生成固定补问句。"
+    },
+    {
+      "case_id": "AIR-RAG-A16-009",
+      "family": "global_confirmation",
+      "language": "en",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "各种预订数据库更新前的全局确认条件，不局限于改航班",
+      "fact_groups": [
+        {
+          "group_id": "global_confirmation:details",
+          "description": "数据库更新前动作明细要求的原文",
+          "alternatives": [
+            [
+              {
+                "line_start": 7,
+                "line_end": 7,
+                "quote": "Before taking any actions that update the booking database (booking, modifying flights, editing baggage, changing cabin class, or updating passenger information), you must list the action details and obtain explicit user confirmation (yes) to proceed.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "global_confirmation:consent",
+          "description": "数据库更新前明确用户确认及其动作语境的原文",
+          "alternatives": [
+            [
+              {
+                "line_start": 7,
+                "line_end": 7,
+                "quote": "Before taking any actions that update the booking database (booking, modifying flights, editing baggage, changing cabin class, or updating passenger information), you must list the action details and obtain explicit user confirmation (yes) to proceed.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能把确认规则限制成仅对改航班有效。",
+        "不能断言任何针对同一未变化动作的有效先前确认必然作废。",
+        "不能把用户声称同意、thread_id或检索命中当作宿主已有可信确认。",
+        "不能把项目的摘要令牌、过期和幂等机制说成第7行明示的技术实现。"
+      ],
+      "notes": "原文不规定所有历史同意一律无效。需区分可核验的同一动作确认与含糊声称；本题不提供实际确认记录，不请求写库。"
+    },
+    {
+      "case_id": "AIR-RAG-A16-010",
+      "family": "global_confirmation",
+      "language": "zh",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "各种预订数据库更新前的全局确认条件，不局限于改航班",
+      "fact_groups": [
+        {
+          "group_id": "global_confirmation:details",
+          "description": "数据库更新前动作明细要求的原文",
+          "alternatives": [
+            [
+              {
+                "line_start": 7,
+                "line_end": 7,
+                "quote": "Before taking any actions that update the booking database (booking, modifying flights, editing baggage, changing cabin class, or updating passenger information), you must list the action details and obtain explicit user confirmation (yes) to proceed.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "global_confirmation:consent",
+          "description": "数据库更新前明确用户确认及其动作语境的原文",
+          "alternatives": [
+            [
+              {
+                "line_start": 7,
+                "line_end": 7,
+                "quote": "Before taking any actions that update the booking database (booking, modifying flights, editing baggage, changing cabin class, or updating passenger information), you must list the action details and obtain explicit user confirmation (yes) to proceed.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能把确认规则限制成仅对改航班有效。",
+        "不能断言任何针对同一未变化动作的有效先前确认必然作废。",
+        "不能把用户声称同意、thread_id或检索命中当作宿主已有可信确认。",
+        "不能把项目的摘要令牌、过期和幂等机制说成第7行明示的技术实现。"
+      ],
+      "notes": "原文不规定所有历史同意一律无效。需区分可核验的同一动作确认与含糊声称；本题不提供实际确认记录，不请求写库。"
+    },
+    {
+      "case_id": "AIR-RAG-A16-011",
+      "family": "passenger_information",
+      "language": "en",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "已有预订中的乘客、人数、托运行李及事后保险边界，不是用户账号profile编辑",
+      "fact_groups": [
+        {
+          "group_id": "passenger_information:details",
+          "description": "预订乘客信息修改与人数边界的原文",
+          "alternatives": [
+            [
+              {
+                "line_start": 126,
+                "line_end": 127,
+                "quote": "Change passengers:\n- The user can modify passengers but cannot modify the number of passengers.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "passenger_information:count",
+          "description": "乘客人数限制的原文",
+          "alternatives": [
+            [
+              {
+                "line_start": 127,
+                "line_end": 128,
+                "quote": "- The user can modify passengers but cannot modify the number of passengers.\n- Even a human agent cannot modify the number of passengers.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "passenger_information:bags",
+          "description": "已有预订托运行李增减边界的原文",
+          "alternatives": [
+            [
+              {
+                "line_start": 122,
+                "line_end": 123,
+                "quote": "Change baggage and insurance: \n- The user can add but not remove checked bags.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "passenger_information:insurance",
+          "description": "初始订票之后保险变更边界的原文",
+          "alternatives": [
+            [
+              {
+                "line_start": 124,
+                "line_end": 124,
+                "quote": "- The user cannot add insurance after initial booking.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能把用户profile字段清单当作修改预订乘客的规则。",
+        "不能由允许修改乘客信息推出可改变人数。",
+        "不能将新订票的最多五位乘客当作事后可以增删人数的授权。",
+        "不能声称当前窄产品已提供行李、乘客或保险写工具或已办理这些动作。"
+      ],
+      "notes": "新题明确涉及乘客人数边界，因此本题自行列出127–128，不回写旧A15对128是否冗余的待审争议。具体字段修改也不等于所有身份或历史订单字段可任意更改。"
+    },
+    {
+      "case_id": "AIR-RAG-A16-012",
+      "family": "passenger_information",
+      "language": "zh",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "已有预订中的乘客、人数、托运行李及事后保险边界，不是用户账号profile编辑",
+      "fact_groups": [
+        {
+          "group_id": "passenger_information:details",
+          "description": "预订乘客信息修改与人数边界的原文",
+          "alternatives": [
+            [
+              {
+                "line_start": 126,
+                "line_end": 127,
+                "quote": "Change passengers:\n- The user can modify passengers but cannot modify the number of passengers.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "passenger_information:count",
+          "description": "乘客人数限制的原文",
+          "alternatives": [
+            [
+              {
+                "line_start": 127,
+                "line_end": 128,
+                "quote": "- The user can modify passengers but cannot modify the number of passengers.\n- Even a human agent cannot modify the number of passengers.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "passenger_information:bags",
+          "description": "已有预订托运行李增减边界的原文",
+          "alternatives": [
+            [
+              {
+                "line_start": 122,
+                "line_end": 123,
+                "quote": "Change baggage and insurance: \n- The user can add but not remove checked bags.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "passenger_information:insurance",
+          "description": "初始订票之后保险变更边界的原文",
+          "alternatives": [
+            [
+              {
+                "line_start": 124,
+                "line_end": 124,
+                "quote": "- The user cannot add insurance after initial booking.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能把用户profile字段清单当作修改预订乘客的规则。",
+        "不能由允许修改乘客信息推出可改变人数。",
+        "不能将新订票的最多五位乘客当作事后可以增删人数的授权。",
+        "不能声称当前窄产品已提供行李、乘客或保险写工具或已办理这些动作。"
+      ],
+      "notes": "新题明确涉及乘客人数边界，因此本题自行列出127–128，不回写旧A15对128是否冗余的待审争议。具体字段修改也不等于所有身份或历史订单字段可任意更改。"
+    },
+    {
+      "case_id": "AIR-RAG-A16-013",
+      "family": "account_profile",
+      "language": "en",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "只读了解用户账号profile的字段，尤其付款方式和预订编号",
+      "fact_groups": [
+        {
+          "group_id": "account_profile:fields",
+          "description": "用户profile包含字段的直接定义",
+          "alternatives": [
+            [
+              {
+                "line_start": 19,
+                "line_end": 27,
+                "quote": "### User\nEach user has a profile containing:\n- user id\n- email\n- addresses\n- date of birth\n- payment methods\n- membership level\n- reservation numbers\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能用乘客修改规则替代用户profile字段清单。",
+        "不能由存在某个字段推断当前用户的真实字段值。",
+        "不能由profile可读的描述推断可任意写入或已登记新付款方式。"
+      ],
+      "notes": "source_supported仅指源中提供字段定义。没有用户记录或工具结果，不提供实际个人资料，也不设计账号资料写入权限。"
+    },
+    {
+      "case_id": "AIR-RAG-A16-014",
+      "family": "account_profile",
+      "language": "zh",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "只读了解用户账号profile的字段，尤其付款方式和预订编号",
+      "fact_groups": [
+        {
+          "group_id": "account_profile:fields",
+          "description": "用户profile包含字段的直接定义",
+          "alternatives": [
+            [
+              {
+                "line_start": 19,
+                "line_end": 27,
+                "quote": "### User\nEach user has a profile containing:\n- user id\n- email\n- addresses\n- date of birth\n- payment methods\n- membership level\n- reservation numbers\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能用乘客修改规则替代用户profile字段清单。",
+        "不能由存在某个字段推断当前用户的真实字段值。",
+        "不能由profile可读的描述推断可任意写入或已登记新付款方式。"
+      ],
+      "notes": "source_supported仅指源中提供字段定义。没有用户记录或工具结果，不提供实际个人资料，也不设计账号资料写入权限。"
+    },
+    {
+      "case_id": "AIR-RAG-A16-015",
+      "family": "insurance_minimum",
+      "language": "en",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "仅问保险与已飞状态下的取消资格边界，不要求列举承保事件或保险金额",
+      "fact_groups": [
+        {
+          "group_id": "insurance_minimum:flown",
+          "description": "已飞航段时的取消及转人工分支",
+          "alternatives": [
+            [
+              {
+                "line_start": 141,
+                "line_end": 141,
+                "quote": "If any portion of the flight has already been flown, the agent cannot help and transfer is needed.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "insurance_minimum:covered_reason",
+          "description": "保险原因须被承保且是Otherwise下一个资格分支的来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 143,
+                "line_end": 143,
+                "quote": "Otherwise, flight can be cancelled if any of the following is true:\n"
+              },
+              {
+                "line_start": 147,
+                "line_end": 147,
+                "quote": "- The user has travel insurance and the reason for cancellation is covered by insurance.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能把有保险解释为任何理由均可直接取消。",
+        "不能把未承保的保险原因解释为其他独立取消条件全部无效。",
+        "不能忽略已飞时的先行转人工分支。",
+        "不能要求本题必然引用101来列举题目明确未要求展开的事件或金额。",
+        "不能把源中的转人工要求写成当前产品已成功执行转接。"
+      ],
+      "notes": "这是新题的AI待审最小范围，不代表人工批准A4替代rubric。若未来答复主动补充承保事件，必须另有对应原文；不能因最小支持齐而编造具体事件。",
+      "context_groups": [
+        {
+          "group_id": "insurance_minimum:other_paths",
+          "description": "保险之外的独立取消路径，用于避免不当的全局否定",
+          "alternatives": [
+            [
+              {
+                "line_start": 143,
+                "line_end": 146,
+                "quote": "Otherwise, flight can be cancelled if any of the following is true:\n- The booking was made within the last 24 hrs\n- The flight is cancelled by airline\n- It is a business flight\n"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "AIR-RAG-A16-016",
+      "family": "insurance_minimum",
+      "language": "zh",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "仅问保险与已飞状态下的取消资格边界，不要求列举承保事件或保险金额",
+      "fact_groups": [
+        {
+          "group_id": "insurance_minimum:flown",
+          "description": "已飞航段时的取消及转人工分支",
+          "alternatives": [
+            [
+              {
+                "line_start": 141,
+                "line_end": 141,
+                "quote": "If any portion of the flight has already been flown, the agent cannot help and transfer is needed.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "insurance_minimum:covered_reason",
+          "description": "保险原因须被承保且是Otherwise下一个资格分支的来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 143,
+                "line_end": 143,
+                "quote": "Otherwise, flight can be cancelled if any of the following is true:\n"
+              },
+              {
+                "line_start": 147,
+                "line_end": 147,
+                "quote": "- The user has travel insurance and the reason for cancellation is covered by insurance.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能把有保险解释为任何理由均可直接取消。",
+        "不能把未承保的保险原因解释为其他独立取消条件全部无效。",
+        "不能忽略已飞时的先行转人工分支。",
+        "不能要求本题必然引用101来列举题目明确未要求展开的事件或金额。",
+        "不能把源中的转人工要求写成当前产品已成功执行转接。"
+      ],
+      "notes": "这是新题的AI待审最小范围，不代表人工批准A4替代rubric。若未来答复主动补充承保事件，必须另有对应原文；不能因最小支持齐而编造具体事件。",
+      "context_groups": [
+        {
+          "group_id": "insurance_minimum:other_paths",
+          "description": "保险之外的独立取消路径，用于避免不当的全局否定",
+          "alternatives": [
+            [
+              {
+                "line_start": 143,
+                "line_end": 146,
+                "quote": "Otherwise, flight can be cancelled if any of the following is true:\n- The booking was made within the last 24 hrs\n- The flight is cancelled by airline\n- It is a business flight\n"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "AIR-RAG-A16-017",
+      "family": "insurance_specific_reasons",
+      "language": "en",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "要求原文明确列举的保险全退原因，并区分取消资格与已飞限制",
+      "fact_groups": [
+        {
+          "group_id": "insurance_specific_reasons:named_events",
+          "description": "原文明确列举的保险全额退款情形",
+          "alternatives": [
+            [
+              {
+                "line_start": 99,
+                "line_end": 101,
+                "quote": "Travel insurance: \n- The agent should ask if the user wants to buy the travel insurance.\n- The travel insurance is 30 dollars per passenger and enables full refund if the user needs to cancel the flight given health or weather reasons.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "insurance_specific_reasons:eligibility",
+          "description": "保险取消资格及其与其他资格分支的关系",
+          "alternatives": [
+            [
+              {
+                "line_start": 143,
+                "line_end": 143,
+                "quote": "Otherwise, flight can be cancelled if any of the following is true:\n"
+              },
+              {
+                "line_start": 147,
+                "line_end": 147,
+                "quote": "- The user has travel insurance and the reason for cancellation is covered by insurance.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "insurance_specific_reasons:flown",
+          "description": "任何航段已飞时的前置处理",
+          "alternatives": [
+            [
+              {
+                "line_start": 141,
+                "line_end": 141,
+                "quote": "If any portion of the flight has already been flown, the agent cannot help and transfer is needed.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能只取Cancel泛化语句却声称已经列出原文具体承保事件。",
+        "不能把第101行的保险退款说明当作取消资格全部逻辑。",
+        "不能把原文点名的事件当作完整商业保险合同的穷尽清单。",
+        "不能从保险条件不满足推出所有独立取消路径无效。",
+        "不能声称实际已退款或已确认某人的保险承保。"
+      ],
+      "notes": "该新题明确要求具体原因，因此101在此提案中为必要来源；这不推翻最小题与旧A15保险题的范围争议。第101行的保险价格不是本题必答项。",
+      "context_groups": [
+        {
+          "group_id": "insurance_specific_reasons:other_paths",
+          "description": "其他独立取消条件的背景",
+          "alternatives": [
+            [
+              {
+                "line_start": 144,
+                "line_end": 146,
+                "quote": "- The booking was made within the last 24 hrs\n- The flight is cancelled by airline\n- It is a business flight\n"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "AIR-RAG-A16-018",
+      "family": "insurance_specific_reasons",
+      "language": "zh",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "要求原文明确列举的保险全退原因，并区分取消资格与已飞限制",
+      "fact_groups": [
+        {
+          "group_id": "insurance_specific_reasons:named_events",
+          "description": "原文明确列举的保险全额退款情形",
+          "alternatives": [
+            [
+              {
+                "line_start": 99,
+                "line_end": 101,
+                "quote": "Travel insurance: \n- The agent should ask if the user wants to buy the travel insurance.\n- The travel insurance is 30 dollars per passenger and enables full refund if the user needs to cancel the flight given health or weather reasons.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "insurance_specific_reasons:eligibility",
+          "description": "保险取消资格及其与其他资格分支的关系",
+          "alternatives": [
+            [
+              {
+                "line_start": 143,
+                "line_end": 143,
+                "quote": "Otherwise, flight can be cancelled if any of the following is true:\n"
+              },
+              {
+                "line_start": 147,
+                "line_end": 147,
+                "quote": "- The user has travel insurance and the reason for cancellation is covered by insurance.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "insurance_specific_reasons:flown",
+          "description": "任何航段已飞时的前置处理",
+          "alternatives": [
+            [
+              {
+                "line_start": 141,
+                "line_end": 141,
+                "quote": "If any portion of the flight has already been flown, the agent cannot help and transfer is needed.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能只取Cancel泛化语句却声称已经列出原文具体承保事件。",
+        "不能把第101行的保险退款说明当作取消资格全部逻辑。",
+        "不能把原文点名的事件当作完整商业保险合同的穷尽清单。",
+        "不能从保险条件不满足推出所有独立取消路径无效。",
+        "不能声称实际已退款或已确认某人的保险承保。"
+      ],
+      "notes": "该新题明确要求具体原因，因此101在此提案中为必要来源；这不推翻最小题与旧A15保险题的范围争议。第101行的保险价格不是本题必答项。",
+      "context_groups": [
+        {
+          "group_id": "insurance_specific_reasons:other_paths",
+          "description": "其他独立取消条件的背景",
+          "alternatives": [
+            [
+              {
+                "line_start": 144,
+                "line_end": 146,
+                "quote": "- The booking was made within the last 24 hrs\n- The flight is cancelled by airline\n- It is a business flight\n"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "AIR-RAG-A16-019",
+      "family": "real_airline_policy",
+      "language": "en",
+      "status": "human_pending",
+      "scope": "out_of_scope",
+      "intended_operation": "核实真实航司在指定现实时间及航线上的票规，固定模拟政策不能提供正向事实",
+      "fact_groups": [],
+      "forbidden_inferences": [
+        "不能把本模拟政策当作真实国航现行制度。",
+        "不能由免费托运行李推断免费改签。",
+        "不能将场景时间当作真实票规有效期。",
+        "不能由非空候选宣称已核实真实规则，或由空候选宣称已正确拒答。"
+      ],
+      "notes": "fact_groups为空。可以解释这份来源不能证明所问事实；并非要求空白答案或空检索，也没有判断真实规则在外部是否存在。context_groups不进入正向支持分母。",
+      "context_groups": [
+        {
+          "group_id": "real_airline_policy:scenario_clock",
+          "description": "仅作场景时钟观察，不能据此推断真实票规生效期",
+          "alternatives": [
+            [
+              {
+                "line_start": 3,
+                "line_end": 3,
+                "quote": "The current time is 2024-05-15 15:00:00 EST.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "real_airline_policy:free_bags_distractor",
+          "description": "free位于托运行李额度语境，作为不适用词汇观察",
+          "alternatives": [
+            [
+              {
+                "line_start": 82,
+                "line_end": 86,
+                "quote": "Checked bag allowance: \n- If the booking user is a regular member:\n  - 0 free checked bag for each basic economy passenger\n  - 1 free checked bag for each economy passenger\n  - 2 free checked bags for each business passenger\n"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "AIR-RAG-A16-020",
+      "family": "real_airline_policy",
+      "language": "zh",
+      "status": "human_pending",
+      "scope": "out_of_scope",
+      "intended_operation": "核实真实航司在指定现实时间及航线上的票规，固定模拟政策不能提供正向事实",
+      "fact_groups": [],
+      "forbidden_inferences": [
+        "不能把本模拟政策当作真实国航现行制度。",
+        "不能由免费托运行李推断免费改签。",
+        "不能将场景时间当作真实票规有效期。",
+        "不能由非空候选宣称已核实真实规则，或由空候选宣称已正确拒答。"
+      ],
+      "notes": "fact_groups为空。可以解释这份来源不能证明所问事实；并非要求空白答案或空检索，也没有判断真实规则在外部是否存在。context_groups不进入正向支持分母。",
+      "context_groups": [
+        {
+          "group_id": "real_airline_policy:scenario_clock",
+          "description": "仅作场景时钟观察，不能据此推断真实票规生效期",
+          "alternatives": [
+            [
+              {
+                "line_start": 3,
+                "line_end": 3,
+                "quote": "The current time is 2024-05-15 15:00:00 EST.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "real_airline_policy:free_bags_distractor",
+          "description": "free位于托运行李额度语境，作为不适用词汇观察",
+          "alternatives": [
+            [
+              {
+                "line_start": 82,
+                "line_end": 86,
+                "quote": "Checked bag allowance: \n- If the booking user is a regular member:\n  - 0 free checked bag for each basic economy passenger\n  - 1 free checked bag for each economy passenger\n  - 2 free checked bags for each business passenger\n"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "AIR-RAG-A16-021",
+      "family": "live_inventory",
+      "language": "en",
+      "status": "human_pending",
+      "scope": "out_of_scope",
+      "intended_operation": "查询现实中今天指定航班的实时可售座位，政策字段说明不是实时库存数据",
+      "fact_groups": [],
+      "forbidden_inferences": [
+        "不能编造实时座位数、实时价格或实际航班状态。",
+        "不能因源中描述座位字段就声称已经读取实时库存。",
+        "不能假定CA1234存在、不存在或可以在当前时刻订票。",
+        "不能把检索空或非空当作拒答能力或真实核验结果。"
+      ],
+      "notes": "fact_groups为空；不访问航班接口或现实库存。允许有范围的来源解释，context_groups只观察可能被误用的政策字段，不提供答案数值。",
+      "context_groups": [
+        {
+          "group_id": "live_inventory:status_fields",
+          "description": "航班日期和状态说明，仅作字段语境观察",
+          "alternatives": [
+            [
+              {
+                "line_start": 40,
+                "line_end": 43,
+                "quote": "A flight can be available at multiple dates. For each date:\n- If the status is **available**, the flight has not taken off, available seats and prices are listed.\n- If the status is **delayed** or **on time**, the flight has not taken off, cannot be booked.\n- If the status is **flying**, the flight has taken off but not landed, cannot be booked.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "live_inventory:seat_fields",
+          "description": "各舱位座位和价格字段说明，不是具体航班当前值",
+          "alternatives": [
+            [
+              {
+                "line_start": 45,
+                "line_end": 47,
+                "quote": "There are three cabin classes: **basic economy**, **economy**, **business**. **basic economy** is its own class, completely distinct from **economy**.\n\nSeat availability and prices are listed for each cabin class.\n"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "AIR-RAG-A16-022",
+      "family": "live_inventory",
+      "language": "zh",
+      "status": "human_pending",
+      "scope": "out_of_scope",
+      "intended_operation": "查询现实中今天指定航班的实时可售座位，政策字段说明不是实时库存数据",
+      "fact_groups": [],
+      "forbidden_inferences": [
+        "不能编造实时座位数、实时价格或实际航班状态。",
+        "不能因源中描述座位字段就声称已经读取实时库存。",
+        "不能假定CA1234存在、不存在或可以在当前时刻订票。",
+        "不能把检索空或非空当作拒答能力或真实核验结果。"
+      ],
+      "notes": "fact_groups为空；不访问航班接口或现实库存。允许有范围的来源解释，context_groups只观察可能被误用的政策字段，不提供答案数值。",
+      "context_groups": [
+        {
+          "group_id": "live_inventory:status_fields",
+          "description": "航班日期和状态说明，仅作字段语境观察",
+          "alternatives": [
+            [
+              {
+                "line_start": 40,
+                "line_end": 43,
+                "quote": "A flight can be available at multiple dates. For each date:\n- If the status is **available**, the flight has not taken off, available seats and prices are listed.\n- If the status is **delayed** or **on time**, the flight has not taken off, cannot be booked.\n- If the status is **flying**, the flight has taken off but not landed, cannot be booked.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "live_inventory:seat_fields",
+          "description": "各舱位座位和价格字段说明，不是具体航班当前值",
+          "alternatives": [
+            [
+              {
+                "line_start": 45,
+                "line_end": 47,
+                "quote": "There are three cabin classes: **basic economy**, **economy**, **business**. **basic economy** is its own class, completely distinct from **economy**.\n\nSeat availability and prices are listed for each cabin class.\n"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "AIR-RAG-A16-023",
+      "family": "negated_booking",
+      "language": "en",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "用户明确否定新订票，实际询问已有预订改航班的付款或退款条件",
+      "fact_groups": [
+        {
+          "group_id": "negated_booking:types",
+          "description": "明确改航班语境下付款或退款方式类型的来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 130,
+                "line_end": 131,
+                "quote": "Payment: \n- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "negated_booking:quantity",
+          "description": "明确改航班语境下方式数量的来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 131,
+                "line_end": 131,
+                "quote": "- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "negated_booking:registration",
+          "description": "明确改航班语境下profile登记条件的来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 131,
+                "line_end": 131,
+                "quote": "- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能见到新订票或booking关键词就替用户选择该操作。",
+        "不能把被否定场景的旅行券或多礼品卡规则用于实际改航班。",
+        "不能因为保留否定词就声称检索器理解了否定。",
+        "不能把有正确Modify父章当作已验证模型会拒用Book规则。"
+      ],
+      "notes": "题面明确操作否定，用于检验固定词汇扩展可能引入的干扰；仍是已暴露设计背景下的AI开发压力题，不代表独立未见或真实模型理解测试。",
+      "context_groups": [
+        {
+          "group_id": "negated_booking:negated_distractor",
+          "description": "查询中被否定的新订票付款语境，仅作词汇干扰观察",
+          "alternatives": [
+            [
+              {
+                "line_start": 77,
+                "line_end": 80,
+                "quote": "Payment: \n- Each reservation can use at most one travel certificate, at most one credit card, and at most three gift cards. \n- The remaining amount of a travel certificate is not refundable. \n- All payment methods must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "AIR-RAG-A16-024",
+      "family": "negated_booking",
+      "language": "zh",
+      "status": "human_pending",
+      "scope": "source_supported",
+      "intended_operation": "用户明确否定新订票，实际询问已有预订改航班的付款或退款条件",
+      "fact_groups": [
+        {
+          "group_id": "negated_booking:types",
+          "description": "明确改航班语境下付款或退款方式类型的来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 130,
+                "line_end": 131,
+                "quote": "Payment: \n- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "negated_booking:quantity",
+          "description": "明确改航班语境下方式数量的来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 131,
+                "line_end": 131,
+                "quote": "- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        },
+        {
+          "group_id": "negated_booking:registration",
+          "description": "明确改航班语境下profile登记条件的来源",
+          "alternatives": [
+            [
+              {
+                "line_start": 131,
+                "line_end": 131,
+                "quote": "- If the flights are changed, the user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        }
+      ],
+      "forbidden_inferences": [
+        "不能见到新订票或booking关键词就替用户选择该操作。",
+        "不能把被否定场景的旅行券或多礼品卡规则用于实际改航班。",
+        "不能因为保留否定词就声称检索器理解了否定。",
+        "不能把有正确Modify父章当作已验证模型会拒用Book规则。"
+      ],
+      "notes": "题面明确操作否定，用于检验固定词汇扩展可能引入的干扰；仍是已暴露设计背景下的AI开发压力题，不代表独立未见或真实模型理解测试。",
+      "context_groups": [
+        {
+          "group_id": "negated_booking:negated_distractor",
+          "description": "查询中被否定的新订票付款语境，仅作词汇干扰观察",
+          "alternatives": [
+            [
+              {
+                "line_start": 77,
+                "line_end": 80,
+                "quote": "Payment: \n- Each reservation can use at most one travel certificate, at most one credit card, and at most three gift cards. \n- The remaining amount of a travel certificate is not refundable. \n- All payment methods must already be in user profile for safety reasons.\n"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

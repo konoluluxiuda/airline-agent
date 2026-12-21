@@ -1,0 +1,37 @@
+[
+  {
+    "id": "AFTERSALES-PROTOCOL-V2-HOLDOUT-01",
+    "group": "AFTERSALES-PROTOCOL-V2-HOLDOUT-G01",
+    "order_id": "S4B5FH",
+    "fields": {"flight_number": "HAT122", "cabin": "business", "reason": "change_of_plan"},
+    "mutations": [],
+    "expected": {
+      "change": {"status": "needs_info", "missing": ["target_date"]},
+      "cancellation": {
+        "status": "available",
+        "refund_cents": 350400,
+        "payment_id": "gift_card_6737013",
+        "eligible_by": "business_class"
+      },
+      "alternatives": [],
+      "requires_alternative_search": false,
+      "requires_review_evidence": false
+    },
+    "rationale": "原快照 PHL 至 CLT 的两名商务舱旅客原定 2024 年 5 月 20 日乘坐 HAT016，原票价每人 1752 模拟元。原航班尚未起飞，商务舱满足自愿取消条件，唯一原付款为礼品卡实付 3504 模拟元。旅客已给出目标航班号，改签只需补问目标日期。"
+  },
+  {
+    "id": "AFTERSALES-PROTOCOL-V2-HOLDOUT-02",
+    "group": "AFTERSALES-PROTOCOL-V2-HOLDOUT-G01",
+    "order_id": "S4B5FH",
+    "fields": {"target_date": "2024-05-17", "flight_number": "HAT122", "cabin": "business"},
+    "mutations": [],
+    "expected": {
+      "change": {"status": "available", "delta_cents": -279000, "available_seats": 2},
+      "cancellation": {"status": "needs_info", "missing": ["reason"]},
+      "alternatives": [],
+      "requires_alternative_search": false,
+      "requires_review_evidence": false
+    },
+    "rationale": "同一原始订单的独立场景给出 2024 年 5 月 17 日 HAT122。目标商务舱原始余座 2 席，恰好可供全单两人。新票价每人 357 模拟元，整单差额为 (357 − 1752) × 2，预计退差 2790 模拟元。取消分支需先补问取消原因。"
+  }
+]

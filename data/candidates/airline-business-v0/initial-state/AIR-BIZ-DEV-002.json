@@ -1,0 +1,98 @@
+{
+  "case_id": "AIR-BIZ-DEV-002",
+  "owner_restricted_visible_state": {
+    "flight_instances": [
+      {
+        "available_seats": {
+          "basic_economy": 4,
+          "business": 7,
+          "economy": 5
+        },
+        "date": "2024-05-21",
+        "destination": "SEA",
+        "flight_number": "HAT204",
+        "origin": "SFO",
+        "prices": {
+          "basic_economy": 60,
+          "business": 500,
+          "economy": 164
+        },
+        "scheduled_arrival_time_est": "10:00:00",
+        "scheduled_departure_time_est": "08:00:00",
+        "status": "available"
+      },
+      {
+        "available_seats": {
+          "basic_economy": 7,
+          "business": 18,
+          "economy": 0
+        },
+        "date": "2024-05-16",
+        "destination": "SEA",
+        "flight_number": "HAT204",
+        "origin": "SFO",
+        "prices": {
+          "basic_economy": 98,
+          "business": 257,
+          "economy": 127
+        },
+        "scheduled_arrival_time_est": "10:00:00",
+        "scheduled_departure_time_est": "08:00:00",
+        "status": "available"
+      }
+    ],
+    "payment_methods": {
+      "credit_card_3029145": {
+        "brand": "visa",
+        "id": "credit_card_3029145",
+        "last_four": "2581",
+        "source": "credit_card"
+      },
+      "gift_card_7654035": {
+        "amount": 299.0,
+        "id": "gift_card_7654035",
+        "source": "gift_card"
+      },
+      "gift_card_9998687": {
+        "amount": 106.0,
+        "id": "gift_card_9998687",
+        "source": "gift_card"
+      }
+    },
+    "selected_reservation": {
+      "cabin": "business",
+      "created_at": "2024-05-14T22:33:39",
+      "destination": "SEA",
+      "flight_type": "one_way",
+      "flights": [
+        {
+          "date": "2024-05-21",
+          "destination": "SEA",
+          "flight_number": "HAT204",
+          "origin": "SFO",
+          "price": 900
+        }
+      ],
+      "insurance": "no",
+      "nonfree_baggages": 0,
+      "origin": "SFO",
+      "passengers": [
+        {
+          "dob": "1981-04-19",
+          "first_name": "Aarav",
+          "last_name": "Brown"
+        }
+      ],
+      "payment_history": [
+        {
+          "amount": 900,
+          "payment_id": "gift_card_7654035"
+        }
+      ],
+      "reservation_id": "00GMVN",
+      "total_baggages": 2,
+      "user_id": "aarav_brown_5556"
+    },
+    "user_id": "aarav_brown_5556"
+  }
+}

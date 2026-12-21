@@ -1,0 +1,8 @@
+{
+ "MORNING":[
+   {"exact":[],"tradeoffs":{"budget":["HAT008",4200],"time":["HAT232",2800]},"state":"empty"},
+   {"exact":[],"tradeoffs":{"budget":["HAT008",4200]},"state":"empty"}],
+ "LIMITS":[{"exact":[],"tradeoffs":{},"state":"empty"}],
+ "ALREADY-FITS":[{"exact":["HAT019","HAT232"],"tradeoffs":{},"state":"available"}],
+ "UNCLEAR":[{"exact":[],"tradeoffs":{},"state":"needs_info","missing":"budget"}]
+}

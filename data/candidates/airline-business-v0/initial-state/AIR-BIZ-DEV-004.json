@@ -1,0 +1,98 @@
+{
+  "case_id": "AIR-BIZ-DEV-004",
+  "owner_restricted_visible_state": {
+    "flight_instances": [
+      {
+        "available_seats": {
+          "basic_economy": 10,
+          "business": 9,
+          "economy": 19
+        },
+        "date": "2024-05-22",
+        "destination": "MCO",
+        "flight_number": "HAT036",
+        "origin": "MSP",
+        "prices": {
+          "basic_economy": 63,
+          "business": 406,
+          "economy": 127
+        },
+        "scheduled_arrival_time_est": "16:00:00",
+        "scheduled_departure_time_est": "13:00:00",
+        "status": "available"
+      },
+      {
+        "available_seats": {
+          "basic_economy": 8,
+          "business": 12,
+          "economy": 10
+        },
+        "date": "2024-05-16",
+        "destination": "MCO",
+        "flight_number": "HAT036",
+        "origin": "MSP",
+        "prices": {
+          "basic_economy": 54,
+          "business": 409,
+          "economy": 171
+        },
+        "scheduled_arrival_time_est": "16:00:00",
+        "scheduled_departure_time_est": "13:00:00",
+        "status": "available"
+      }
+    ],
+    "payment_methods": {
+      "certificate_4196207": {
+        "amount": 250.0,
+        "id": "certificate_4196207",
+        "source": "certificate"
+      },
+      "credit_card_1697462": {
+        "brand": "visa",
+        "id": "credit_card_1697462",
+        "last_four": "2560",
+        "source": "credit_card"
+      },
+      "gift_card_9637418": {
+        "amount": 56.0,
+        "id": "gift_card_9637418",
+        "source": "gift_card"
+      }
+    },
+    "selected_reservation": {
+      "cabin": "basic_economy",
+      "created_at": "2024-05-14T17:16:37",
+      "destination": "MCO",
+      "flight_type": "one_way",
+      "flights": [
+        {
+          "date": "2024-05-22",
+          "destination": "MCO",
+          "flight_number": "HAT036",
+          "origin": "MSP",
+          "price": 91
+        }
+      ],
+      "insurance": "no",
+      "nonfree_baggages": 0,
+      "origin": "MSP",
+      "passengers": [
+        {
+          "dob": "1984-03-14",
+          "first_name": "Mohamed",
+          "last_name": "Taylor"
+        }
+      ],
+      "payment_history": [
+        {
+          "amount": 91,
+          "payment_id": "credit_card_1697462"
+        }
+      ],
+      "reservation_id": "1KUOX2",
+      "total_baggages": 0,
+      "user_id": "anya_khan_1074"
+    },
+    "user_id": "anya_khan_1074"
+  }
+}

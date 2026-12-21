@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>航空客票工作台 · 演示入口</title>
+<style>
+:root{color-scheme:light;--ink:#173333;--muted:#596f70;--paper:#f2f5ef;--line:#d3ded7;--accent:#165f52;--soft:#e3ede4;--warn:#98651b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--accent)}button,a{touch-action:manipulation}a:focus-visible,button:focus-visible{outline:3px solid #e2aa47;outline-offset:4px}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid var(--line);background:#fff}.nav{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:16px 0}.brand{font-size:14px;letter-spacing:.12em;font-weight:750}.nav nav{display:flex;gap:24px;font-size:14px}.nav a{text-decoration:none}main{padding:58px 0 40px}.eyebrow{font-size:12px;letter-spacing:.13em;color:var(--accent);font-weight:750}h1{font-size:clamp(30px,4.4vw,49px);line-height:1.22;letter-spacing:-.035em;margin:12px 0 18px}h2{font-size:26px;line-height:1.3;margin:0 0 12px}h3{font-size:18px;line-height:1.4;margin:8px 0}.intro{max-width:850px;color:var(--muted);margin:0 0 26px}.status{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}.pill{padding:4px 11px;border:1px solid var(--line);border-radius:20px;background:#fff;font-size:12px}.pill.warn{border-color:#dfc28f;color:#825812;background:#fff9ec}.cards{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;min-height:254px}.card.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.card p{font-size:14px;color:var(--muted);margin:8px 0 20px}.card.primary p{color:#d9e9e0}.kind{font-size:11px;font-weight:750;letter-spacing:.07em}.button{display:inline-block;align-self:start;margin-top:auto;padding:10px 15px;border-radius:7px;background:var(--soft);font-size:14px;font-weight:700;text-decoration:none}.primary .button{background:#fff;color:var(--accent)}.notice{font-size:13px;color:var(--muted);padding:17px 0 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:34px 0 54px}.stat{border-top:2px solid var(--line);padding-top:12px}.stat strong{display:block;font-size:26px}.stat span{font-size:12px;color:var(--muted)}section{scroll-margin-top:22px;margin:46px 0}.section-note{color:var(--muted);font-size:14px;margin:0 0 22px}.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.stop{border-top:2px solid var(--accent);padding-top:13px}.minute{font-size:12px;color:var(--accent);font-weight:750}.stop p{font-size:13px;color:var(--muted);margin:8px 0}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}table{border-collapse:collapse;min-width:760px;width:100%;text-align:left;font-size:13px}th,td{padding:17px 18px;vertical-align:top;border-bottom:1px solid var(--line)}th{font-weight:750;background:#edf2ec}tr:last-child td{border-bottom:0}td:first-child{font-weight:750;white-space:nowrap}.remaining{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.pending{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}.pending p{font-size:14px;color:var(--muted);margin-bottom:0}.boundary{background:#e5ece5;border-radius:12px;padding:25px}.boundary ul{padding-left:20px;margin:10px 0 0;font-size:14px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:22px 0;font-size:12px;color:var(--muted)}footer .wrap{display:flex;justify-content:space-between;gap:20px}.mono{font-family:ui-monospace,monospace}.sr{position:absolute;left:-9999px}@media(max-width:850px){.cards{grid-template-columns:1fr}.card{min-height:unset}.button{margin-top:5px}.timeline{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.remaining{grid-template-columns:1fr}.nav{align-items:start}.nav nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}.wrap{width:calc(100% - 28px)}main{padding-top:35px}footer .wrap{display:block}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand">AIRLINE / WORKBENCH</div><nav aria-label="演示导航"><a href="#demo-flow">六分钟顺序</a><a href="#engineering">六类工程</a><a href="#remaining">完成与待审</a></nav></div></header>
+<main class="wrap">
+<div class="eyebrow">INTERVIEW DEMO · LOCAL EVIDENCE</div>
+<h1 id="title"></h1><p class="intro" id="subtitle"></p>
+<div class="status"><span class="pill">交互模式：明确 fixture</span><span class="pill">历史真实模型：只读记录</span><span class="pill warn">human_pending · 质量分数 null</span></div>
+<div class="cards" id="demo-cards"></div><p class="notice" id="source-note"></p>
+<div class="stats" id="stats"></div>
+<section id="demo-flow"><h2>六分钟演示顺序</h2><p class="section-note">从一个主演示进入，随后用历史记录和工程证据说明能力边界。</p><div class="timeline" id="timeline"></div></section>
+<section id="engineering"><h2>当前六类工程</h2><p class="section-note">工程进展截至 A17。此处是限定范围内的机制证据；长期生产化限制不追加为本求职首版门槛。</p><div class="table-wrap"><table><thead><tr><th>工程要求</th><th>已实现与验证</th><th>来源阶段</th><th>当前限制</th></tr></thead><tbody id="matrix"></tbody></table></div></section>
+<section id="remaining"><h2>完成与待审</h2><p class="section-note">交付入口已准备；人工审核与新的受控真实模型验收继续分别记录。</p><div class="remaining" id="pending"></div></section>
+<section class="boundary" aria-labelledby="boundary-title"><h2 id="boundary-title">证据如何解释</h2><ul id="boundaries"></ul></section>
+</main>
+<footer><div class="wrap"><span>离线主页与历史子包无需网络。交互服务另行启动，链接不携带凭据。</span><span>MIT 数据来源 · 2024 场景 / 2026 执行</span></div></footer>
+<script id="interview-data" type="application/json">__AIRLINE_INTERVIEW_JSON__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('interview-data').textContent);
+function node(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
+document.getElementById('title').textContent=data.title;
+document.getElementById('subtitle').textContent=data.subtitle+'。模型在受限工具内决策，工具反馈进入再次决策；宿主控制权限、预算、状态和交付。';
+const allowedLinks={main_demo:'http://127.0.0.1:18220',candidate_demo:'http://127.0.0.1:18219',real_records:'real-records/index.html'};
+const ids={main_demo:'main-demo-link',candidate_demo:'candidate-demo-link',real_records:'real-records-link'};
+data.demonstrations.forEach((item,i)=>{const card=node('article',undefined,'card'+(i===0?' primary':''));card.append(node('div',item.kind==='fixture'?'LOCAL FIXTURE':'REAL MODEL · SAVED RECORDS','kind'),node('h3',item.title),node('p',item.description));const link=node('a',i===0?'打开主演示 →':i===1?'查看真实历史 →':'打开附加验证 →','button');link.href=allowedLinks[item.href_key];link.dataset.testid=ids[item.href_key];if(item.href_key!=='real_records'){link.target='_blank';link.rel='noopener noreferrer';}card.append(link);document.getElementById('demo-cards').append(card);});
+document.getElementById('source-note').textContent=data.source.scenario+'。'+data.source.historical_execution+'。';
+const stats=[['8','历史真实请求，含3次协议拒绝'],['592','A17 测试快照；不是质量分数'],['0','本次新增真实模型调用'],['null','模型与回答质量，待人工审核']];
+stats.forEach(([value,label])=>{const card=node('div',undefined,'stat');card.append(node('strong',value),node('span',label));document.getElementById('stats').append(card);});
+data.demo_flow.forEach(item=>{const card=node('article',undefined,'stop');card.append(node('div',item.minute+' 分钟','minute'),node('h3',item.title),node('p',item.detail));document.getElementById('timeline').append(card);});
+data.engineering.forEach(item=>{const tr=node('tr');['area','implemented','evidence','limit'].forEach(key=>tr.append(node('td',item[key])));document.getElementById('matrix').append(tr);});
+data.remaining.forEach(item=>{const card=node('article',undefined,'pending');card.append(node('div',item.status,'eyebrow'),node('h3',item.item),node('p',item.detail));document.getElementById('pending').append(card);});
+data.boundaries.forEach(text=>document.getElementById('boundaries').append(node('li',text)));
+</script>
+</body>
+</html>

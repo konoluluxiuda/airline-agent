@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "scope": "local fixture engineering; no real-model quality claim",
+  "tests": [
+    {
+      "id": "native_runtime",
+      "count": 13,
+      "log": "evidence/onyx-probe-retest/tests.log",
+      "report": "docs/ONYX_RUNTIME_PROBE.md"
+    },
+    {
+      "id": "shared_retrieval",
+      "count": 21,
+      "log": "evidence/mixed-query-shared-regression/tests.log",
+      "report": "docs/SHARED_RETRIEVAL_SLICE.md"
+    },
+    {
+      "id": "container_workbench",
+      "count": 22,
+      "log": "evidence/mixed-query-container-release/tests.log",
+      "report": "docs/CONTAINER_STACK.md"
+    },
+    {
+      "id": "durable_import",
+      "count": 25,
+      "log": "evidence/import-container-regression/imports-tests.log",
+      "report": "docs/DURABLE_IMPORTS.md"
+    },
+    {
+      "id": "backup_restore",
+      "count": 13,
+      "log": "evidence/backup-container-regression/tests.log",
+      "report": "docs/BACKUP_RESTORE.md"
+    },
+    {
+      "id": "legacy_browser",
+      "count": 15,
+      "log": "evidence/library-container-host-regression/tests.log",
+      "report": "docs/LIBRARY_UI.md"
+    },
+    {
+      "id": "delivery_replay",
+      "count": 3,
+      "log": "evidence/delivery-replay-final/tests.log",
+      "report": "docs/DELIVERY.md"
+    },
+    {
+      "id": "evaluation_preparation",
+      "count": 6,
+      "log": "evidence/mixed-query-evaluation-release/evaluation-tests.log",
+      "report": "docs/EVALUATION_PREPARATION.md"
+    },
+    {
+      "id": "mixed_query_contracts",
+      "count": 12,
+      "log": "evidence/mixed-query-first/retrieval-tests.log",
+      "report": "docs/MIXED_QUERY_RETRIEVAL.md"
+    },
+    {
+      "id": "postgres_storage",
+      "count": 38,
+      "log": "evidence/mixed-query-postgres-regression/tests.log",
+      "report": "docs/POSTGRES_STORAGE.md"
+    },
+    {
+      "id": "image_build_retention",
+      "count": 3,
+      "log": "evidence/mixed-query-image-preservation/tests-final.log",
+      "report": "docs/MIXED_QUERY_RETRIEVAL.md"
+    },
+    {
+      "id": "official_version_evidence_candidate",
+      "count": 9,
+      "log": "evidence/version-evidence-final/version_data-tests.log",
+      "report": "docs/VERSION_EVIDENCE_CANDIDATE.md"
+    }
+  ],
+  "performance": {
+    "result": "evidence/container-performance-final/result.json",
+    "summary": "evidence/container-performance-final/summary.json",
+    "analysis": "evidence/container-performance-final/analysis-verification.json",
+    "protection": "evidence/container-performance-final/protection.json",
+    "report": "docs/CONTAINER_PERFORMANCE_RESULTS.md",
+    "requests": 138,
+    "imports": 30,
+    "denials": 612
+  },
+  "failure_records": [
+    "evidence/container-probe-first/tests.log",
+    "evidence/container-probe-second/tests.log",
+    "evidence/container-performance-smoke/result.json",
+    "evidence/mixed-query-image-preservation/incident.json",
+    "evidence/version-source-capture/candidate-build-first.json"
+  ],
+  "image_snapshot_recovery": {
+    "report": "evidence/mixed-query-image-preservation/recovery.json",
+    "platform_equivalence": "evidence/mixed-query-image-preservation/platform-equivalence.json",
+    "original_outer_image_id_restored": false
+  },
+  "version_source_candidate": {
+    "corpus": "data/versioned-corpus-candidate-v1.json",
+    "notes": "data/version-evidence-notes-v1.json",
+    "manifest": "evidence/version-source-capture/manifest.json",
+    "source_files_verified": 10,
+    "records": 9,
+    "active_in_workbench": false,
+    "retrieval_reports": [
+      "evidence/version-evidence-final/retrieval-sqlite.json",
+      "evidence/version-evidence-final/retrieval-postgres.json"
+    ],
+    "base_nonempty": 2,
+    "candidate_nonempty": 4,
+    "not_model_scores_or_new_approved_answers": true
+  },
+  "data": {
+    "path": "data/development.json",
+    "candidates": 10,
+    "public_discussion": 6,
+    "synthetic": 4,
+    "human_review": "pending",
+    "retrieval_preparation": {
+      "report": "evidence/mixed-query-evaluation-release/review-packet.json",
+      "historical_report": "evidence/evaluation-preparation-final/review-packet.json",
+      "retriever": "postgres-simple-fts-mixed-and-stable-id-v2",
+      "query_profile": "han-ascii-literal-v1",
+      "original_question_nonempty": 2,
+      "manual_diagnostic_nonempty": 2,
+      "metrics_are_not_recall_or_model_scores": true
+    },
+    "positive_exact_version_cases": [
+      "DEV-007",
+      "DEV-008"
+    ]
+  },
+  "do_not_sum_overlapping_test_counts": true,
+  "real_model_calls": 0
+}

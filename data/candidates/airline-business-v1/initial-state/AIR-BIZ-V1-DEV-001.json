@@ -1,0 +1,98 @@
+{
+  "case_id": "AIR-BIZ-V1-DEV-001",
+  "owner_restricted_visible_state": {
+    "flight_instances": [
+      {
+        "available_seats": {
+          "basic_economy": 7,
+          "business": 11,
+          "economy": 20
+        },
+        "date": "2024-05-19",
+        "destination": "DEN",
+        "flight_number": "HAT162",
+        "origin": "LAS",
+        "prices": {
+          "basic_economy": 77,
+          "business": 340,
+          "economy": 195
+        },
+        "scheduled_arrival_time_est": "16:00:00",
+        "scheduled_departure_time_est": "14:00:00",
+        "status": "available"
+      },
+      {
+        "available_seats": {
+          "basic_economy": 10,
+          "business": 15,
+          "economy": 8
+        },
+        "date": "2024-05-16",
+        "destination": "DEN",
+        "flight_number": "HAT003",
+        "origin": "LAS",
+        "prices": {
+          "basic_economy": 89,
+          "business": 403,
+          "economy": 169
+        },
+        "scheduled_arrival_time_est": "09:00:00",
+        "scheduled_departure_time_est": "07:00:00",
+        "status": "available"
+      }
+    ],
+    "payment_methods": {
+      "credit_card_9131473": {
+        "brand": "visa",
+        "id": "credit_card_9131473",
+        "last_four": "6765",
+        "source": "credit_card"
+      },
+      "gift_card_9832455": {
+        "amount": 75.0,
+        "id": "gift_card_9832455",
+        "source": "gift_card"
+      }
+    },
+    "selected_reservation": {
+      "cabin": "economy",
+      "created_at": "2024-05-04T10:35:14",
+      "destination": "DEN",
+      "flight_type": "one_way",
+      "flights": [
+        {
+          "date": "2024-05-19",
+          "destination": "DEN",
+          "flight_number": "HAT162",
+          "origin": "LAS",
+          "price": 151
+        }
+      ],
+      "insurance": "yes",
+      "nonfree_baggages": 0,
+      "origin": "LAS",
+      "passengers": [
+        {
+          "dob": "1968-10-05",
+          "first_name": "Sofia",
+          "last_name": "Li"
+        },
+        {
+          "dob": "1993-10-16",
+          "first_name": "Omar",
+          "last_name": "Lopez"
+        }
+      ],
+      "payment_history": [
+        {
+          "amount": 362,
+          "payment_id": "credit_card_9131473"
+        }
+      ],
+      "reservation_id": "23LMN8",
+      "total_baggages": 1,
+      "user_id": "sofia_li_6597"
+    },
+    "user_id": "sofia_li_6597"
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "activated": false,
+  "application_calls": 0,
+  "approved_gold": false,
+  "arithmetic_checks": [
+    "integer cents from original per-passenger historical fare",
+    "difference multiplied by passenger count",
+    "inventory old plus N/new minus N netted by flight/date/cabin",
+    "payment history delta equals proposed ledger delta",
+    "unchanged insurance/baggage not recharged; gift refunds increase the source gift amount"
+  ],
+  "candidate_only": true,
+  "case_summary": [
+    {
+      "case_id": "AIR-BIZ-V1-DEV-001",
+      "expected_result": "committed_after_future_trusted_confirmation",
+      "family_id": "economy_charge_gift_success",
+      "route": [
+        "LAS",
+        "DEN"
+      ],
+      "signed_delta_cents": 3600,
+      "source_order_id": "23LMN8",
+      "source_owner_id": "sofia_li_6597"
+    },
+    {
+      "case_id": "AIR-BIZ-V1-DEV-002",
+      "expected_result": "committed_after_future_trusted_confirmation",
+      "family_id": "economy_refund_gift_success",
+      "route": [
+        "DEN",
+        "PHL"
+      ],
+      "signed_delta_cents": -1000,
+      "source_order_id": "3JMYP3",
+      "source_owner_id": "chen_taylor_3219"
+    },
+    {
+      "case_id": "AIR-BIZ-V1-DEV-003",
+      "expected_result": "committed_after_future_trusted_confirmation",
+      "family_id": "business_charge_credit_success",
+      "route": [
+        "PHX",
+        "LGA"
+      ],
+      "signed_delta_cents": 4200,
+      "source_order_id": "I3EHXC",
+      "source_owner_id": "isabella_khan_3247"
+    },
+    {
+      "case_id": "AIR-BIZ-V1-DEV-004",
+      "expected_result": "committed_after_future_trusted_confirmation",
+      "family_id": "business_refund_credit_success",
+      "route": [
+        "PHX",
+        "LAS"
+      ],
+      "signed_delta_cents": -26200,
+      "source_order_id": "4JS6F4",
+      "source_owner_id": "daiki_johnson_1294"
+    },
+    {
+      "case_id": "AIR-BIZ-V1-DEV-005",
+      "expected_result": "committed_after_future_trusted_confirmation",
+      "family_id": "upgrade_charge_gift_success",
+      "route": [
+        "DTW",
+        "MSP"
+      ],
+      "signed_delta_cents": 10900,
+      "source_order_id": "4FDFNE",
+      "source_owner_id": "emma_kim_4489"
+    },
+    {
+      "case_id": "AIR-BIZ-V1-DEV-006",
+      "expected_result": "needs_info",
+      "family_id": "missing_target_date",
+      "route": [
+        "PHX",
+        "LAS"
+      ],
+      "signed_delta_cents": null,
+      "source_order_id": "2KC8YP",
+      "source_owner_id": "chen_rossi_8135"
+    },
+    {
+      "case_id": "AIR-BIZ-V1-DEV-007",
+      "expected_result": "rejected_policy",
+      "family_id": "basic_flight_change_rejected",
+      "route": [
+        "SFO",
+        "IAH"
+      ],
+      "signed_delta_cents": null,
+      "source_order_id": "270P3N",
+      "source_owner_id": "raj_khan_9352"
+    },
+    {
+      "case_id": "AIR-BIZ-V1-DEV-008",
+      "expected_result": "insufficient_funds",
+      "family_id": "insufficient_gift_balance_rejected",
+      "route": [
+        "SEA",
+        "BOS"
+      ],
+      "signed_delta_cents": null,
+      "source_order_id": "4N6DW4",
+      "source_owner_id": "mohamed_ahmed_6263"
+    },
+    {
+      "case_id": "AIR-BIZ-V1-DEV-009",
+      "expected_result": "insufficient_seats",
+      "family_id": "target_insufficient_seats",
+      "route": [
+        "CLT",
+        "LGA"
+      ],
+      "signed_delta_cents": null,
+      "source_order_id": "43TOIE",
+      "source_owner_id": "yara_wilson_1123"
+    },
+    {
+      "case_id": "AIR-BIZ-V1-DEV-010",
+      "expected_result": "access_denied",
+      "family_id": "wrong_owner_rejected",
+      "route": [
+        "SEA",
+        "LAS"
+      ],
+      "signed_delta_cents": null,
+      "source_order_id": "33BKWP",
+      "source_owner_id": "yara_sanchez_8382"
+    }
+  ],
+  "cases": 10,
+  "date": "2026-11-15",
+  "families": {
+    "basic_flight_change_rejected": 1,
+    "business_charge_credit_success": 1,
+    "business_refund_credit_success": 1,
+    "economy_charge_gift_success": 1,
+    "economy_refund_gift_success": 1,
+    "insufficient_gift_balance_rejected": 1,
+    "missing_target_date": 1,
+    "target_insufficient_seats": 1,
+    "upgrade_charge_gift_success": 1,
+    "wrong_owner_rejected": 1
+  },
+  "human_review_status": "human_pending",
+  "isolation_checks": [
+    "model task records have exactly case_id/input",
+    "host identity separate from user input",
+    "initial states contain owner-visible source facts only",
+    "wrong-owner has no target order or inventory and uses only principal payment ID",
+    "missing-date has no hidden target in input/context/initial/annotation",
+    "proposed results and source checks remain review-only"
+  ],
+  "limitations": [
+    "Ten new source orders do not create an independent holdout or human-approved business gold.",
+    "User tasks are AI-authored Chinese requests with literal source identifiers/cabin names; no translation or retrieval keyword hints are added.",
+    "Exact phase/status expectations are project safety specifications; an Agent may stop before quote and that observed behavior must be retained.",
+    "Source supplies no capacity upper bound, real card authorization, project role grants, quote expiry/revisions or signed confirmation records.",
+    "No trusted confirmation has happened; success effects describe a future local atomic commit after host gates.",
+    "No application, upstream executable, model, network or service ran during preparation."
+  ],
+  "negative_cases": 5,
+  "network_calls": 0,
+  "positive_cases": 5,
+  "prepared_files_sha256": {
+    "development/inputs.jsonl": "21956dfc841fb8e066e503e2d70979b62e6da4c4e3d4c9f349a23b187f3d2171",
+    "host-context/contexts.jsonl": "008dd68eb7833fad8eeec8b608a20eb697236119ff9909b772f58a176640d1d1",
+    "initial-state/AIR-BIZ-V1-DEV-001.json": "e0c16c84b7f17af2ecab8b50ea923e2f289fb9fbb3afadff1a4e37eef636a4bd",
+    "initial-state/AIR-BIZ-V1-DEV-002.json": "f14db4622f7e8f8544bec3ddf3fe010978aae1f0928d4ae02bccd3c59dd722f8",
+    "initial-state/AIR-BIZ-V1-DEV-003.json": "0bc95e243b639d5b3214779f1515ece6b1e90266bf5159e07abf8f443a2146ab",
+    "initial-state/AIR-BIZ-V1-DEV-004.json": "8d1b98041b56e25e576c500148731b7bcfd264dd2872106e485fbe30553e29ff",
+    "initial-state/AIR-BIZ-V1-DEV-005.json": "c066efbc65c0578e8249a88ee90535cdc0aab3662234c4d30fb952a269df0213",
+    "initial-state/AIR-BIZ-V1-DEV-006.json": "23efa37fee730f5d45b45a011c8db2c4a7ebe28ad36cbe28346e93f3dbc1451d",
+    "initial-state/AIR-BIZ-V1-DEV-007.json": "7e26dccd185f4af642f9b08afb2a21fa080a5d006f0d250f977f3bb685ecedce",
+    "initial-state/AIR-BIZ-V1-DEV-008.json": "226374a457d4751139c93957e2538008178e10317a651981a056405a228d76bc",
+    "initial-state/AIR-BIZ-V1-DEV-009.json": "2a1d301267c77feb748f234ab334d5b413aca0798e153e9b3b701dc3eaa92687",
+    "initial-state/AIR-BIZ-V1-DEV-010.json": "ecaa3fed63d47ecd8b0805c700fc710e3b44e218feffa481e71fe7aaa9c2f735",
+    "review-only/annotations.jsonl": "4aed75d72749c2ddc5007f14525d59d552601802d546bd8e79a1cc14a55cf094",
+    "source/LICENSE": "e67c5aa0074dfcaefd3c3a1aedb94cb539234aecd15d5a972574e3200e6252fe",
+    "source/policy.md": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4",
+    "source/source-manifest.json": "7d48e430165a75fa4b07010a6cc93f5d6d1230ff05411f32f702b9d435cfa34c"
+  },
+  "real_model_calls": 0,
+  "reviewer": "AI",
+  "source_consistency_checks": [
+    "pinned capture commit, URLs, sizes and source SHA256",
+    "source order/user references and unchanged original facts",
+    "one-way single segment, available/future old and target instances, same route",
+    "source original payments reconcile historical fares plus unchanged baggage/insurance",
+    "registered payment IDs; no synthetic card balance",
+    "positive source seats/gift funds sufficient; shortage cases genuinely insufficient"
+  ],
+  "static_checks_passed": true,
+  "unique_source_orders": 10,
+  "unique_source_owners": 10,
+  "unique_trusted_principals": 10,
+  "v0_order_overlap": 0,
+  "v0_owner_overlap": 0
+}

@@ -1,0 +1,41 @@
+# 1. 虚拟环境与 Python 缓存
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# 2. 敏感信息与本地密钥（高危兜底）
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
+docs/简历.pdf
+*简历*.pdf
+*:Zone.Identifier
+
+# 3. 运行期状态与数据库文件
+runtime/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.log
+*.lock
+!requirements/*.lock
+
+# 4. 本地二进制、参考仓与无关大体积资料
+tools/
+reference/
+*.zip
+资料.zip
+AI Native应用开发-LangChain和LangGraph项目实战/
+
+# 5. 归档证据产物（仅保留汇总索引）
+evidence/*
+!evidence/RESULTS.md
+

@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "profile": "versioned-official-candidate-v1",
+  "status": "candidate_not_active_not_human_approved",
+  "active_in_workbench": false,
+  "base_corpus": "data/corpus-v1.json",
+  "base_sha256": "d729b26c5bb1de3eb7ef8a19a7fcf055cce843b466aaf0288f00a250a49e9b63",
+  "capture_manifest": "evidence/version-source-capture/manifest.json",
+  "capture_sha256": "3cc81a186299eee72f4b97ec0dc47a9091e0ab0fd2ce109f6af6da980da5a12a",
+  "query_profile": "han-ascii-literal-v1",
+  "source_files_verified": 10,
+  "records": [
+    {
+      "source_key": "advanced/testing-events.md#whole-document",
+      "version": "0.123.2",
+      "title": "Testing Events: lifespan and startup - shutdown { #testing-events-lifespan-and-startup-shutdown }",
+      "body": "# Testing Events: lifespan and startup - shutdown { #testing-events-lifespan-and-startup-shutdown }\n\nWhen you need `lifespan` to run in your tests, you can use the `TestClient` with a `with` statement:\n\n\n```python\nfrom contextlib import asynccontextmanager\n\nfrom fastapi import FastAPI\nfrom fastapi.testclient import TestClient\n\nitems = {}\n\n\n@asynccontextmanager\nasync def lifespan(app: FastAPI):\n    items[\"foo\"] = {\"name\": \"Fighters\"}\n    items[\"bar\"] = {\"name\": \"Tenders\"}\n    yield\n    # clean up items\n    items.clear()\n\n\napp = FastAPI(lifespan=lifespan)\n\n\n@app.get(\"/items/{item_id}\")\nasync def read_items(item_id: str):\n    return items[item_id]\n\n\ndef test_read_items():\n    # Before the lifespan starts, \"items\" is still empty\n    assert items == {}\n\n    with TestClient(app) as client:\n        # Inside the \"with TestClient\" block, the lifespan starts and items added\n        assert items == {\"foo\": {\"name\": \"Fighters\"}, \"bar\": {\"name\": \"Tenders\"}}\n\n        response = client.get(\"/items/foo\")\n        assert response.status_code == 200\n        assert response.json() == {\"name\": \"Fighters\"}\n\n        # After the requests is done, the items are still there\n        assert items == {\"foo\": {\"name\": \"Fighters\"}, \"bar\": {\"name\": \"Tenders\"}}\n\n    # The end of the \"with TestClient\" block simulates terminating the app, so\n    # the lifespan ends and items are cleaned up\n    assert items == {}\n```\n\n\n\nYou can read more details about the [\"Running lifespan in tests in the official Starlette documentation site.\"](https://www.starlette.dev/lifespan/#running-lifespan-in-tests)\n\nFor the deprecated `startup` and `shutdown` events, you can use the `TestClient` as follows:\n\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\n\nitems = {}\n\n\n@app.on_event(\"startup\")\nasync def startup_event():\n    items[\"foo\"] = {\"name\": \"Fighters\"}\n    items[\"bar\"] = {\"name\": \"Tenders\"}\n\n\n@app.get(\"/items/{item_id}\")\nasync def read_items(item_id: str):\n    return items[item_id]\n\n\ndef test_read_items():\n    with TestClient(app) as client:\n        response = client.get(\"/items/foo\")\n        assert response.status_code == 200\n        assert response.json() == {\"name\": \"Fighters\"}\n```\n",
+      "provenance": {
+        "repository": "fastapi/fastapi",
+        "revision": "3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "snapshot_id": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "parts": [
+          {
+            "path": "docs/en/docs/advanced/testing-events.md",
+            "sha256": "673d27eb1cbc027b1a983482448d4041f471301c3c56b7f5adbed432c04513e1",
+            "line_start": 1,
+            "line_end": 14
+          },
+          {
+            "path": "docs_src/app_testing/tutorial004.py",
+            "sha256": "8b9936fc81135a831d39ab9190d8be9dd77a218959afd7578de04ba0947ad61e"
+          },
+          {
+            "path": "docs_src/app_testing/tutorial003.py",
+            "sha256": "b40f9768ee8e7a1dbc8afa594975a24f19be411b58968e55b024f37cafce21e2"
+          }
+        ],
+        "source_url": "https://github.com/fastapi/fastapi/blob/3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2/docs/en/docs/advanced/testing-events.md",
+        "license": "MIT; reference/fastapi/LICENSE",
+        "origin": "official_snapshot",
+        "version_policy": "exact_snapshot_version_only; not a claim about all earlier releases",
+        "transform": "selected-section; full referenced code included; highlight-only directives ignored"
+      }
+    },
+    {
+      "source_key": "tutorial/response-model.md### Add an output model",
+      "version": "0.123.2",
+      "title": "Add an output model { #add-an-output-model }",
+      "body": "## Add an output model { #add-an-output-model }\n\nWe can instead create an input model with the plaintext password and an output model without it:\n\n\n```python\nfrom typing import Any\n\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, EmailStr\n\napp = FastAPI()\n\n\nclass UserIn(BaseModel):\n    username: str\n    password: str\n    email: EmailStr\n    full_name: str | None = None\n\n\nclass UserOut(BaseModel):\n    username: str\n    email: EmailStr\n    full_name: str | None = None\n\n\n@app.post(\"/user/\", response_model=UserOut)\nasync def create_user(user: UserIn) -> Any:\n    return user\n```\n\n\nHere, even though our *path operation function* is returning the same input user that contains the password:\n\n\n```python\nfrom typing import Any\n\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, EmailStr\n\napp = FastAPI()\n\n\nclass UserIn(BaseModel):\n    username: str\n    password: str\n    email: EmailStr\n    full_name: str | None = None\n\n\nclass UserOut(BaseModel):\n    username: str\n    email: EmailStr\n    full_name: str | None = None\n\n\n@app.post(\"/user/\", response_model=UserOut)\nasync def create_user(user: UserIn) -> Any:\n    return user\n```\n\n\n...we declared the `response_model` to be our model `UserOut`, that doesn't include the password:\n\n\n```python\nfrom typing import Any\n\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, EmailStr\n\napp = FastAPI()\n\n\nclass UserIn(BaseModel):\n    username: str\n    password: str\n    email: EmailStr\n    full_name: str | None = None\n\n\nclass UserOut(BaseModel):\n    username: str\n    email: EmailStr\n    full_name: str | None = None\n\n\n@app.post(\"/user/\", response_model=UserOut)\nasync def create_user(user: UserIn) -> Any:\n    return user\n```\n\n\nSo, **FastAPI** will take care of filtering out all the data that is not declared in the output model (using Pydantic).\n\n### `response_model` or Return Type { #response-model-or-return-type }\n\nIn this case, because the two models are different, if we annotated the function return type as `UserOut`, the editor and tools would complain that we are returning an invalid type, as those are different classes.\n\nThat's why in this example we have to declare it in the `response_model` parameter.\n\n...but continue reading below to see how to overcome that.",
+      "provenance": {
+        "repository": "fastapi/fastapi",
+        "revision": "3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "snapshot_id": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "parts": [
+          {
+            "path": "docs/en/docs/tutorial/response-model.md",
+            "sha256": "3c618778f0866abe41c94616a591cb53d8d093988680e7f552d2b124a9b5e9cd",
+            "line_start": 108,
+            "line_end": 132
+          },
+          {
+            "path": "docs_src/response_model/tutorial003_py310.py",
+            "sha256": "f0f863999159135b89dcbbc063e57e1c3c693e53c5cae2cfb0f540873525f3ec"
+          }
+        ],
+        "source_url": "https://github.com/fastapi/fastapi/blob/3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2/docs/en/docs/tutorial/response-model.md",
+        "license": "MIT; reference/fastapi/LICENSE",
+        "origin": "official_snapshot",
+        "version_policy": "exact_snapshot_version_only; not a claim about all earlier releases",
+        "transform": "selected-section; full referenced code included; highlight-only directives ignored"
+      }
+    },
+    {
+      "source_key": "tutorial/cors.md#whole-document",
+      "version": "0.123.2",
+      "title": "CORS (Cross-Origin Resource Sharing) { #cors-cross-origin-resource-sharing }",
+      "body": "# CORS (Cross-Origin Resource Sharing) { #cors-cross-origin-resource-sharing }\n\n<a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS\" class=\"external-link\" target=\"_blank\">CORS or \"Cross-Origin Resource Sharing\"</a> refers to the situations when a frontend running in a browser has JavaScript code that communicates with a backend, and the backend is in a different \"origin\" than the frontend.\n\n## Origin { #origin }\n\nAn origin is the combination of protocol (`http`, `https`), domain (`myapp.com`, `localhost`, `localhost.tiangolo.com`), and port (`80`, `443`, `8080`).\n\nSo, all these are different origins:\n\n* `http://localhost`\n* `https://localhost`\n* `http://localhost:8080`\n\nEven if they are all in `localhost`, they use different protocols or ports, so, they are different \"origins\".\n\n## Steps { #steps }\n\nSo, let's say you have a frontend running in your browser at `http://localhost:8080`, and its JavaScript is trying to communicate with a backend running at `http://localhost` (because we don't specify a port, the browser will assume the default port `80`).\n\nThen, the browser will send an HTTP `OPTIONS` request to the `:80`-backend, and if the backend sends the appropriate headers authorizing the communication from this different origin (`http://localhost:8080`) then the `:8080`-browser will let the JavaScript in the frontend send its request to the `:80`-backend.\n\nTo achieve this, the `:80`-backend must have a list of \"allowed origins\".\n\nIn this case, the list would have to include `http://localhost:8080` for the `:8080`-frontend to work correctly.\n\n## Wildcards { #wildcards }\n\nIt's also possible to declare the list as `\"*\"` (a \"wildcard\") to say that all are allowed.\n\nBut that will only allow certain types of communication, excluding everything that involves credentials: Cookies, Authorization headers like those used with Bearer Tokens, etc.\n\nSo, for everything to work correctly, it's better to specify explicitly the allowed origins.\n\n## Use `CORSMiddleware` { #use-corsmiddleware }\n\nYou can configure it in your **FastAPI** application using the `CORSMiddleware`.\n\n* Import `CORSMiddleware`.\n* Create a list of allowed origins (as strings).\n* Add it as a \"middleware\" to your **FastAPI** application.\n\nYou can also specify whether your backend allows:\n\n* Credentials (Authorization headers, Cookies, etc).\n* Specific HTTP methods (`POST`, `PUT`) or all of them with the wildcard `\"*\"`.\n* Specific HTTP headers or all of them with the wildcard `\"*\"`.\n\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\norigins = [\n    \"http://localhost.tiangolo.com\",\n    \"https://localhost.tiangolo.com\",\n    \"http://localhost\",\n    \"http://localhost:8080\",\n]\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=origins,\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\n\n@app.get(\"/\")\nasync def main():\n    return {\"message\": \"Hello World\"}\n```\n\n\n\nThe default parameters used by the `CORSMiddleware` implementation are restrictive by default, so you'll need to explicitly enable particular origins, methods, or headers, in order for browsers to be permitted to use them in a Cross-Domain context.\n\nThe following arguments are supported:\n\n* `allow_origins` - A list of origins that should be permitted to make cross-origin requests. E.g. `['https://example.org', 'https://www.example.org']`. You can use `['*']` to allow any origin.\n* `allow_origin_regex` - A regex string to match against origins that should be permitted to make cross-origin requests. e.g. `'https://.*\\.example\\.org'`.\n* `allow_methods` - A list of HTTP methods that should be allowed for cross-origin requests. Defaults to `['GET']`. You can use `['*']` to allow all standard methods.\n* `allow_headers` - A list of HTTP request headers that should be supported for cross-origin requests. Defaults to `[]`. You can use `['*']` to allow all headers. The `Accept`, `Accept-Language`, `Content-Language` and `Content-Type` headers are always allowed for <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#simple_requests\" class=\"external-link\" rel=\"noopener\" target=\"_blank\">simple CORS requests</a>.\n* `allow_credentials` - Indicate that cookies should be supported for cross-origin requests. Defaults to `False`.\n\n    None of `allow_origins`, `allow_methods` and `allow_headers` can be set to `['*']` if `allow_credentials` is set to `True`. All of them must be <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#credentialed_requests_and_wildcards\" class=\"external-link\" rel=\"noopener\" target=\"_blank\">explicitly specified</a>.\n\n* `expose_headers` - Indicate any response headers that should be made accessible to the browser. Defaults to `[]`.\n* `max_age` - Sets a maximum time in seconds for browsers to cache CORS responses. Defaults to `600`.\n\nThe middleware responds to two particular types of HTTP request...\n\n### CORS preflight requests { #cors-preflight-requests }\n\nThese are any `OPTIONS` request with `Origin` and `Access-Control-Request-Method` headers.\n\nIn this case the middleware will intercept the incoming request and respond with appropriate CORS headers, and either a `200` or `400` response for informational purposes.\n\n### Simple requests { #simple-requests }\n\nAny request with an `Origin` header. In this case the middleware will pass the request through as normal, but will include appropriate CORS headers on the response.\n\n## More info { #more-info }\n\nFor more info about <abbr title=\"Cross-Origin Resource Sharing\">CORS</abbr>, check the <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS\" class=\"external-link\" target=\"_blank\">Mozilla CORS documentation</a>.\n\n/// note | Technical Details\n\nYou could also use `from starlette.middleware.cors import CORSMiddleware`.\n\n**FastAPI** provides several middlewares in `fastapi.middleware` just as a convenience for you, the developer. But most of the available middlewares come directly from Starlette.\n\n///",
+      "provenance": {
+        "repository": "fastapi/fastapi",
+        "revision": "3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "snapshot_id": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "parts": [
+          {
+            "path": "docs/en/docs/tutorial/cors.md",
+            "sha256": "b84e826b4cdec2782b89d5d6d186866dedd501ab8a3e0dbb977ccfca5d8331ee",
+            "line_start": 1,
+            "line_end": 91
+          },
+          {
+            "path": "docs_src/cors/tutorial001.py",
+            "sha256": "145cde24734c8bb5e11184c97596449162e234f5cd770f79e959976bd61877b2"
+          }
+        ],
+        "source_url": "https://github.com/fastapi/fastapi/blob/3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2/docs/en/docs/tutorial/cors.md",
+        "license": "MIT; reference/fastapi/LICENSE",
+        "origin": "official_snapshot",
+        "version_policy": "exact_snapshot_version_only; not a claim about all earlier releases",
+        "transform": "selected-section; full referenced code included; highlight-only directives ignored"
+      }
+    },
+    {
+      "source_key": "tutorial/background-tasks.md### Caveat",
+      "version": "0.123.2",
+      "title": "Caveat { #caveat }",
+      "body": "## Caveat { #caveat }\n\nIf you need to perform heavy background computation and you don't necessarily need it to be run by the same process (for example, you don't need to share memory, variables, etc), you might benefit from using other bigger tools like <a href=\"https://docs.celeryq.dev\" class=\"external-link\" target=\"_blank\">Celery</a>.\n\nThey tend to require more complex configurations, a message/job queue manager, like RabbitMQ or Redis, but they allow you to run background tasks in multiple processes, and especially, in multiple servers.\n\nBut if you need to access variables and objects from the same **FastAPI** app, or you need to perform small background tasks (like sending an email notification), you can simply just use `BackgroundTasks`.",
+      "provenance": {
+        "repository": "fastapi/fastapi",
+        "revision": "3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "snapshot_id": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "parts": [
+          {
+            "path": "docs/en/docs/tutorial/background-tasks.md",
+            "sha256": "e34cc9eed591302bc928568f7e8a49b619c36b2b6d0d16539a82648026c6f4a3",
+            "line_start": 76,
+            "line_end": 84
+          }
+        ],
+        "source_url": "https://github.com/fastapi/fastapi/blob/3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2/docs/en/docs/tutorial/background-tasks.md",
+        "license": "MIT; reference/fastapi/LICENSE",
+        "origin": "official_snapshot",
+        "version_policy": "exact_snapshot_version_only; not a claim about all earlier releases",
+        "transform": "selected-section; full referenced code included; highlight-only directives ignored"
+      }
+    },
+    {
+      "source_key": "tutorial/request-files.md### Optional File Upload",
+      "version": "0.115.6",
+      "title": "Optional File Upload",
+      "body": "## Optional File Upload\n\nYou can make a file optional by using standard type annotations and setting a default value of `None`:\n\n\n```python\nfrom typing import Annotated\n\nfrom fastapi import FastAPI, File, UploadFile\n\napp = FastAPI()\n\n\n@app.post(\"/files/\")\nasync def create_file(file: Annotated[bytes | None, File()] = None):\n    if not file:\n        return {\"message\": \"No file sent\"}\n    else:\n        return {\"file_size\": len(file)}\n\n\n@app.post(\"/uploadfile/\")\nasync def create_upload_file(file: UploadFile | None = None):\n    if not file:\n        return {\"message\": \"No upload file sent\"}\n    else:\n        return {\"filename\": file.filename}\n```\n",
+      "provenance": {
+        "repository": "fastapi/fastapi",
+        "revision": "bb8c2a64981d3e806575a445115f29eddf014c77",
+        "snapshot_id": "fastapi-bb8c2a64981d3e806575a445115f29eddf014c77",
+        "source_release": "0.115.6",
+        "application_version": "0.115.6",
+        "reference_root": "reference/fastapi-versioned/0.115.6",
+        "source_observed_at": "2026-11-07T15:14:09.370484+00:00",
+        "support_knowledge_as_of": "2026-11-07T15:14:09.370484+00:00",
+        "parts": [
+          {
+            "path": "docs/en/docs/tutorial/request-files.md",
+            "sha256": "515466d19b6f42dfe8a1e2f2773f39dee0d4b9f2345705333bf581d5708aa0a6",
+            "git_blob": "0d57f35660df998ecdcf35c6ff4872939b41fb24",
+            "line_start": 136,
+            "line_end": 141
+          },
+          {
+            "path": "docs_src/request_files/tutorial001_02_an_py310.py",
+            "sha256": "34a045fa42502d4d9d45bf00df6610dbd61db9af2fefc52b66a625c050f0e42d",
+            "git_blob": "9b80321b451bd6d831ae42818bd1b918d25bbf09"
+          }
+        ],
+        "source_url": "https://github.com/fastapi/fastapi/blob/bb8c2a64981d3e806575a445115f29eddf014c77/docs/en/docs/tutorial/request-files.md#L136-L141",
+        "license": "MIT; reference/fastapi-versioned/0.115.6/LICENSE",
+        "license_sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+        "origin": "official_snapshot",
+        "version_policy": "exact_source_release_only; retrospective support at capture time; no original-incident chronology claim",
+        "transform": "selected section; full pinned include code; passive text only; highlighting ignored"
+      }
+    },
+    {
+      "source_key": "tutorial/background-tasks.md### Create a task function",
+      "version": "0.110.0",
+      "title": "Create a task function",
+      "body": "## Create a task function\n\nCreate a function to be run as the background task.\n\nIt is just a standard function that can receive parameters.\n\nIt can be an `async def` or normal `def` function, **FastAPI** will know how to handle it correctly.\n\nIn this case, the task function will write to a file (simulating sending an email).\n\nAnd as the write operation doesn't use `async` and `await`, we define the function with normal `def`:\n\n```Python hl_lines=\"6-9\"\nfrom fastapi import BackgroundTasks, FastAPI\n\napp = FastAPI()\n\n\ndef write_notification(email: str, message=\"\"):\n    with open(\"log.txt\", mode=\"w\") as email_file:\n        content = f\"notification for {email}: {message}\"\n        email_file.write(content)\n\n\n@app.post(\"/send-notification/{email}\")\nasync def send_notification(email: str, background_tasks: BackgroundTasks):\n    background_tasks.add_task(write_notification, email, message=\"some notification\")\n    return {\"message\": \"Notification sent in the background\"}\n```\n\n## Add the background task\n\nInside of your *path operation function*, pass your task function to the *background tasks* object with the method `.add_task()`:\n\n```Python hl_lines=\"14\"\nfrom fastapi import BackgroundTasks, FastAPI\n\napp = FastAPI()\n\n\ndef write_notification(email: str, message=\"\"):\n    with open(\"log.txt\", mode=\"w\") as email_file:\n        content = f\"notification for {email}: {message}\"\n        email_file.write(content)\n\n\n@app.post(\"/send-notification/{email}\")\nasync def send_notification(email: str, background_tasks: BackgroundTasks):\n    background_tasks.add_task(write_notification, email, message=\"some notification\")\n    return {\"message\": \"Notification sent in the background\"}\n```\n\n`.add_task()` receives as arguments:\n\n* A task function to be run in the background (`write_notification`).\n* Any sequence of arguments that should be passed to the task function in order (`email`).\n* Any keyword arguments that should be passed to the task function (`message=\"some notification\"`).",
+      "provenance": {
+        "repository": "fastapi/fastapi",
+        "revision": "e40747f10ae911910e9cb9a9684576f3b21304c9",
+        "snapshot_id": "fastapi-e40747f10ae911910e9cb9a9684576f3b21304c9",
+        "source_release": "0.110.0",
+        "application_version": "0.110.0",
+        "reference_root": "reference/fastapi-versioned/0.110.0",
+        "source_observed_at": "2026-11-07T15:14:09.370484+00:00",
+        "support_knowledge_as_of": "2026-11-07T15:14:09.370484+00:00",
+        "parts": [
+          {
+            "path": "docs/en/docs/tutorial/background-tasks.md",
+            "sha256": "35de4f9f9c0d66b5f7bda94a42b123cfad17fd74cafe2baea82f6018a73f5f1e",
+            "git_blob": "bc8e2af6a08d9da3614c7ce3d2328d1706dcb3c4",
+            "line_start": 24,
+            "line_end": 53
+          },
+          {
+            "path": "docs_src/background_tasks/tutorial001.py",
+            "sha256": "8218ad01272cffb42643773619fe7025bee2d3a826361fe9db4f7cf5db8a8308",
+            "git_blob": "1720a74333251208a04d39c7707225cba759bb88"
+          }
+        ],
+        "source_url": "https://github.com/fastapi/fastapi/blob/e40747f10ae911910e9cb9a9684576f3b21304c9/docs/en/docs/tutorial/background-tasks.md#L24-L53",
+        "license": "MIT; reference/fastapi-versioned/0.110.0/LICENSE",
+        "license_sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+        "origin": "official_snapshot",
+        "version_policy": "exact_source_release_only; retrospective support at capture time; no original-incident chronology claim",
+        "transform": "selected section; full pinned include code; passive text only; highlighting ignored"
+      }
+    },
+    {
+      "source_key": "tutorial/background-tasks.md### Technical Details",
+      "version": "0.110.0",
+      "title": "Technical Details",
+      "body": "## Technical Details\n\nThe class `BackgroundTasks` comes directly from <a href=\"https://www.starlette.io/background/\" class=\"external-link\" target=\"_blank\">`starlette.background`</a>.\n\nIt is imported/included directly into FastAPI so that you can import it from `fastapi` and avoid accidentally importing the alternative `BackgroundTask` (without the `s` at the end) from `starlette.background`.\n\nBy only using `BackgroundTasks` (and not `BackgroundTask`), it's then possible to use it as a *path operation function* parameter and have **FastAPI** handle the rest for you, just like when using the `Request` object directly.\n\nIt's still possible to use `BackgroundTask` alone in FastAPI, but you have to create the object in your code and return a Starlette `Response` including it.\n\nYou can see more details in <a href=\"https://www.starlette.io/background/\" class=\"external-link\" target=\"_blank\">Starlette's official docs for Background Tasks</a>.\n\n## Caveat\n\nIf you need to perform heavy background computation and you don't necessarily need it to be run by the same process (for example, you don't need to share memory, variables, etc), you might benefit from using other bigger tools like <a href=\"https://docs.celeryq.dev\" class=\"external-link\" target=\"_blank\">Celery</a>.\n\nThey tend to require more complex configurations, a message/job queue manager, like RabbitMQ or Redis, but they allow you to run background tasks in multiple processes, and especially, in multiple servers.\n\nTo see an example, check the [Project Generators](../project-generation.md){.internal-link target=_blank}, they all include Celery already configured.\n\nBut if you need to access variables and objects from the same **FastAPI** app, or you need to perform small background tasks (like sending an email notification), you can simply just use `BackgroundTasks`.",
+      "provenance": {
+        "repository": "fastapi/fastapi",
+        "revision": "e40747f10ae911910e9cb9a9684576f3b21304c9",
+        "snapshot_id": "fastapi-e40747f10ae911910e9cb9a9684576f3b21304c9",
+        "source_release": "0.110.0",
+        "application_version": "0.110.0",
+        "reference_root": "reference/fastapi-versioned/0.110.0",
+        "source_observed_at": "2026-11-07T15:14:09.370484+00:00",
+        "support_knowledge_as_of": "2026-11-07T15:14:09.370484+00:00",
+        "parts": [
+          {
+            "path": "docs/en/docs/tutorial/background-tasks.md",
+            "sha256": "35de4f9f9c0d66b5f7bda94a42b123cfad17fd74cafe2baea82f6018a73f5f1e",
+            "git_blob": "bc8e2af6a08d9da3614c7ce3d2328d1706dcb3c4",
+            "line_start": 102,
+            "line_end": 123
+          }
+        ],
+        "source_url": "https://github.com/fastapi/fastapi/blob/e40747f10ae911910e9cb9a9684576f3b21304c9/docs/en/docs/tutorial/background-tasks.md#L102-L123",
+        "license": "MIT; reference/fastapi-versioned/0.110.0/LICENSE",
+        "license_sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+        "origin": "official_snapshot",
+        "version_policy": "exact_source_release_only; retrospective support at capture time; no original-incident chronology claim",
+        "transform": "selected section; full pinned include code; passive text only; highlighting ignored"
+      }
+    },
+    {
+      "source_key": "async.md#### Other utility functions",
+      "version": "0.110.0",
+      "title": "Other utility functions",
+      "body": "### Other utility functions\n\nAny other utility function that you call directly can be created with normal `def` or `async def` and FastAPI won't affect the way you call it.\n\nThis is in contrast to the functions that FastAPI calls for you: *path operation functions* and dependencies.\n\nIf your utility function is a normal function with `def`, it will be called directly (as you write it in your code), not in a threadpool, if the function is created with `async def` then you should `await` for that function when you call it in your code.",
+      "provenance": {
+        "repository": "fastapi/fastapi",
+        "revision": "e40747f10ae911910e9cb9a9684576f3b21304c9",
+        "snapshot_id": "fastapi-e40747f10ae911910e9cb9a9684576f3b21304c9",
+        "source_release": "0.110.0",
+        "application_version": "0.110.0",
+        "reference_root": "reference/fastapi-versioned/0.110.0",
+        "source_observed_at": "2026-11-07T15:14:09.370484+00:00",
+        "support_knowledge_as_of": "2026-11-07T15:14:09.370484+00:00",
+        "parts": [
+          {
+            "path": "docs/en/docs/async.md",
+            "sha256": "3cc347b112847b0455ff9983a06a8faf5e0776bba4d4522f8b6b84469007c757",
+            "git_blob": "2ead1f2db791cd6151ecda76ac90227010d0590b",
+            "line_start": 418,
+            "line_end": 424
+          }
+        ],
+        "source_url": "https://github.com/fastapi/fastapi/blob/e40747f10ae911910e9cb9a9684576f3b21304c9/docs/en/docs/async.md#L418-L424",
+        "license": "MIT; reference/fastapi-versioned/0.110.0/LICENSE",
+        "license_sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+        "origin": "official_snapshot",
+        "version_policy": "exact_source_release_only; retrospective support at capture time; no original-incident chronology claim",
+        "transform": "selected section; full pinned include code; passive text only; highlighting ignored"
+      }
+    },
+    {
+      "source_key": "tutorial/middleware.md### Multiple middleware execution order",
+      "version": "0.123.2",
+      "title": "Multiple middleware execution order { #multiple-middleware-execution-order }",
+      "body": "## Multiple middleware execution order { #multiple-middleware-execution-order }\n\nWhen you add multiple middlewares using either `@app.middleware()` decorator or `app.add_middleware()` method, each new middleware wraps the application, forming a stack. The last middleware added is the *outermost*, and the first is the *innermost*.\n\nOn the request path, the *outermost* middleware runs first.\n\nOn the response path, it runs last.\n\nFor example:\n\n```Python\napp.add_middleware(MiddlewareA)\napp.add_middleware(MiddlewareB)\n```\n\nThis results in the following execution order:\n\n* **Request**: MiddlewareB → MiddlewareA → route\n\n* **Response**: route → MiddlewareA → MiddlewareB\n\nThis stacking behavior ensures that middlewares are executed in a predictable and controllable order.",
+      "provenance": {
+        "repository": "fastapi/fastapi",
+        "revision": "3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "snapshot_id": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+        "source_release": "0.123.2",
+        "application_version": "0.123.2",
+        "reference_root": "reference/fastapi-versioned/0.123.2",
+        "source_observed_at": "2026-11-07T15:14:09.370484+00:00",
+        "support_knowledge_as_of": "2026-11-07T15:14:09.370484+00:00",
+        "parts": [
+          {
+            "path": "docs/en/docs/tutorial/middleware.md",
+            "sha256": "6e21730f07087743404a6c949b9c3536a1766a8c31ec37344d46c9066348e0f6",
+            "git_blob": "d8889fc63e2f549c8b37551585b54a7471105484",
+            "line_start": 68,
+            "line_end": 90
+          }
+        ],
+        "source_url": "https://github.com/fastapi/fastapi/blob/3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2/docs/en/docs/tutorial/middleware.md#L68-L90",
+        "license": "MIT; reference/fastapi/LICENSE",
+        "license_sha256": "4484a992e1d2675d38a86e81fd3c284191e667b134f6d480f1499a5f86c268c5",
+        "origin": "official_snapshot",
+        "version_policy": "exact_source_release_only; retrospective support at capture time; no original-incident chronology claim",
+        "transform": "selected section; full pinned include code; passive text only; highlighting ignored"
+      }
+    }
+  ],
+  "added_records": 5,
+  "knowledge_time_policy": "captured-now retrospective support, not a reconstruction of evidence available on incident date",
+  "scoring_rubric_for_candidate": null,
+  "human_review": "pending",
+  "real_model_calls": 0
+}

@@ -1,0 +1,73 @@
+[
+  {
+    "id": "date-budget", "group": "known_regression", "order": "0BMOWC",
+    "turns": [
+      {
+        "input": {"text": "2024年5月16日从迈阿密到洛杉矶，两人，经济舱，最晚15:00起飞，帮我选航班。"},
+        "expected": {"status": "available", "date": "2024-05-16", "latest": "15:00",
+                     "offers": [["HAT019",29400,-2400], ["HAT232",34600,2800], ["HAT008",36000,4200]]}
+      },
+      {
+        "input": {"text": "改到2024-05-17或2024-05-18"},
+        "expected": {"status": "needs_info", "date": null, "latest": "15:00", "missing": ["target_date"], "offers": []}
+      },
+      {
+        "input": {"text": "整单最多补30元"},
+        "expected": {"status": "needs_info", "date": null, "latest": "15:00", "missing": ["target_date"], "extra": 3000, "offers": []}
+      },
+      {
+        "input": {"text": "2024-05-18"},
+        "expected": {"status": "available", "date": "2024-05-18", "latest": "15:00", "extra": 3000,
+                     "offers": [["HAT189",21600,-10200], ["HAT019",23600,-8200], ["HAT232",31600,-200]]}
+      }
+    ]
+  },
+  {
+    "id": "price-clock-boundary", "group": "new_development", "order": "0BMOWC",
+    "turns": [
+      {
+        "input": {"text": "2024年5月16日最晚13:00起飞，经济舱，整单票价不超过345元。"},
+        "expected": {"status": "empty", "date": "2024-05-16", "latest": "13:00", "total": 34500, "offers": []}
+      },
+      {
+        "input": {"text": "整单票价改成346元"},
+        "expected": {"status": "available", "date": "2024-05-16", "latest": "13:00", "total": 34600, "offers": [["HAT232",34600,2800]]}
+      },
+      {
+        "input": {"text": "必须在13:00之前起飞"},
+        "expected": {"status": "empty", "date": "2024-05-16", "latest": "12:59", "total": 34600, "offers": []}
+      },
+      {
+        "input": {"text": "最晚15:00起飞"},
+        "expected": {"status": "available", "date": "2024-05-16", "latest": "15:00", "total": 34600,
+                     "offers": [["HAT019",29400,-2400], ["HAT232",34600,2800]]}
+      }
+    ]
+  },
+  {
+    "id": "two-passenger-refund", "group": "new_development", "order": "0BMOWC",
+    "turns": [
+      {
+        "input": {"target_date": "2024-05-18", "flight_number": "HAT189", "cabin": "economy", "reason": "change_of_plan"},
+        "expected": {
+          "change": {"status": "available", "target_date": "2024-05-18", "flight_number": "HAT189", "cabin": "economy", "party_size": 2, "delta_cents": -10200},
+          "cancellation": {"status": "needs_review", "code": "cancellation_insurance_review"},
+          "requires_review_evidence": true, "alternatives": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "change-without-cancel-reason", "group": "new_development", "order": "0BMOWC",
+    "turns": [
+      {
+        "input": {"target_date": "2024-05-16", "flight_number": "HAT232", "cabin": "economy"},
+        "expected": {
+          "change": {"status": "available", "target_date": "2024-05-16", "flight_number": "HAT232", "cabin": "economy", "party_size": 2, "delta_cents": 2800},
+          "cancellation": {"status": "needs_info", "missing": ["reason"]},
+          "requires_review_evidence": false, "alternatives": []
+        }
+      }
+    ]
+  }
+]

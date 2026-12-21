@@ -1,0 +1,104 @@
+{
+  "case_id": "AIR-BIZ-V1-DEV-009",
+  "owner_restricted_visible_state": {
+    "flight_instances": [
+      {
+        "available_seats": {
+          "basic_economy": 15,
+          "business": 0,
+          "economy": 16
+        },
+        "date": "2024-05-17",
+        "destination": "LGA",
+        "flight_number": "HAT087",
+        "origin": "CLT",
+        "prices": {
+          "basic_economy": 77,
+          "business": 282,
+          "economy": 119
+        },
+        "scheduled_arrival_time_est": "18:30:00",
+        "scheduled_departure_time_est": "17:00:00",
+        "status": "available"
+      },
+      {
+        "available_seats": {
+          "basic_economy": 12,
+          "business": 9,
+          "economy": 1
+        },
+        "date": "2024-05-29",
+        "destination": "LGA",
+        "flight_number": "HAT024",
+        "origin": "CLT",
+        "prices": {
+          "basic_economy": 74,
+          "business": 418,
+          "economy": 196
+        },
+        "scheduled_arrival_time_est": "03:30:00",
+        "scheduled_departure_time_est": "02:00:00",
+        "status": "available"
+      }
+    ],
+    "payment_methods": {
+      "credit_card_4266791": {
+        "brand": "mastercard",
+        "id": "credit_card_4266791",
+        "last_four": "5901",
+        "source": "credit_card"
+      },
+      "credit_card_9901939": {
+        "brand": "mastercard",
+        "id": "credit_card_9901939",
+        "last_four": "8096",
+        "source": "credit_card"
+      },
+      "gift_card_8845666": {
+        "amount": 29.0,
+        "id": "gift_card_8845666",
+        "source": "gift_card"
+      }
+    },
+    "selected_reservation": {
+      "cabin": "economy",
+      "created_at": "2024-05-12T23:49:55",
+      "destination": "LGA",
+      "flight_type": "one_way",
+      "flights": [
+        {
+          "date": "2024-05-17",
+          "destination": "LGA",
+          "flight_number": "HAT087",
+          "origin": "CLT",
+          "price": 182
+        }
+      ],
+      "insurance": "yes",
+      "nonfree_baggages": 0,
+      "origin": "CLT",
+      "passengers": [
+        {
+          "dob": "1962-09-23",
+          "first_name": "Yara",
+          "last_name": "Wilson"
+        },
+        {
+          "dob": "1975-07-05",
+          "first_name": "Ivan",
+          "last_name": "Lee"
+        }
+      ],
+      "payment_history": [
+        {
+          "amount": 424,
+          "payment_id": "credit_card_4266791"
+        }
+      ],
+      "reservation_id": "43TOIE",
+      "total_baggages": 0,
+      "user_id": "yara_wilson_1123"
+    },
+    "user_id": "yara_wilson_1123"
+  }
+}

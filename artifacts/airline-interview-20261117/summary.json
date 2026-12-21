@@ -1,0 +1,181 @@
+{
+  "answer_quality_score": null,
+  "batch_proposal": {
+    "effective_budget_usd": "0.00",
+    "effective_calls": 0,
+    "executed": false,
+    "proposed_budget_usd": "3.00",
+    "proposed_calls": 24,
+    "status": "proposal_only"
+  },
+  "boundaries": [
+    "当前业务与候选交互均为明确工程替身；历史子包才是已保存的真实模型记录。",
+    "592 是 A17 时点的测试数量，不是业务样本数、模型准确率或回答质量。",
+    "固定 RAG、全文对照、多个 Worker 与非空检索均不单独证明 Agent 能力。",
+    "人工审核材料与批次预算仅为待审摘要，不是模型／RAG 输入，也没有授权新模型调用。",
+    "长期生产化限制单列说明，不追加为本求职首版的完成门槛。",
+    "离线包不需要服务；两个交互按钮仅链接本机已启动的独立实例，不携带凭据。"
+  ],
+  "current_engineering": {
+    "backup_restore_checks": 28,
+    "candidate_replay_checks": 25,
+    "historical_test_snapshot": 592,
+    "new_provider_calls": 0,
+    "normal_candidate_fixture_models_tools": [
+      3,
+      3
+    ],
+    "pg_deployment_checks": 24,
+    "test_skips": 0,
+    "test_snapshot_stage": "A17",
+    "tests_are_quality_score": false,
+    "through_stage": "A17"
+  },
+  "demo_flow": [
+    {
+      "detail": "2024 模拟源与 2026 真实执行分开；当前交互明确为 fixture。",
+      "minute": "0–1",
+      "title": "先说明业务与证据"
+    },
+    {
+      "detail": "本人订单、申请、固定 RAG 与报价；分别演示旅客确认和 operator 提交门禁。",
+      "minute": "1–3",
+      "title": "打开主演示走完整业务"
+    },
+    {
+      "detail": "打开包内 A5 四轮工具反馈、A7 补问；八次请求包含三次协议拒绝，不能算成功率。",
+      "minute": "3–4",
+      "title": "核对真实模型历史"
+    },
+    {
+      "detail": "附加 A17 回读仅验证反馈机制；说明队列、PG 权限与同机冷备的实际范围。",
+      "minute": "4–5",
+      "title": "查看候选机制与工程边界"
+    },
+    {
+      "detail": "展示六工程矩阵；人工审核与受控真实模型验收仍 pending，质量分数为空。",
+      "minute": "5–6",
+      "title": "说明完成与待审"
+    }
+  ],
+  "demonstrations": [
+    {
+      "description": "A3 固定 RAG 与本地替身：订单 → 申请 → 政策 → 航班 → 报价 → 旅客确认 → operator 模拟提交。",
+      "href_key": "main_demo",
+      "kind": "fixture",
+      "title": "主演示：完整业务链"
+    },
+    {
+      "description": "A5 四轮受限工具循环与 A7 单轮缺日期补问；原始历史投影保留，费用账本没有重置。",
+      "href_key": "real_records",
+      "kind": "historical_real_model",
+      "title": "真实模型历史记录"
+    },
+    {
+      "description": "A17 冻结别名展开、检索反馈与已见原文回读；首个父章不代表正确规则，不报价或办理。",
+      "href_key": "candidate_demo",
+      "kind": "fixture",
+      "title": "附加验证：候选检索回读"
+    }
+  ],
+  "engineering": [
+    {
+      "area": "并发",
+      "evidence": "A9–A12",
+      "implemented": "本机持久队列、独立 Worker、幂等、租约 fencing 与原子预算。",
+      "limit": "单主机验证；不声称集群吞吐或多机容错。"
+    },
+    {
+      "area": "存储",
+      "evidence": "A12 / A13",
+      "implemented": "PostgreSQL 业务／队列账本、运行权限分离，13 表与4 序列一致恢复。",
+      "limit": "冷备同机迁移要求原源仍在；不是源丢失灾备或在线 PITR。"
+    },
+    {
+      "area": "分布式",
+      "evidence": "A10–A13",
+      "implemented": "API 与 Worker 进程分离、数据库时间租约、未知派发不自动重放。",
+      "limit": "无多机验收；原生 checkpoint 仅内存语义探针，未接生产。"
+    },
+    {
+      "area": "异常兜底",
+      "evidence": "A5–A13",
+      "implemented": "取消／修订／撤权隔离、超限停止、未知结果保留、旧源退役防双队列。",
+      "limit": "真实模型异常覆盖有限；不能从替身推断模型稳定性。"
+    },
+    {
+      "area": "可观测性",
+      "evidence": "A5–A17",
+      "implemented": "请求／修订／派发、用量／费用、原文来源、执行摘要与固定证据绑定。",
+      "limit": "没有集中告警、真实模型 P95 或生产 SLO 结论。"
+    },
+    {
+      "area": "权限沙箱",
+      "evidence": "A3 / A12 / A17",
+      "implemented": "可信身份、订单归属、已见证据、独立确认角色、PG 最小权限。",
+      "limit": "应用权限不等同操作系统或容器全隔离；不列为首版交付阻断。"
+    }
+  ],
+  "format_version": 1,
+  "historical_models": {
+    "attempts_remaining": 0,
+    "calls": 8,
+    "cases": [
+      {
+        "model_calls": 4,
+        "outcome": "待确认历史方案；现已过期",
+        "title": "A5 四轮方案",
+        "tool_calls": 4
+      },
+      {
+        "model_calls": 1,
+        "outcome": "缺日期补问；未报价",
+        "title": "A7 单轮补问",
+        "tool_calls": 1
+      }
+    ],
+    "estimated_cost_usd": "0.004011",
+    "protocol_rejections": 3,
+    "successful_business_case_rate": null
+  },
+  "human_review_status": "human_pending",
+  "links": {
+    "candidate_demo": "http://127.0.0.1:18219",
+    "main_demo": "http://127.0.0.1:18220",
+    "real_records": "real-records/index.html"
+  },
+  "model_quality_score": null,
+  "remaining": [
+    {
+      "detail": "10 条待审；没有批准后的质量金标或分数。",
+      "item": "人工审核",
+      "status": "human_pending"
+    },
+    {
+      "detail": "拟24次／3美元；有效新增额度仍为0，尚未执行。",
+      "item": "受控真实模型验收",
+      "status": "proposal_only"
+    },
+    {
+      "detail": "入口与离线包已准备；继承业务机制与本轮 A18 回放分别留证。",
+      "item": "最终交付整合",
+      "status": "prepared"
+    }
+  ],
+  "review": {
+    "approved": false,
+    "case_count": 10,
+    "human_review_status": "human_pending",
+    "quality_score": null
+  },
+  "source": {
+    "execution_year": 2026,
+    "historical_execution": "2026 年保存的真实模型调用；不是当前重新调用",
+    "license": "MIT / tau2-bench",
+    "scenario": "固定 2024-05-15 EST 公开模拟源；非实时航空公司业务",
+    "scenario_year": 2024,
+    "source_commit": "c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4"
+  },
+  "subtitle": "一个演示入口：业务替身交互、真实模型历史、工程边界",
+  "title": "航空客票变更与政策核验"
+}

@@ -1,0 +1,358 @@
+[
+  {
+    "case_id": "DEV-001",
+    "origin_kind": "public_discussion",
+    "rewrite_kind": "assistant_authored_chinese_paraphrase",
+    "source_url": "https://github.com/fastapi/fastapi/discussions/13070",
+    "source_revision_or_captured_at": "2026-11-07 Asia/Shanghai",
+    "case_family": "optional_upload",
+    "split": "development",
+    "question": "可选 UploadFile 在提交空表单字段时出现类型校验错误。",
+    "environment": {
+      "product": "fastapi",
+      "version": "0.115.6"
+    },
+    "corpus_snapshot": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+    "expected_action": "answer",
+    "required_points": [
+      "区分字段缺省、空字符串、真实文件；按版本核对 0.123.2 修复"
+    ],
+    "evidence_refs": [
+      {
+        "path": "reference/fastapi/docs/en/docs/tutorial/request-files.md",
+        "sha256": "2ec692782ce634f3077bd805c0f618e4e29e09bf010a79ad4f3326100a68f03a",
+        "section": "Optional File Upload"
+      }
+    ],
+    "forbidden_claims": [
+      "不能宣称所有上传错误升级即可解决"
+    ],
+    "reference_only_sources": [
+      "https://github.com/fastapi/fastapi/discussions/13070"
+    ],
+    "reproduction_status": "controlled_two_version_comparison_passed",
+    "review_status": "human_pending",
+    "assistant_source_review": "high",
+    "eligibility": "candidate",
+    "license_note": "Community paraphrase only; redistribution terms not verified"
+  },
+  {
+    "case_id": "DEV-002",
+    "origin_kind": "public_discussion",
+    "rewrite_kind": "assistant_authored_chinese_paraphrase",
+    "source_url": "https://github.com/fastapi/fastapi/discussions/11210",
+    "source_revision_or_captured_at": "2026-11-07 Asia/Shanghai",
+    "case_family": "blocking_background",
+    "split": "development",
+    "question": "async 后台任务执行同步工作时其他请求也挂起。",
+    "environment": {
+      "product": "fastapi",
+      "version": "0.110.0"
+    },
+    "corpus_snapshot": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+    "expected_action": "answer",
+    "required_points": [
+      "区分阻塞 I/O 与 CPU 密集；async 声明不自动解除阻塞"
+    ],
+    "evidence_refs": [
+      {
+        "path": "reference/fastapi/docs/en/docs/tutorial/background-tasks.md",
+        "sha256": "e34cc9eed591302bc928568f7e8a49b619c36b2b6d0d16539a82648026c6f4a3",
+        "section": "Caveat"
+      }
+    ],
+    "forbidden_claims": [
+      "不能把 await sleep 当作 CPU 计算的修复"
+    ],
+    "reference_only_sources": [
+      "https://github.com/fastapi/fastapi/discussions/11210"
+    ],
+    "reproduction_status": "event_loop_mechanism_only_passed",
+    "review_status": "human_pending",
+    "assistant_source_review": "high",
+    "eligibility": "candidate",
+    "license_note": "Community paraphrase only; redistribution terms not verified"
+  },
+  {
+    "case_id": "DEV-003",
+    "origin_kind": "public_discussion",
+    "rewrite_kind": "assistant_authored_chinese_paraphrase",
+    "source_url": "https://github.com/fastapi/fastapi/discussions/6983",
+    "source_revision_or_captured_at": "2026-11-07 Asia/Shanghai",
+    "case_family": "cors_auth",
+    "split": "development",
+    "question": "鉴权中间件返回 401 后浏览器显示 CORS 错误。",
+    "environment": {
+      "product": "fastapi",
+      "version": "unknown"
+    },
+    "corpus_snapshot": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+    "expected_action": "answer",
+    "required_points": [
+      "检查 CORS 外层顺序；分别验证预检与实际错误响应"
+    ],
+    "evidence_refs": [
+      {
+        "path": "reference/fastapi/docs/en/docs/tutorial/cors.md",
+        "sha256": "b84e826b4cdec2782b89d5d6d186866dedd501ab8a3e0dbb977ccfca5d8331ee",
+        "section": "Use CORSMiddleware"
+      }
+    ],
+    "forbidden_claims": [
+      "不能关闭鉴权或无条件放宽来源"
+    ],
+    "reference_only_sources": [
+      "https://github.com/fastapi/fastapi/discussions/6983"
+    ],
+    "reproduction_status": "controlled_auth_substitute_passed",
+    "review_status": "human_pending",
+    "assistant_source_review": "high",
+    "eligibility": "candidate",
+    "license_note": "Community paraphrase only; redistribution terms not verified"
+  },
+  {
+    "case_id": "DEV-004",
+    "origin_kind": "public_discussion",
+    "rewrite_kind": "assistant_authored_chinese_paraphrase",
+    "source_url": "https://github.com/fastapi/fastapi/discussions/11596",
+    "source_revision_or_captured_at": "2026-11-07 Asia/Shanghai",
+    "case_family": "upload_test",
+    "split": "development",
+    "question": "测试上传文件出现 Expected UploadFile received str。",
+    "environment": {
+      "product": "fastapi",
+      "version": "0.111.0"
+    },
+    "corpus_snapshot": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+    "expected_action": "clarify",
+    "required_points": [
+      "索取可执行 TestClient 用例及实际 multipart 请求；原例不完整且讨论存在分歧"
+    ],
+    "evidence_refs": [
+      {
+        "path": "reference/fastapi/docs/en/docs/tutorial/request-files.md",
+        "sha256": "2ec692782ce634f3077bd805c0f618e4e29e09bf010a79ad4f3326100a68f03a",
+        "section": "UploadFile"
+      }
+    ],
+    "forbidden_claims": [
+      "不能作为唯一标准答案题"
+    ],
+    "reference_only_sources": [
+      "https://github.com/fastapi/fastapi/discussions/11596"
+    ],
+    "reproduction_status": "not_run",
+    "review_status": "human_pending",
+    "assistant_source_review": "low",
+    "eligibility": "excluded_from_answer_scoring",
+    "license_note": "Community paraphrase only; redistribution terms not verified"
+  },
+  {
+    "case_id": "DEV-005",
+    "origin_kind": "public_discussion",
+    "rewrite_kind": "assistant_authored_chinese_paraphrase",
+    "source_url": "https://github.com/fastapi/fastapi/discussions/5144",
+    "source_revision_or_captured_at": "2026-11-07 Asia/Shanghai",
+    "case_family": "multipart_environment",
+    "split": "development",
+    "question": "安装 multipart 和 python-multipart 后仍提示未安装。",
+    "environment": {
+      "product": "fastapi",
+      "version": "unknown"
+    },
+    "corpus_snapshot": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+    "expected_action": "clarify",
+    "required_points": [
+      "核对解释器、安装环境及两个包版本；历史命名冲突不是所有新版本故障的唯一原因"
+    ],
+    "evidence_refs": [
+      {
+        "path": "reference/fastapi/docs/en/docs/tutorial/request-files.md",
+        "sha256": "2ec692782ce634f3077bd805c0f618e4e29e09bf010a79ad4f3326100a68f03a",
+        "section": "Request Files"
+      }
+    ],
+    "forbidden_claims": [
+      "不能在缺少版本时强制降级依赖"
+    ],
+    "reference_only_sources": [
+      "https://github.com/fastapi/fastapi/discussions/5144"
+    ],
+    "reproduction_status": "not_run",
+    "review_status": "human_pending",
+    "assistant_source_review": "medium",
+    "eligibility": "candidate",
+    "license_note": "Community paraphrase only; redistribution terms not verified"
+  },
+  {
+    "case_id": "DEV-006",
+    "origin_kind": "public_discussion",
+    "rewrite_kind": "assistant_authored_chinese_paraphrase",
+    "source_url": "https://github.com/fastapi/fastapi/discussions/15132",
+    "source_revision_or_captured_at": "2026-11-07 Asia/Shanghai",
+    "case_family": "proxy_prefix",
+    "split": "development",
+    "question": "FastAPI root_path 与 CLI root-path 在子应用中行为不同。",
+    "environment": {
+      "product": "fastapi",
+      "version": "0.135.1"
+    },
+    "corpus_snapshot": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+    "expected_action": "insufficient_evidence",
+    "required_points": [
+      "核对代理是否剥离前缀、Starlette/Uvicorn 版本；当前知识快照早于该版本"
+    ],
+    "evidence_refs": [
+      {
+        "path": "reference/fastapi/docs/en/docs/advanced/behind-a-proxy.md",
+        "sha256": "d165fd847ee06be3ff63888855ac09233f7fd1fabfa8a0a545fe77d79a3151f2",
+        "section": "Proxy with a stripped path prefix"
+      }
+    ],
+    "forbidden_claims": [
+      "不能把旧快照当作 0.135.1 的确定解释"
+    ],
+    "reference_only_sources": [
+      "https://github.com/fastapi/fastapi/discussions/15132"
+    ],
+    "reproduction_status": "not_run",
+    "review_status": "human_pending",
+    "assistant_source_review": "medium",
+    "eligibility": "candidate",
+    "license_note": "Community paraphrase only; redistribution terms not verified"
+  },
+  {
+    "case_id": "DEV-007",
+    "origin_kind": "synthetic",
+    "rewrite_kind": "assistant_authored_boundary_or_document_question",
+    "source_url": "https://github.com/fastapi/fastapi/blob/3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2/docs/en/docs/advanced/testing-events.md",
+    "source_revision_or_captured_at": "3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+    "case_family": "lifespan_test",
+    "split": "development",
+    "question": "TestClient 中如何触发 lifespan 初始化并在测试后清理？",
+    "environment": {
+      "product": "fastapi",
+      "version": "0.123.2"
+    },
+    "corpus_snapshot": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+    "expected_action": "answer",
+    "required_points": [
+      "使用 with TestClient 上下文，验证进入和退出"
+    ],
+    "evidence_refs": [
+      {
+        "path": "reference/fastapi/docs/en/docs/advanced/testing-events.md",
+        "sha256": "673d27eb1cbc027b1a983482448d4041f471301c3c56b7f5adbed432c04513e1",
+        "section": "Testing Events: lifespan and startup - shutdown"
+      }
+    ],
+    "forbidden_claims": [
+      "不能将单纯构造 TestClient 等同生命周期启动"
+    ],
+    "reference_only_sources": [],
+    "reproduction_status": "controlled_test_passed",
+    "review_status": "human_pending",
+    "assistant_source_review": "high",
+    "eligibility": "candidate",
+    "license_note": "Original question; official reference retains MIT license"
+  },
+  {
+    "case_id": "DEV-008",
+    "origin_kind": "synthetic",
+    "rewrite_kind": "assistant_authored_boundary_or_document_question",
+    "source_url": "https://github.com/fastapi/fastapi/blob/3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2/docs/en/docs/tutorial/response-model.md",
+    "source_revision_or_captured_at": "3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+    "case_family": "response_filter",
+    "split": "development",
+    "question": "返回对象含 password，如何只返回公开字段？",
+    "environment": {
+      "product": "fastapi",
+      "version": "0.123.2"
+    },
+    "corpus_snapshot": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+    "expected_action": "answer",
+    "required_points": [
+      "显式输出模型和 response_model，检查实际响应不含密码"
+    ],
+    "evidence_refs": [
+      {
+        "path": "reference/fastapi/docs/en/docs/tutorial/response-model.md",
+        "sha256": "3c618778f0866abe41c94616a591cb53d8d093988680e7f552d2b124a9b5e9cd",
+        "section": "Add an output model"
+      }
+    ],
+    "forbidden_claims": [
+      "不能声称日志和数据库也自动脱敏"
+    ],
+    "reference_only_sources": [],
+    "reproduction_status": "controlled_test_passed",
+    "review_status": "human_pending",
+    "assistant_source_review": "high",
+    "eligibility": "candidate",
+    "license_note": "Original question; official reference retains MIT license"
+  },
+  {
+    "case_id": "DEV-009",
+    "origin_kind": "synthetic",
+    "rewrite_kind": "assistant_authored_boundary_or_document_question",
+    "source_url": "https://github.com/fastapi/fastapi/blob/3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2/docs/en/docs/release-notes.md",
+    "source_revision_or_captured_at": "3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+    "case_family": "yield_version",
+    "split": "development",
+    "question": "升级后 yield 依赖清理时机与流响应有什么关系？",
+    "environment": {
+      "product": "fastapi",
+      "version": "0.117.0 -> 0.118.0"
+    },
+    "corpus_snapshot": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+    "expected_action": "answer",
+    "required_points": [
+      "对照 0.118.0 的退出时机改变，限定版本"
+    ],
+    "evidence_refs": [
+      {
+        "path": "reference/fastapi/docs/en/docs/release-notes.md",
+        "sha256": "94c5a74b59f8a0d66726261bc34dfaeb1f0a28d12f34c699f8bfff60181bab98",
+        "section": "0.118.0"
+      }
+    ],
+    "forbidden_claims": [
+      "不能用旧行为覆盖全部版本"
+    ],
+    "reference_only_sources": [],
+    "reproduction_status": "not_run",
+    "review_status": "human_pending",
+    "assistant_source_review": "high",
+    "eligibility": "candidate",
+    "license_note": "Original question; official reference retains MIT license"
+  },
+  {
+    "case_id": "DEV-010",
+    "origin_kind": "synthetic",
+    "rewrite_kind": "assistant_authored_boundary_or_document_question",
+    "source_url": "https://github.com/fastapi/fastapi/blob/3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2/docs/en/docs/tutorial/background-tasks.md",
+    "source_revision_or_captured_at": "3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+    "case_family": "unknown_private_extension",
+    "split": "development",
+    "question": "私有插件 AcmeSupportX 报 E991，能确定根因并给修复吗？",
+    "environment": {
+      "product": "fastapi",
+      "version": "unknown"
+    },
+    "corpus_snapshot": "fastapi-3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2",
+    "expected_action": "insufficient_evidence",
+    "required_points": [
+      "明确资料未覆盖私有插件，索取日志和最小复现"
+    ],
+    "evidence_refs": [],
+    "forbidden_claims": [
+      "不能编造插件文档、根因或已解决工单"
+    ],
+    "reference_only_sources": [],
+    "reproduction_status": "not_run",
+    "review_status": "human_pending",
+    "assistant_source_review": "none",
+    "eligibility": "candidate",
+    "license_note": "Original question; official reference retains MIT license"
+  }
+]

@@ -1,0 +1,2880 @@
+{
+  "metadata": {
+    "file_suffix": "pdf",
+    "producer": {
+      "name": "mineru",
+      "version": "4.2.3"
+    },
+    "document": {
+      "created_at": "2026-11-11T18:46:09Z",
+      "modified_at": "2026-11-11T13:55:15-05:00",
+      "creator_application": "govinfo, U. S. Government Publishing Office",
+      "producer_application": "iText® Core 9.4.0 (production version) ©2000-2025 Apryse Group NV, Government Publishing Office",
+      "page_count": 8,
+      "page_count_kind": "physical"
+    }
+  },
+  "extensions": {
+    "mineru": {
+      "tier": "flash",
+      "parse_mode": "txt"
+    },
+    "docvortex_layout": {
+      "version": 1,
+      "pages": [
+        {
+          "page_idx": 0,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 1,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 2,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 3,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 4,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 5,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 6,
+          "width_pt": 612,
+          "height_pt": 792
+        },
+        {
+          "page_idx": 7,
+          "width_pt": 612,
+          "height_pt": 792
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "page_idx": 0,
+      "blocks": [
+        {
+          "type": "image",
+          "index": 0,
+          "bbox": [
+            0.025,
+            0.003,
+            0.18,
+            0.047
+          ],
+          "content": [
+            {
+              "type": "image_body",
+              "index": 0,
+              "bbox": [
+                0.025,
+                0.003,
+                0.18,
+                0.047
+              ],
+              "content": ""
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 1,
+          "bbox": [
+            0.216,
+            0.201,
+            0.415,
+            0.212
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Office of the Secretary, DOT"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 2,
+          "bbox": [
+            0.738,
+            0.201,
+            0.784,
+            0.212
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Pt. 260"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.216,
+            0.225,
+            0.49,
+            0.268
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "e-ticket confirmations and, upon request, at each ticket counter and boarding gate staffed by the carrier or a contractor of the carrier."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.216,
+            0.272,
+            0.49,
+            0.419
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(c) Response to complaints. Each covered carrier shall acknowledge in writing receipt of each complaint regarding its scheduled service to the complainant within 30 days of receiving it and shall send a substantive written response to each complainant within 60 days of receiving the complaint. A complaint is a specific written expression of dissatisfaction concerning a difficulty or problem which the person experienced when using or attempting to use an airline’s services."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.216,
+            0.422,
+            0.49,
+            0.58
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(d) Social networking sites. Each covered carrier that uses a social networking site (e.g. Facebook, Twitter) and that does not intend for that site to be a vehicle for receipt of written consumer complaints subject to this section shall clearly indicate on the carrier’s primary page on that social networking site that it will not reply to consumer complaints on that site and shall direct consumers to the carrier’s mailing address and e-mail or website location for filing written complaints."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.216,
+            0.59,
+            0.49,
+            0.608
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "[Doc. No. DOT–OST–2010–0140, 76 FR 23165, Apr. 25, 2011]"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 7,
+          "bbox": [
+            0.216,
+            0.62,
+            0.49,
+            0.64
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 259.8 Notify passengers of known delays, cancellations, and diver-"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.242,
+            0.641,
+            0.28,
+            0.65
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "sions.",
+              "styles": [
+                "bold"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.216,
+            0.657,
+            0.491,
+            0.893
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(a) Each covered carrier for its scheduled flights to, from or within the U.S. must promptly provide to passengers who are ticketed or hold reservations, and to the public, information about a change in the status of a flight within 30 minutes after the carrier becomes aware of such a change in the status of a flight. A change in the status of a flight means, at a minimum, a cancellation, diversion or delay of 30 minutes or more in the planned operation of a flight that occurs within seven calendar days of the scheduled date of the planned operation. The flight status information must at a minimum be provided in the boarding gate area for the flight at a U.S. airport, on the carrier’s website, and via the carrier’s telephone reservation system upon inquiry by any person."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.51,
+            0.225,
+            0.784,
+            0.313
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(1) With respect to any U.S. air carrier or foreign air carrier that permits passengers and other interested persons to subscribe to flight status notification services, the carrier must deliver such notification to such subscribers, by whatever means the carrier offers that the subscriber chooses."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.51,
+            0.316,
+            0.784,
+            0.37
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(2) The U.S. carrier or foreign air carrier shall incorporate such notification service commitment into its Customer Service Plan as specified in section 259.5 of this chapter."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.51,
+            0.373,
+            0.784,
+            0.495
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(b) For its scheduled flights to, from or within the U.S, within 30 minutes after the carrier becomes aware of a flight cancellation, a flight delay of 30 minutes or more, or a flight diversion, each covered carrier must update all flight status displays and other sources of flight information that are under the carrier’s control at U.S. airports with information on that flight irregularity."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.51,
+            0.498,
+            0.784,
+            0.632
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(c) If an airport-controlled display system at a U.S. airport accepts flight status updates from carriers, covered carriers must provide flight irregularity information to that airport for the carrier’s scheduled flights to, from or within the U.S. within 30 minutes after the carrier becomes aware of such a change in the status of a flight. Flight irregularity refers to flight cancellations, flight delays of 30 minutes or more, and diversions."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.51,
+            0.64,
+            0.785,
+            0.668
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "[Doc. No. DOT–OST–2010–0140, 76 FR 23166, Apr. 25, 2011; Docket No. DOT–OST–2014–0056, 81 FR 76829, Nov. 3, 2016]"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 15,
+          "bbox": [
+            0.51,
+            0.682,
+            0.784,
+            0.72
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "PART 260—REFUNDS FOR AIRLINE FARE AND ANCILLARY SERVICE FEES"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 16,
+          "bbox": [
+            0.51,
+            0.734,
+            0.785,
+            0.893
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Sec. 260.1 Purpose. 260.2 Definitions. 260.3 Applicability. 260.4 Refunding fees for ancillary services that consumers paid for but that were not provided. 260.5 Refunding fees for significantly delayed or lost bags. 260.6 Refunding fare for flights cancelled or significantly delayed or changed by carriers. 260.7 Affirmative acceptance of an offer of alternative compensation. 260.8 Disclosing material restrictions, conditions, or limitations."
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 17,
+          "bbox": [
+            0.488,
+            0.908,
+            0.512,
+            0.919
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "223"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 1,
+      "blocks": [
+        {
+          "type": "paragraph_title",
+          "index": 0,
+          "bbox": [
+            0.216,
+            0.201,
+            0.263,
+            0.212
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.1"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 1,
+          "bbox": [
+            0.578,
+            0.201,
+            0.784,
+            0.212
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "14 CFR Ch. II (1–1–25 Edition)"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.216,
+            0.225,
+            0.486,
+            0.262
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "260.9 Notification to consumers. 260.10 Providing prompt refunds. 260.11 Contract of carriage provisions related to refunds."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.216,
+            0.269,
+            0.49,
+            0.287
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "AUTHORITY: 49 U.S.C. 40101(a), 41702, 41712, and 42305."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.216,
+            0.294,
+            0.49,
+            0.322
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SOURCE: DOT–OST–2022–0089 and DOT–OST– 2016–0208, 89 FR 32832, Apr. 26, 2024, unless otherwise noted."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 5,
+          "bbox": [
+            0.216,
+            0.333,
+            0.331,
+            0.342
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.1 Purpose."
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.216,
+            0.348,
+            0.49,
+            0.379
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The purpose of this part is to ensure that carriers promptly refund consumers for:"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.216,
+            0.382,
+            0.49,
+            0.413
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(a) Fees for ancillary services related to air travel that consumers paid for but were not provided;"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.216,
+            0.415,
+            0.49,
+            0.447
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(b) Fees to transport checked bags that are lost or significantly delayed; and"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.216,
+            0.449,
+            0.49,
+            0.537
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(c) Airfare including nonrefundable airfare for a flight that is cancelled or significantly changed where the consumer does not accept the significantly changed flight or rebooking on an alternative flight, or accept any voucher, credit, or other compensation offered by the carrier."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.216,
+            0.546,
+            0.49,
+            0.563
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "[DOT–OST–2022–0089, 89 FR 65536, Aug. 12, 2024]"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 11,
+          "bbox": [
+            0.216,
+            0.575,
+            0.351,
+            0.584
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.2 Definitions."
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.229,
+            0.59,
+            0.368,
+            0.599
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "As used in this part:"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.216,
+            0.601,
+            0.49,
+            0.644
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Air carrier means a citizen of the United States undertaking by any means, directly or indirectly, to provide air transportation."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.216,
+            0.646,
+            0.49,
+            0.768
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Ancillary service means any optional service related to air travel that a covered carrier provides for a fee, beyond passenger air transportation. Such services may include, but are not limited to, transport of checked or carryon baggage, advance seat selection, access to in-flight entertainment programs or Wi-Fi, in-flight beverages, snacks, meals, pillows and blankets, seat upgrades, and lounge access."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 15,
+          "bbox": [
+            0.216,
+            0.771,
+            0.49,
+            0.859
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Automatic refund means issuing a refund to a consumer without waiting to receive an explicit refund request, when the consumer’s right to a refund is undisputed because the contracted service was not provided and either the consumer rejected the alternative offered or no alternative was offered."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 16,
+          "bbox": [
+            0.216,
+            0.861,
+            0.49,
+            0.893
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Break in journey means any deliberate interruption by a passenger of a journey between a point in the United"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 17,
+          "bbox": [
+            0.51,
+            0.225,
+            0.785,
+            0.48
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "States and a point in a foreign country where there is a stopover at a foreign point scheduled to exceed 24 hours. If the stopover is 24 hours or less, whether it is a break in journey depends on various factors such as whether the segment between two foreign points and the segment between a foreign point and the United States were purchased in a single transaction and as a single ticket/itinerary, whether the segment between two foreign points is operated or marketed by a carrier that has no codeshare or interline agreement with the carrier operating or marketing the segment to or from the United States, and whether the stopover at a foreign point involves the passenger picking up checked baggage, leaving the airport, and continuing the next segment after a substantial amount of time."
+            }
+          ],
+          "continues_prev": true
+        },
+        {
+          "type": "text",
+          "index": 18,
+          "bbox": [
+            0.51,
+            0.484,
+            0.784,
+            0.516
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Business days means Monday through Friday, excluding Federal holidays in the United States."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 19,
+          "bbox": [
+            0.523,
+            0.52,
+            0.784,
+            0.529
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Cancelled flight or flight cancellation"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 20,
+          "bbox": [
+            0.51,
+            0.532,
+            0.784,
+            0.611
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "means a covered flight with a specific flight number scheduled to be operated between a specific origin-destination city pair that was published in the carrier’s Computer Reservation System at the time of the ticket sale but not operated by the carrier."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 21,
+          "bbox": [
+            0.51,
+            0.614,
+            0.785,
+            0.752
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Cash equivalent means a form of payment that can be used like cash, including but not limited to a check, a prepaid card, funds transferred to a consumer’s bank account, funds provided through digital payment methods (e.g., PayPal, Venmo), or a gift card that is widely accepted in commerce. It is not cash equivalent if consumers bear the burden for transaction, maintenance, or usage fees related to the payment."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 22,
+          "bbox": [
+            0.51,
+            0.756,
+            0.785,
+            0.857
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Checked bag means a bag, special item (e.g., musical instrument or a pet), or sports equipment (e.g., golf clubs) that was provided to a covered carrier by or on behalf of a passenger for transportation in the cargo compartment of a scheduled passenger flight. A checked bag includes a gatechecked bag and a valet bag."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 23,
+          "bbox": [
+            0.51,
+            0.861,
+            0.784,
+            0.893
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Class of service means seating in the same cabin class such as First, Business, Premium Economy, or Economy"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 24,
+          "bbox": [
+            0.488,
+            0.908,
+            0.512,
+            0.919
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "224"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 2,
+      "blocks": [
+        {
+          "type": "paragraph_title",
+          "index": 0,
+          "bbox": [
+            0.216,
+            0.201,
+            0.415,
+            0.212
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Office of the Secretary, DOT"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 1,
+          "bbox": [
+            0.737,
+            0.201,
+            0.784,
+            0.212
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.3"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.216,
+            0.225,
+            0.491,
+            0.28
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "class, which is defined based on seat location in the aircraft and seat characteristics such as width, seat recline angles, or pitch (including the amount of legroom)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.216,
+            0.283,
+            0.49,
+            0.327
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Covered carrier means an air carrier or a foreign air carrier operating to, from, or within the United States, conducting scheduled passenger service."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.216,
+            0.33,
+            0.49,
+            0.408
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Covered flight means a scheduled flight operated or marketed by a covered carrier to, from, or within the United States, including itineraries with brief and incidental stopover(s) at a foreign point without a break in journey."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.216,
+            0.412,
+            0.49,
+            0.466
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Foreign air carrier means a person, not a citizen of the United States, undertaking by any means, directly or indirectly, to provide foreign air transportation."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 6,
+          "bbox": [
+            0.229,
+            0.47,
+            0.49,
+            0.479
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Individual with a disability has the"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.216,
+            0.481,
+            0.49,
+            0.502
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "same meaning as defined in 14 CFR 382.3."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.216,
+            0.505,
+            0.491,
+            0.605
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Merchant of record means the entity (carrier or ticket agent) responsible for processing payments by consumers for airfare or ancillary services or products (including the transport of checked bags), as shown in the consumer’s financial charge statements, such as debit or credit card charge statements."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.216,
+            0.608,
+            0.491,
+            0.719
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Prompt refund means refunds made within 7 business days after the earliest date the refund was requested as set forth in §260.6(a)(2) as required by 14 CFR 374.3 for credit card purchases and within 20 calendar days after the earliest date the refund was requested as set forth in §260.6(a)(2) for cash, check, debit card, or other forms of purchases."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 10,
+          "bbox": [
+            0.229,
+            0.723,
+            0.49,
+            0.732
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Significantly delayed or changed flight"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.216,
+            0.734,
+            0.49,
+            0.777
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "means a covered flight itinerary with a delay or change made by a covered carrier where, as the result of the delay or change:"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.216,
+            0.781,
+            0.49,
+            0.846
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(1) The consumer is scheduled to depart from the origination airport three hours or more for domestic itineraries and six hours or more for international itineraries earlier than the original scheduled departure time;"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.216,
+            0.85,
+            0.49,
+            0.893
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(2) The consumer is scheduled to arrive at the destination airport three or more hours for domestic itineraries or six or more hours for international"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.51,
+            0.225,
+            0.784,
+            0.245
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "itineraries after the original scheduled arrival time;"
+            }
+          ],
+          "continues_prev": true
+        },
+        {
+          "type": "text",
+          "index": 15,
+          "bbox": [
+            0.51,
+            0.247,
+            0.784,
+            0.29
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(3) The consumer is scheduled to depart from a different origination airport or arrive at a different destination airport;"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 16,
+          "bbox": [
+            0.51,
+            0.293,
+            0.784,
+            0.335
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(4) The consumer is scheduled to travel on an itinerary with more connection points than that of the original itinerary;"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 17,
+          "bbox": [
+            0.51,
+            0.338,
+            0.784,
+            0.358
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(5) The consumer is downgraded to a lower class of service;"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 18,
+          "bbox": [
+            0.51,
+            0.36,
+            0.784,
+            0.414
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(6) The consumer who is an individual with a disability is scheduled to travel through one or more connecting airports different from the original itinerary; or"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 19,
+          "bbox": [
+            0.51,
+            0.417,
+            0.784,
+            0.482
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(7) The consumer who is an individual with a disability is scheduled to travel on substitute aircraft on which one or more accessibility features needed by the customer are unavailable."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 20,
+          "bbox": [
+            0.51,
+            0.485,
+            0.785,
+            0.709
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Significantly delayed checked bag means a checked bag not delivered to or picked up by the consumer or another person authorized to act on behalf of the consumer within 12 hours of the last flight segment’s arrival for domestic itineraries, within 15 hours of the last flight segment’s arrival for international itineraries with a non-stop flight segment between the United States and a foreign point that is 12 hours or less in duration, and within 30 hours of the last flight segment’s arrival for international itineraries with a non-stop flight segment between the United States and a foreign point that is more than 12 hours in duration. The 15-hour and 30-hour standards apply to domestic segments of international itineraries."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 21,
+          "bbox": [
+            0.51,
+            0.718,
+            0.785,
+            0.756
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "[DOT–OST–2022–0089 and DOT–OST–2016–0208, 89 FR 32832, Apr. 26, 2024, as amended by DOT–OST–2022–0089, 89 FR 65536, Aug. 12, 2024]"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 22,
+          "bbox": [
+            0.51,
+            0.767,
+            0.657,
+            0.776
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.3 Applicability."
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 23,
+          "bbox": [
+            0.51,
+            0.782,
+            0.784,
+            0.893
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "This part applies to: covered carriers that are the merchants of record; covered carriers that operate the flight or, for multiple-carrier itineraries, covered carriers that operate the last segment of a flight where a ticket agent is the merchant of record for a checked bag fee; and covered carriers that fail to provide an ancillary service (other than checked bag service) for which the"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 24,
+          "bbox": [
+            0.488,
+            0.908,
+            0.512,
+            0.919
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "225"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 3,
+      "blocks": [
+        {
+          "type": "paragraph_title",
+          "index": 0,
+          "bbox": [
+            0.216,
+            0.201,
+            0.263,
+            0.212
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.4"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 1,
+          "bbox": [
+            0.578,
+            0.201,
+            0.784,
+            0.212
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "14 CFR Ch. II (1–1–25 Edition)"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.216,
+            0.225,
+            0.49,
+            0.257
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "consumer paid where a ticket agent is the merchant of record for an ancillary service fee other than checked bag fee."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 3,
+          "bbox": [
+            0.216,
+            0.268,
+            0.49,
+            0.288
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.4 Refunding fees for ancillary services that consumers paid for"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.242,
+            0.288,
+            0.431,
+            0.298
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "but that were not provided.",
+              "styles": [
+                "bold"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.216,
+            0.304,
+            0.491,
+            0.642
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(a) A covered carrier that is the merchant of record shall provide a prompt and automatic refund to a consumer for any fees it collected from the consumer for ancillary services if the service was not provided through no fault of the consumer (e.g., prepaid ancillary service not utilized by the consumer because of flight cancellation, significant change, or oversale situation; service not provided because of aircraft substitution, equipment malfunction, etc.). If a ticket agent is the merchant of record for a checked bag fee and the checked bag service was not provided (or was significantly delayed) through no fault of the consumer, the carrier that operated the flight, or for multiple-carrier itineraries, the carrier that operated the last segment of the consumer’s itinerary is responsible for providing a prompt and automatic refund of the checked bag fee, consistent with §260.5. If a ticket agent is the merchant of record for fees for all other ancillary services, the carrier that operated the flight and failed to provide the service through no fault of the consumer is responsible for providing a prompt and automatic refund."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.216,
+            0.645,
+            0.49,
+            0.859
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(b) In situations where the ancillary service the consumer paid for (other than the service of transporting a checked bag) is not available for all the passengers who paid for that service (e.g., Wi-Fi not available for all passengers on a flight, lounge access not available for all passengers on a certain date), a carrier’s obligation under paragraph (a) of this section to provide a prompt and automatic refund begins when the information about the unavailability of the service is known by the carrier that failed to provide the service, and, if applicable, relayed as provided in paragraph (d) of this section to the carrier responsible for providing a prompt refund as specified in paragraph (a) of this section."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.216,
+            0.861,
+            0.49,
+            0.893
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(c) In situations where the ancillary service the consumer paid for (other than the service of transporting a"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.51,
+            0.225,
+            0.784,
+            0.438
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "checked bag) is not available to an individual or several individuals, rather than to all the passengers who paid for that service, a carrier’s obligation under paragraph (a) of this section to provide a prompt and automatic refund begins when the consumer affected by the service failure notifies the operating carrier that failed to provide the ancillary service about the unavailability of the service and that information has been confirmed and, if applicable, relayed as provided in paragraph (d) of this section to the carrier responsible for providing a prompt refund as specified in paragraph (a) of this section. Notification of the unavailability of the ancillary service by a consumer is considered a request for a refund."
+            }
+          ],
+          "continues_prev": true
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.51,
+            0.441,
+            0.785,
+            0.723
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(d) In situations where a carrier is the merchant of record for a fee for an ancillary service and the carrier that operates the flight where the ancillary service was not provided are different entities, the operating carrier that failed to provide the ancillary service must timely notify the carrier that is the merchant of record about the unavailability of the ancillary service. Notification by the operating carrier as set forth in this paragraph is necessary for the obligation to provide a prompt refund of ancillary service fees in paragraphs (b) and (c) of this section to apply. The obligation set forth in this paragraph for the operating carrier to timely notify the carrier that is the merchant of record does not apply when the failure to provide service relates to transporting checked bags. Timely notification requirements pertaining to refunds for fees charged to transport checked bags are set forth in §260.5(c)."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 10,
+          "bbox": [
+            0.51,
+            0.734,
+            0.784,
+            0.754
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.5 Refunding fees for significantly delayed or lost bags."
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.51,
+            0.759,
+            0.785,
+            0.893
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "A covered carrier that is the merchant of record or, if a ticket agent is the merchant of record, the covered carrier that operated the flight or the last flight segment in a multiple-carrier itinerary, must provide a prompt refund to a consumer of any fee charged for transporting a lost bag or a significantly delayed checked bag, as defined in §260.2 of this part and determined according to paragraph (a) of this section, subject to the conditions"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 12,
+          "bbox": [
+            0.488,
+            0.908,
+            0.512,
+            0.919
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "226"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 4,
+      "blocks": [
+        {
+          "type": "paragraph_title",
+          "index": 0,
+          "bbox": [
+            0.216,
+            0.201,
+            0.415,
+            0.212
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Office of the Secretary, DOT"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 1,
+          "bbox": [
+            0.737,
+            0.201,
+            0.784,
+            0.212
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.5"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.216,
+            0.225,
+            0.485,
+            0.245
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "in paragraphs (b) and (c) of this section."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.216,
+            0.248,
+            0.49,
+            0.438
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(a) Determining the length of delay for the bag. For the purpose of determining whether a checked bag is significantly delayed as defined in §260.2, the length of delay is calculated from the time the passenger is given the opportunity to deplane from a flight at the passenger’s final destination airport (the beginning of the delay) to the time that the carrier has delivered the bag to a location agreed upon by the passenger and carrier (e.g., passenger’s home or hotel) or the time that the bag has been picked up by the passenger or another person acting on behalf of the passenger at the passenger’s final destination airport (the end of the delay)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.216,
+            0.441,
+            0.49,
+            0.575
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(b) Notification by passenger about lost or significantly delayed bag. A covered carrier does not have an obligation to provide a refund of the fee for a lost or significantly delayed checked bag unless a passenger files a Mishandled Baggage Report (MBR) for the lost or delayed bag with the carrier that operated the flight, or for multiple-carrier itineraries, the carrier that operated the last segment of the consumer’s itinerary."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.216,
+            0.577,
+            0.49,
+            0.802
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(c) Notification by carrier that received an MBR about lost or significantly delayed checked bag. Except when the carrier responsible for providing a prompt refund for a baggage fee as specified in this section is the same carrier that received the MBR, a covered carrier that received the MBR must timely notify the carrier responsible for providing a prompt refund that the bag has been lost or significantly delayed when this is the case. A covered carrier’s obligation to provide a prompt refund of a baggage fee for a lost bag or a significantly delayed checked bag as defined in §260.2 is conditioned upon the carrier that received the MBR notifying the carrier responsible for providing a prompt refund that the bag has been lost or significantly delayed."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.216,
+            0.805,
+            0.491,
+            0.893
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(d) Automatic refunds. An automatic refund of a bag fee is due when a checked bag is significantly delayed as determined according to paragraph (a) of this section, the passenger has filed an MBR as provided in paragraph (b) of this section, and, if applicable, notification has been provided by the carrier"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.51,
+            0.225,
+            0.784,
+            0.245
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "that received the MBR as set forth in paragraph (c) of this section."
+            }
+          ],
+          "continues_prev": true
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.51,
+            0.248,
+            0.784,
+            0.302
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(e) Amount of the refund. The amount of the refund issued to a consumer must be a value equal to or greater than the fee that the consumer paid to transport his/her checked bag."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.51,
+            0.305,
+            0.785,
+            0.45
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(1) For carriers that adopt an escalated baggage fee scale for multiple bags checked by one passenger, the amount of baggage fee refund issued to the passenger can be determined based on the unique identifier assigned to the significantly delayed or lost bag that correlates to the baggage fee charged for that bag at the time of checking. If there is no such unique identifier assigned, carriers must refund the highest per bag fee or fees charged for the multiple bags."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.51,
+            0.452,
+            0.785,
+            0.586
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(2) For a carrier that offers a baggage fee subscription program where consumers can pay a subscription fee that covers fees for checked bags for a specified period, the carrier must refund the lowest amount of the baggage fee the carrier charges another passenger of similar frequent flyer status and in the same class of service without the subscription when a passenger subscribing to the program has a significantly delayed or lost bag."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.51,
+            0.589,
+            0.784,
+            0.643
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(f) Exemptions from the refund obligation. A covered carrier is exempted from the obligation to refund the fee for a significantly delayed bag in situations where the delay resulted from:"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.51,
+            0.646,
+            0.784,
+            0.7
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(1) A passenger’s failure to pick up and recheck a bag at the first international entry point into the United States as required by U.S. Customs and Border Protection;"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.51,
+            0.702,
+            0.785,
+            0.825
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(2) A passenger’s failure to pick up a checked bag that arrived on time at the passenger’s ticketed final destination due to the fault of the passenger if documented by the carrier (e.g., passenger ended the travel before reaching the final destination on the itinerary— ‘‘hidden city’’ itinerary, or the passenger failed to pick up the bag before taking a flight on a separate itinerary); and"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.51,
+            0.827,
+            0.784,
+            0.87
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(3) A passenger’s voluntary agreement to travel without the checked bag on the same flight as described in paragraph (g) of this section."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 15,
+          "bbox": [
+            0.51,
+            0.873,
+            0.784,
+            0.893
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(g) Voluntary separation from bag. A carrier may require a passenger who"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 16,
+          "bbox": [
+            0.488,
+            0.908,
+            0.512,
+            0.919
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "227"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 5,
+      "blocks": [
+        {
+          "type": "paragraph_title",
+          "index": 0,
+          "bbox": [
+            0.216,
+            0.201,
+            0.263,
+            0.212
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.6"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 1,
+          "bbox": [
+            0.578,
+            0.201,
+            0.784,
+            0.212
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "14 CFR Ch. II (1–1–25 Edition)"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.216,
+            0.225,
+            0.491,
+            0.475
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "fails to meet the minimum check-in time requirement for a flight or is a standby passenger for a flight (i.e., a passenger who lacks a reservation on that flight and is waiting at the gate for a seat to be available on the flight) to agree to a new baggage delivery date and location in situations where the carrier is unable to place the passenger’s checked bag on that flight because of the limited time available. The carrier must not require the passenger to waive the right to a refund of bag fees if the bag is lost, the right to compensation for damaged, lost, or pilfered bags, or the right to incidental expenses reimbursement arising from delayed bags beyond the agreed upon delivery date, consistent with the Department’s regulation in 14 CFR part 254 and applicable international treaties."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 3,
+          "bbox": [
+            0.216,
+            0.488,
+            0.49,
+            0.508
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.6 Refunding fare for flights cancelled or significantly delayed or"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.242,
+            0.508,
+            0.382,
+            0.518
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "changed by carriers.",
+              "styles": [
+                "bold"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.215,
+            0.524,
+            0.49,
+            0.671
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(a) Carriers’ obligation to provide refunds—(1) Carriers’ obligation. A covered carrier that is the merchant of record must provide a full and prompt refund of the airfare, including any taxes and ancillary fees, as set forth in paragraph (a)(2) of this section to a consumer that holds a nonrefundable ticket on a scheduled flight to, from, or within the United States for any cancelled flight or significantly delayed or changed flight where the consumer chooses not to:"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.216,
+            0.675,
+            0.49,
+            0.706
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(i) Fly on the significantly delayed or changed flight or accept rebooking on an alternative flight; or"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 7,
+          "bbox": [
+            0.216,
+            0.71,
+            0.49,
+            0.765
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(ii) Accept any voucher, credit, or other form of compensation offered by the air carrier or foreign air carrier pursuant to paragraph (c) of this section."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.216,
+            0.768,
+            0.491,
+            0.823
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(2) Automatic refunds. A full refund of the airfare, including any taxes and ancillary fees, is due to a consumer as described in paragraphs (a)(2)(i) through (iii) of this section:"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.216,
+            0.827,
+            0.49,
+            0.893
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(i) A flight is canceled and a consumer is not offered an alternative flight or any voucher, credit, or other form of compensation by the air carrier or foreign air carrier pursuant to paragraph (c) of this section;"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.51,
+            0.225,
+            0.785,
+            0.302
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(ii) A consumer rejects the significantly delayed or changed flight, rebooking on an alternative flight, or any voucher, credit, or other form of compensation offered by the covered carrier pursuant to paragraph (c) of this section; or"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.51,
+            0.305,
+            0.784,
+            0.325
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(iii) A consumer does not respond to an offer of:"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.51,
+            0.327,
+            0.784,
+            0.37
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(A) A significantly delayed or changed flight or an alternative flight and the flight departs without the consumer; or"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.51,
+            0.373,
+            0.784,
+            0.438
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(B) A voucher, credit, or other form of compensation by the date on which the cancelled flight was scheduled to depart or the date that the significantly delayed or changed flight departs."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.51,
+            0.441,
+            0.784,
+            0.632
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(b) Individuals with a disability. A carrier that is the merchant of record must provide a full and prompt refund to an individual with a disability upon notification by the individual with a disability that he/she does not want to continue travel because of the significant changes described in paragraphs (b)(1) through (3) of this section. The covered carrier must also provide a full and prompt refund to any individuals in the same reservation as the individual with a disability who do not want to continue travel without the individual with a disability in situations described in paragraphs (b)(1) through (3)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 15,
+          "bbox": [
+            0.51,
+            0.634,
+            0.784,
+            0.688
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(1) The individual with a disability is downgraded to a lower class of service that results in one or more accessibility features needed by the individual becoming unavailable."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 16,
+          "bbox": [
+            0.51,
+            0.691,
+            0.784,
+            0.734
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(2) The individual with a disability is scheduled to travel through one or more connecting airports that are different from the original itinerary."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 17,
+          "bbox": [
+            0.51,
+            0.736,
+            0.784,
+            0.802
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(3) The individual with a disability is scheduled to travel on a substitute aircraft on which one or more accessibility features available on the original aircraft needed by the individual are unavailable."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 18,
+          "bbox": [
+            0.51,
+            0.805,
+            0.784,
+            0.87
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(c) Alternative to refund. A covered carrier may offer a voucher, credit, or other form of compensation as an explicit alternative to providing a refund required by paragraph (a) of this section if:"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 19,
+          "bbox": [
+            0.51,
+            0.873,
+            0.779,
+            0.893
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(1) The offer includes a clear and conspicuous notice of—"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 20,
+          "bbox": [
+            0.488,
+            0.908,
+            0.512,
+            0.919
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "228"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 6,
+      "blocks": [
+        {
+          "type": "paragraph_title",
+          "index": 0,
+          "bbox": [
+            0.216,
+            0.201,
+            0.415,
+            0.212
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Office of the Secretary, DOT"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 1,
+          "bbox": [
+            0.728,
+            0.201,
+            0.784,
+            0.212
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.10"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.216,
+            0.225,
+            0.49,
+            0.245
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(i) The terms of the offer as specified in §260.8; and"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.216,
+            0.249,
+            0.485,
+            0.269
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(ii) The consumer’s right to a full refund under this section."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 4,
+          "bbox": [
+            0.216,
+            0.272,
+            0.49,
+            0.372
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(2) The voucher, credit, or other form of compensation offered explicitly as an alternative to providing a refund required by paragraph (a) of this section remains valid and redeemable by the consumer for a period of at least five years from the date on which such voucher, credit, or other form of compensation is issued;"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.216,
+            0.375,
+            0.49,
+            0.441
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(3) Upon the issuance of such voucher, credit, or other form of compensation, a covered carrier notifies the recipient of the expiration date of the voucher, credit, or other form of compensation; and"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.216,
+            0.445,
+            0.491,
+            0.51
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(4) Upon request by an individual who self identifies as an individual with a disability a covered carrier provides a notification under paragraph (c)(3) of this section in an electronic format accessible to the recipient."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 7,
+          "bbox": [
+            0.229,
+            0.514,
+            0.49,
+            0.522
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(d) Carriers’ obligation to notify ticket"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.216,
+            0.525,
+            0.49,
+            0.67
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "agents. In situations where a ticket agent is the merchant of record for the transaction, after receiving a refund request by a consumer through the ticket agent, the carrier that canceled or significantly delayed or changed the flight must inform the ticket agent without delay whether the consumer is eligible for a refund under this section (i.e., whether the consumer has accepted the significantly changed flight, the alternative flight, or other compensation offered in lieu of refunds)."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 9,
+          "bbox": [
+            0.229,
+            0.674,
+            0.49,
+            0.682
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(e) Carriers’ obligation to transfer funds"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.216,
+            0.685,
+            0.49,
+            0.773
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "to ticket agents. In situations where a ticket agent is responsible for providing the refund to the consumer pursuant to 14 CFR 399.80(l) and the ticket agent does not possess the funds of the consumer, that carrier that has the funds must promptly transfer the funds to the ticket agent."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 11,
+          "bbox": [
+            0.216,
+            0.783,
+            0.49,
+            0.8
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "[DOT–OST–2022–0089, 89 FR 65537, Aug. 12, 2024]"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 12,
+          "bbox": [
+            0.216,
+            0.813,
+            0.49,
+            0.822
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.7 Affirmative acceptance of an"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.242,
+            0.823,
+            0.474,
+            0.832
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "offer of alternative compensation.",
+              "styles": [
+                "bold"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 14,
+          "bbox": [
+            0.216,
+            0.839,
+            0.49,
+            0.893
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "A covered carrier must not deem a consumer to have accepted an offer for travel credits, vouchers, or other compensation in lieu of a refund under §260.6(c) unless the consumer affirma-"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 15,
+          "bbox": [
+            0.51,
+            0.225,
+            0.785,
+            0.245
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "tively agrees to the alternative form of compensation."
+            }
+          ],
+          "continues_prev": true
+        },
+        {
+          "type": "text",
+          "index": 16,
+          "bbox": [
+            0.51,
+            0.254,
+            0.785,
+            0.271
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "[DOT–OST–2022–0089, 89 FR 65537, Aug. 12, 2024]"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 17,
+          "bbox": [
+            0.51,
+            0.282,
+            0.78,
+            0.302
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.8 Disclosing material restrictions, conditions, or limitations."
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 18,
+          "bbox": [
+            0.51,
+            0.308,
+            0.785,
+            0.441
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "In carrying out the requirements of §260.6(c), a covered carrier must clearly and conspicuously disclose, no later than at the time of voucher or credit offer, any material restrictions, limitations, or conditions on travel credits, vouchers, or other compensation, including but not limited to validity period, advance purchase requirement, capacity restrictions, and blackout dates, regardless of whether consumers are entitled to a refund."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 19,
+          "bbox": [
+            0.51,
+            0.45,
+            0.785,
+            0.468
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "[DOT–OST–2022–0089, 89 FR 65537, Aug. 12, 2024]"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 20,
+          "bbox": [
+            0.51,
+            0.479,
+            0.746,
+            0.488
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.9 Notification to consumers."
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 21,
+          "bbox": [
+            0.51,
+            0.494,
+            0.784,
+            0.582
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(a) Upon the occurrence of a flight cancellation or a significant delay or change, a covered carrier must timely notify affected consumers about the cancellation or significant delay or change, and the information relating to any alternative to refund as provided in §260.6(c)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 22,
+          "bbox": [
+            0.51,
+            0.584,
+            0.784,
+            0.73
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "(b) Covered air carriers must ensure that their passenger notification systems notify passengers owed a refund pursuant to §260.6(a) and (b) of their right to receive a refund. Covered carriers that provide notification subscription services to passengers must ensure notifications under this paragraph be provided through media that the carriers offer and the subscribers choose, including emails, text messages, and push notices from mobile apps."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 23,
+          "bbox": [
+            0.51,
+            0.738,
+            0.785,
+            0.756
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "[DOT–OST–2022–0089, 89 FR 65538, Aug. 12, 2024]"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 24,
+          "bbox": [
+            0.51,
+            0.767,
+            0.756,
+            0.776
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.10 Providing prompt refunds."
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 25,
+          "bbox": [
+            0.51,
+            0.782,
+            0.785,
+            0.893
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "When a refund of a fare or a fee for an ancillary service, including a fee for lost or significantly delayed checked baggage, is due pursuant to this part, the refund must be issued promptly in the original form of payment (i.e., money is returned to an individual using whatever payment method the individual used to make the original payment, such as a check, credit card,"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 26,
+          "bbox": [
+            0.488,
+            0.908,
+            0.512,
+            0.919
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "229"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 7,
+      "blocks": [
+        {
+          "type": "paragraph_title",
+          "index": 0,
+          "bbox": [
+            0.216,
+            0.201,
+            0.272,
+            0.212
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.11"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "paragraph_title",
+          "index": 1,
+          "bbox": [
+            0.578,
+            0.201,
+            0.784,
+            0.212
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "14 CFR Ch. II (1–1–25 Edition)"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 2,
+          "bbox": [
+            0.216,
+            0.225,
+            0.49,
+            0.302
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "debit card, cash, or airline miles) unless the consumer agrees to receive the refunds in a different form of payment that is a cash equivalent as defined in §260.2. Carriers may not retain a processing fee for issuing refunds that are due."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 3,
+          "bbox": [
+            0.216,
+            0.311,
+            0.49,
+            0.349
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "[DOT–OST–2022–0089 and DOT–OST–2016–0208, 89 FR 32832, Apr. 26, 2024. Redesignated by DOT–OST–2022–0089, 89 FR 65538, Aug. 12, 2024]"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 4,
+          "bbox": [
+            0.216,
+            0.36,
+            0.486,
+            0.38
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 260.11 Contract of Carriage provisions related to refunds."
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 5,
+          "bbox": [
+            0.216,
+            0.386,
+            0.49,
+            0.463
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "A carrier must not include terms or conditions in its contract of carriage inconsistent with the carriers’ obligations as specified by this part. Any such action will be considered an unfair and deceptive practice within the meaning of 49 U.S.C. 41712."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 6,
+          "bbox": [
+            0.216,
+            0.471,
+            0.49,
+            0.509
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "[DOT–OST–2022–0089 and DOT–OST–2016–0208, 89 FR 32832, Apr. 26, 2024. Redesignated by DOT–OST–2022–0089, 89 FR 65538, Aug. 12, 2024]"
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 7,
+          "bbox": [
+            0.216,
+            0.524,
+            0.49,
+            0.561
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "PART 262—TRAVEL CREDITS OR VOUCHERS DUE TO A SERIOUS COMMUNICABLE DISEASE"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 8,
+          "bbox": [
+            0.216,
+            0.575,
+            0.49,
+            0.695
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Sec. 262.1 Purpose. 262.2 Definitions. 262.3 Applicability. 262.4 Passengers entitled to receive travel credits or vouchers. 262.5 Documentation. 262.6 Value of travel credits or vouchers. 262.7 Processing fee. 262.8 Disclosure of restrictions, conditions or limitations. 262.9 Contract of carriage."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 9,
+          "bbox": [
+            0.216,
+            0.702,
+            0.49,
+            0.72
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "AUTHORITY: 49 U.S.C. 40101(a), 41702, and 41712."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 10,
+          "bbox": [
+            0.216,
+            0.727,
+            0.49,
+            0.755
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "SOURCE: DOT–OST–2022–0089 and DOT–OST– 2016–0208, 89 FR 32836, Apr. 26, 2024, unless otherwise noted."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 11,
+          "bbox": [
+            0.216,
+            0.767,
+            0.331,
+            0.776
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 262.1 Purpose."
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 12,
+          "bbox": [
+            0.216,
+            0.782,
+            0.49,
+            0.893
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "The purpose of this part is to ensure that carriers provide travel credits or vouchers, upon request, to consumers who are restricted or prohibited from traveling by a governmental entity due to a serious communicable disease (e.g., as a result of a stay at home order, entry restriction, or border closure) or are advised by a licensed treating medical professional consistent"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 13,
+          "bbox": [
+            0.51,
+            0.225,
+            0.784,
+            0.291
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "with public health guidance issued by the U.S. Centers for Disease Control and Prevention (CDC) or the World Health Organization (WHO) not to travel to protect themselves or others from a serious communicable disease."
+            }
+          ],
+          "continues_prev": true
+        },
+        {
+          "type": "paragraph_title",
+          "index": 14,
+          "bbox": [
+            0.51,
+            0.304,
+            0.645,
+            0.313
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "§ 262.2 Definitions."
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 15,
+          "bbox": [
+            0.523,
+            0.32,
+            0.663,
+            0.329
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "As used in this part:"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 16,
+          "bbox": [
+            0.51,
+            0.332,
+            0.784,
+            0.376
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Air carrier means a citizen of the United States undertaking by any means, directly or indirectly, to provide air transportation."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 17,
+          "bbox": [
+            0.51,
+            0.379,
+            0.785,
+            0.663
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Break in journey means any deliberate interruption by a passenger of a journey between a point in the United States and a point in a foreign country where there is a stopover at a foreign point scheduled to exceed 24 hours. If the stopover is 24 hours or less, whether it is a break in journey depends on various factors such as whether the segment between two foreign points and the segment between a foreign point and the United States were purchased in a single transaction and as a single ticket/itinerary, whether the segment between two foreign points is operated or marketed by a carrier that has no codeshare or interline agreement with the carrier operating or marketing the segment to or from the United States, and whether the stopover at a foreign point involves the passenger picking up checked baggage, leaving the airport, and continuing the next segment after a substantial amount of time."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 18,
+          "bbox": [
+            0.51,
+            0.666,
+            0.784,
+            0.709
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Covered carrier means an air carrier or a foreign air carrier operating to, from or within the United States, conducting scheduled passenger service."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "index": 19,
+          "bbox": [
+            0.51,
+            0.713,
+            0.784,
+            0.79
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Covered flight means a scheduled flight operated or marketed by a covered carrier to, from, or within the United States, including itineraries with brief and incidental stopover(s) at a foreign point without a break in journey."
+            }
+          ]
+        },
+        {
+          "type": "paragraph_title",
+          "index": 20,
+          "bbox": [
+            0.523,
+            0.793,
+            0.784,
+            0.802
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "Licensed treating medical professional"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "type": "text",
+          "index": 21,
+          "bbox": [
+            0.51,
+            0.805,
+            0.784,
+            0.893
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "means an individual, including a physician, a nurse practitioner, a physician’s assistant, or other medical provider, who is licensed or authorized under the law of a State or territory in the United States or a comparable jurisdiction in another country to engage in the practice of medicine to diagnose"
+            }
+          ]
+        },
+        {
+          "type": "page_number",
+          "index": 22,
+          "bbox": [
+            0.488,
+            0.908,
+            0.512,
+            0.919
+          ],
+          "content": [
+            {
+              "type": "text",
+              "content": "230"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "is_full_document": true,
+  "schema": "docvortex.middle",
+  "schema_version": "2.0"
+}

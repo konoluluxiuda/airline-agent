@@ -1,0 +1,88 @@
+{
+  "case_id": "AIR-BIZ-V1-DEV-004",
+  "owner_restricted_visible_state": {
+    "flight_instances": [
+      {
+        "available_seats": {
+          "basic_economy": 17,
+          "business": 5,
+          "economy": 2
+        },
+        "date": "2024-05-21",
+        "destination": "LAS",
+        "flight_number": "HAT259",
+        "origin": "PHX",
+        "prices": {
+          "basic_economy": 94,
+          "business": 251,
+          "economy": 195
+        },
+        "scheduled_arrival_time_est": "18:00:00",
+        "scheduled_departure_time_est": "17:00:00",
+        "status": "available"
+      },
+      {
+        "available_seats": {
+          "basic_economy": 8,
+          "business": 1,
+          "economy": 15
+        },
+        "date": "2024-05-16",
+        "destination": "LAS",
+        "flight_number": "HAT027",
+        "origin": "PHX",
+        "prices": {
+          "basic_economy": 60,
+          "business": 301,
+          "economy": 139
+        },
+        "scheduled_arrival_time_est": "14:00:00",
+        "scheduled_departure_time_est": "13:00:00",
+        "status": "available"
+      }
+    ],
+    "payment_methods": {
+      "credit_card_6241774": {
+        "brand": "mastercard",
+        "id": "credit_card_6241774",
+        "last_four": "2867",
+        "source": "credit_card"
+      }
+    },
+    "selected_reservation": {
+      "cabin": "business",
+      "created_at": "2024-05-10T12:37:31",
+      "destination": "LAS",
+      "flight_type": "one_way",
+      "flights": [
+        {
+          "date": "2024-05-21",
+          "destination": "LAS",
+          "flight_number": "HAT259",
+          "origin": "PHX",
+          "price": 563
+        }
+      ],
+      "insurance": "yes",
+      "nonfree_baggages": 0,
+      "origin": "PHX",
+      "passengers": [
+        {
+          "dob": "1986-01-09",
+          "first_name": "Daiki",
+          "last_name": "Johnson"
+        }
+      ],
+      "payment_history": [
+        {
+          "amount": 593,
+          "payment_id": "credit_card_6241774"
+        }
+      ],
+      "reservation_id": "4JS6F4",
+      "total_baggages": 1,
+      "user_id": "daiki_johnson_1294"
+    },
+    "user_id": "daiki_johnson_1294"
+  }
+}

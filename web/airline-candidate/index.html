@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>航空政策 · 候选检索验证</title>
+  <link rel="stylesheet" href="/assets/app.css"><script defer src="/assets/app.js"></script>
+</head>
+<body>
+<main>
+  <header><span class="eyebrow">航空客票变更工作台 · A17</span><h1>候选检索与证据回读</h1>
+    <p>模型：本地替身。仅使用固定模拟政策，不提供真实航司现行票规或实时库存。</p>
+    <p id="profile" role="status">正在读取本实例的检索模式…</p></header>
+  <section aria-labelledby="access-title"><h2 id="access-title">连接当前实例</h2>
+    <form id="connect"><label>访问令牌<input id="token" type="password" autocomplete="off" required></label>
+      <button>读取本人订单</button></form><p>使用本实例凭据；令牌只保留在当前页面内存中。</p>
+    <label>本人订单<select id="reservation" disabled><option>请先连接</option></select></label>
+  </section>
+  <section aria-labelledby="request-title"><h2 id="request-title">创建验证申请</h2>
+    <form id="request-form"><label>保存的问题<textarea id="request-text" rows="3" maxlength="2048" required>改签时可以用旅行券还是信用卡付款？</textarea></label>
+      <button id="create" disabled>创建申请</button></form><p id="request-info">尚未创建申请</p>
+  </section>
+  <section aria-labelledby="policy-title"><h2 id="policy-title">政策工具</h2>
+    <form id="search-form"><label>检索问题<input id="query" maxlength="2048" required value="改签时可以用旅行券还是信用卡付款？"></label>
+      <button id="search" disabled>检索政策</button></form>
+    <p>候选只追加命中术语的英文原词。非空结果不表示规则适用，也不会授权办理。</p>
+    <form id="read-form"><label>已见证据 ID<input id="evidence-id" maxlength="256" required></label>
+      <button id="read" disabled>回读已见证据</button></form>
+    <pre id="policy-result" tabindex="0">检索结果和词汇展开记录显示在这里。</pre>
+  </section>
+  <section aria-labelledby="agent-title"><h2 id="agent-title">观察工具反馈循环</h2>
+    <p>本地替身依次检索、回读首个已交付父章，再交付机制记录。首个章节不代表正确章节；本次运行不报价或办理。</p>
+    <div class="actions"><button id="run" disabled>运行本地替身</button><button id="refresh" disabled>查询运行状态</button><button id="cancel" disabled>取消运行</button></div>
+    <pre id="run-result" tabindex="0">运行状态、持久预算和实际转录显示在这里。</pre>
+  </section>
+  <details><summary>模式与已知限制</summary><p>模式由宿主在初始化时绑定。要关闭候选，请使用另建的 raw_bm25 实例；页面和模型不能替当前实例切换模式。</p>
+    <p>词汇展开不理解否定、操作归属或来源适用性。A16仍有英文题缺Modify章，现实航司与实时库存题也可能命中。原BM25、固定RAG与全文对照保留。</p>
+    <pre id="capabilities"></pre></details>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+</body></html>

@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "validation_scope": "static provenance, exact offsets/coverage, bounds and oracle separation; not retrieval quality or approved labels",
+  "source_characters": 7676,
+  "source_utf8_bytes": 7676,
+  "source_sha256": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4",
+  "parent_count": 6,
+  "child_count": 14,
+  "maximum_parent_characters": 1673,
+  "maximum_child_characters": 892,
+  "exact_parent_coverage": true,
+  "exact_child_coverage_without_overlap": true,
+  "unicode_offset_probe_passed": true,
+  "development_cases": 16,
+  "families": 8,
+  "languages": {
+    "en": 8,
+    "zh": 8
+  },
+  "unanswerable_cases": 2,
+  "human_pending_cases": 16,
+  "review_anchor_occurrences_in_case_annotations": 34,
+  "corpus_contains_only_source_text_and_provenance": true,
+  "review_files_in_index_allowlist": false,
+  "model_input_contains_full_policy_or_labels": false,
+  "retrieval_implementation_executed": false,
+  "models_or_embeddings_called": 0,
+  "network_calls": 0,
+  "upstream_code_executed": false,
+  "application_sources_changed": false,
+  "candidate_activated": false
+}

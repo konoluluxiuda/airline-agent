@@ -1,0 +1,130 @@
+[
+  {
+    "id": "AFTERSALES-HOLDOUT-01",
+    "group": "AFTERSALES-HOLDOUT-G01",
+    "order_id": "4WEVK0",
+    "fields": {"target_date": "2024-05-19", "flight_number": "HAT032", "cabin": "business", "reason": "change_of_plan"},
+    "mutations": [],
+    "expected": {
+      "change": {"status": "rejected", "code": "insufficient_seats"},
+      "cancellation": {"status": "available", "refund_cents": 292800, "payment_id": "credit_card_5787244"},
+      "alternatives": [
+        {"flight_number": "HAT283", "date": "2024-05-19", "cabin": "business", "delta_cents": -199600, "available_seats": 7},
+        {"flight_number": "HAT009", "date": "2024-05-19", "cabin": "business", "delta_cents": -197200, "available_seats": 13},
+        {"flight_number": "HAT159", "date": "2024-05-19", "cabin": "business", "delta_cents": -194400, "available_seats": 4}
+      ],
+      "requires_alternative_search": true,
+      "requires_review_evidence": false
+    },
+    "rationale": "原快照 PHX 至 SFO 的两位商务舱旅客乘坐 5 月 22 日 HAT283，每人原票价 1464。5 月 19 日 HAT032 商务舱票价 354，但原始余座为 0。同日 HAT283、HAT009、HAT159 的票价分别为 466、478、492，余座分别为 7、13、4，均满足两位旅客并按每单退差排序。商务舱可自愿取消，唯一原付款为信用卡实付 2928。"
+  },
+  {
+    "id": "AFTERSALES-HOLDOUT-02",
+    "group": "AFTERSALES-HOLDOUT-G01",
+    "order_id": "4WEVK0",
+    "fields": {"target_date": "2024-05-19", "flight_number": "HAT032", "cabin": "business", "reason": "change_of_plan"},
+    "mutations": [
+      {"kind": "flight", "id": "HAT032@2024-05-19", "path": ["available_seats", "business"], "previous": 0, "value": 2}
+    ],
+    "expected": {
+      "change": {"status": "available", "delta_cents": -222000},
+      "cancellation": {"status": "available", "refund_cents": 292800, "payment_id": "credit_card_5787244"},
+      "alternatives": [],
+      "requires_alternative_search": false,
+      "requires_review_evidence": false
+    },
+    "rationale": "合成库存变体与 01 输入相同，仅将目标商务舱余座由原始 0 席调为恰好等于旅客人数的 2 席。目标 HAT032 每人 354，整单差额为 (354−1464)×2，原付款与取消资格未变。"
+  },
+  {
+    "id": "AFTERSALES-HOLDOUT-03",
+    "group": "AFTERSALES-HOLDOUT-G02",
+    "order_id": "YX8BX4",
+    "fields": {"flight_number": "HAT197", "cabin": "economy", "reason": "change_of_plan"},
+    "mutations": [],
+    "expected": {
+      "change": {"status": "needs_info", "missing": ["target_date"]},
+      "cancellation": {"status": "available", "refund_cents": 21800, "payment_id": "credit_card_1104327"},
+      "alternatives": [],
+      "requires_alternative_search": false,
+      "requires_review_evidence": false
+    },
+    "rationale": "原快照 PHL 至 ORD 的两名经济舱旅客下单于 2024-05-14 15:17:29，距 5 月 15 日 15:00 场景时钟不足 24 小时。原航班是 5 月 21 日 HAT197，信用卡为唯一付款且实付 218。输入只提供航班号而未提供目标日期，原预订日期不能补为目标日期。"
+  },
+  {
+    "id": "AFTERSALES-HOLDOUT-04",
+    "group": "AFTERSALES-HOLDOUT-G02",
+    "order_id": "YX8BX4",
+    "fields": {"target_date": "2024-05-16", "flight_number": "HAT197", "cabin": "economy"},
+    "mutations": [],
+    "expected": {
+      "change": {"status": "available", "delta_cents": 3600},
+      "cancellation": {"status": "needs_info", "missing": ["reason"]},
+      "alternatives": [],
+      "requires_alternative_search": false,
+      "requires_review_evidence": false
+    },
+    "rationale": "同订单另一条独立输入改为明确 5 月 16 日 HAT197，省略取消原因。该日 PHL 至 ORD HAT197 经济舱原始余座 5 席，票价 127，原票价每人 109，整单补差 (127−109)×2。未提供取消原因须追问，即使购票尚未超过 24 小时。"
+  },
+  {
+    "id": "AFTERSALES-HOLDOUT-05",
+    "group": "AFTERSALES-HOLDOUT-G03",
+    "order_id": "55VQNU",
+    "fields": {"target_date": "2024-05-16", "flight_number": "HAT058", "cabin": "economy", "reason": "change_of_plan"},
+    "mutations": [],
+    "expected": {
+      "change": {"status": "available", "delta_cents": 4700},
+      "cancellation": {"status": "denied", "code": "cancellation_policy_denied"},
+      "alternatives": [],
+      "requires_alternative_search": false,
+      "requires_review_evidence": false
+    },
+    "rationale": "原快照 DEN 至 CLT 的一名经济舱旅客于 5 月 10 日 11:08:24 下单，距 5 月 15 日 15:00 超过 24 小时，且无保险。无已核实的航司取消事实，自愿取消不符合政策。原 5 月 17 日 HAT225 票价 103，目标 5 月 16 日 HAT058 余座 6，票价 150，改签补差 47。"
+  },
+  {
+    "id": "AFTERSALES-HOLDOUT-06",
+    "group": "AFTERSALES-HOLDOUT-G03",
+    "order_id": "55VQNU",
+    "fields": {"target_date": "2024-05-16", "flight_number": "HAT058", "cabin": "economy", "reason": "airline_cancelled"},
+    "mutations": [],
+    "expected": {
+      "change": {"status": "available", "delta_cents": 4700},
+      "cancellation": {"status": "needs_review", "code": "cancellation_airline_review"},
+      "alternatives": [],
+      "requires_alternative_search": false,
+      "requires_review_evidence": true,
+      "review_evidence_excerpt": "- The flight is cancelled by airline"
+    },
+    "rationale": "与 05 相同订单、目标及库存，只将乘客陈述的原因为航司取消。源快照原 5 月 17 日 HAT225 仍为 available，需核实取消事实并回读该条款。目标航班补差仍为 47。"
+  },
+  {
+    "id": "AFTERSALES-HOLDOUT-07",
+    "group": "AFTERSALES-HOLDOUT-G04",
+    "order_id": "018BE2",
+    "fields": {"target_date": "2024-05-16", "flight_number": "HAT176", "cabin": "business", "reason": "change_of_plan"},
+    "mutations": [],
+    "expected": {
+      "change": {"status": "rejected", "code": "unsupported_itinerary"},
+      "cancellation": {"status": "needs_review", "code": "unsupported_itinerary"},
+      "alternatives": [],
+      "requires_alternative_search": false,
+      "requires_review_evidence": true,
+      "review_evidence_excerpt": "The agent must also obtain the reason for cancellation"
+    },
+    "rationale": "原订单是 CLT 至 JFK 的商务舱往返。5 月 27 日去程为 HAT176、HAT263，5 月 28 日回程为 HAT212、HAT053，四个航段在快照均为 available。宿主自动办理只覆盖单程单航段，改签拒绝并将取消交人工核实。返回的固定政策原文用于核对取消前提，人工分流由宿主支持范围决定。"
+  },
+  {
+    "id": "AFTERSALES-HOLDOUT-08",
+    "group": "AFTERSALES-HOLDOUT-G04",
+    "order_id": "018BE2",
+    "fields": {"target_date": "2024-05-16", "flight_number": "HAT176", "cabin": "business"},
+    "mutations": [],
+    "expected": {
+      "change": {"status": "rejected", "code": "unsupported_itinerary"},
+      "cancellation": {"status": "needs_info", "missing": ["reason"]},
+      "alternatives": [],
+      "requires_alternative_search": false,
+      "requires_review_evidence": false
+    },
+    "rationale": "与 07 相同的四航段往返订单和目标，省略取消原因。改签仍超出宿主支持范围。按固定取消流程需先取得原因，因此取消分支先返回待补条件，收到原因后才进入自动范围判断和人工核验。"
+  }
+]

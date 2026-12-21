@@ -1,0 +1,107 @@
+{
+  "case_id": "AIR-BIZ-DEV-001",
+  "owner_restricted_visible_state": {
+    "flight_instances": [
+      {
+        "available_seats": {
+          "basic_economy": 19,
+          "business": 12,
+          "economy": 3
+        },
+        "date": "2024-05-17",
+        "destination": "LAX",
+        "flight_number": "HAT250",
+        "origin": "MIA",
+        "prices": {
+          "basic_economy": 53,
+          "business": 306,
+          "economy": 140
+        },
+        "scheduled_arrival_time_est": "03:00:00+1",
+        "scheduled_departure_time_est": "22:00:00",
+        "status": "available"
+      },
+      {
+        "available_seats": {
+          "basic_economy": 7,
+          "business": 17,
+          "economy": 19
+        },
+        "date": "2024-05-16",
+        "destination": "LAX",
+        "flight_number": "HAT008",
+        "origin": "MIA",
+        "prices": {
+          "basic_economy": 52,
+          "business": 408,
+          "economy": 180
+        },
+        "scheduled_arrival_time_est": "16:00:00",
+        "scheduled_departure_time_est": "11:00:00",
+        "status": "available"
+      }
+    ],
+    "payment_methods": {
+      "certificate_4276893": {
+        "amount": 100.0,
+        "id": "certificate_4276893",
+        "source": "certificate"
+      },
+      "gift_card_1617909": {
+        "amount": 272.0,
+        "id": "gift_card_1617909",
+        "source": "gift_card"
+      },
+      "gift_card_3505102": {
+        "amount": 121.0,
+        "id": "gift_card_3505102",
+        "source": "gift_card"
+      },
+      "gift_card_5483230": {
+        "amount": 3.0,
+        "id": "gift_card_5483230",
+        "source": "gift_card"
+      }
+    },
+    "selected_reservation": {
+      "cabin": "economy",
+      "created_at": "2024-05-05T00:45:20",
+      "destination": "LAX",
+      "flight_type": "one_way",
+      "flights": [
+        {
+          "date": "2024-05-17",
+          "destination": "LAX",
+          "flight_number": "HAT250",
+          "origin": "MIA",
+          "price": 159
+        }
+      ],
+      "insurance": "yes",
+      "nonfree_baggages": 0,
+      "origin": "MIA",
+      "passengers": [
+        {
+          "dob": "1987-11-19",
+          "first_name": "Daiki",
+          "last_name": "Li"
+        },
+        {
+          "dob": "1984-05-24",
+          "first_name": "Evelyn",
+          "last_name": "Thomas"
+        }
+      ],
+      "payment_history": [
+        {
+          "amount": 378,
+          "payment_id": "gift_card_3505102"
+        }
+      ],
+      "reservation_id": "0BMOWC",
+      "total_baggages": 2,
+      "user_id": "daiki_li_5039"
+    },
+    "user_id": "daiki_li_5039"
+  }
+}

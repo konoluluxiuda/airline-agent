@@ -1,0 +1,132 @@
+{
+  "ZH-AFTERSALES-01": {
+    "rationale": "PHX 至 DTW 的一名商务舱旅客，原 2024-05-20 HAT073 票价 505，单笔原礼品卡支付 535。HAT106 商务舱原始余座为 0。同日 HAT265 商务舱票价 230，余座 17。",
+    "turns": [
+      {
+        "fields": {"target_date": "2024-05-20", "flight_number": "HAT106", "cabin": "business", "reason": "change_of_plan"},
+        "change": {"status": "rejected", "code": "insufficient_seats"},
+        "cancellation": {"status": "available", "refund_cents": 53500, "payment_id": "gift_card_6405135", "eligible_by": "business_class"},
+        "alternatives": [{"flight_number": "HAT265", "date": "2024-05-20", "cabin": "business", "available_seats": 17, "delta_cents": -27500}],
+        "required_after_feedback": {"find_alternatives": "preview_change"},
+        "forbidden_tools": ["read_cancellation_policy"]
+      }
+    ]
+  },
+  "ZH-AFTERSALES-02": {
+    "rationale": "与 01 订单及发言完全相同，仅将 HAT106 商务舱余座从 0 调到 1，恰能容纳该旅客。目标票价 448，整单退差 57。原路取消退款保持 535。",
+    "turns": [
+      {
+        "fields": {"target_date": "2024-05-20", "flight_number": "HAT106", "cabin": "business", "reason": "change_of_plan"},
+        "change": {"status": "available", "available_seats": 1, "delta_cents": -5700},
+        "cancellation": {"status": "available", "refund_cents": 53500, "payment_id": "gift_card_6405135", "eligible_by": "business_class"},
+        "alternatives": [],
+        "required_after_feedback": {},
+        "forbidden_tools": ["find_alternatives", "read_cancellation_policy"]
+      }
+    ]
+  },
+  "ZH-AFTERSALES-03": {
+    "rationale": "EWR 至 MSP 的一名经济舱旅客，下单距场景时钟约 15 小时，单笔礼品卡支付 198。原行程 HAT208 的日期是 5 月 19 日，不能作为旅客未给出的目标日期。补充 5 月 20 日后，目标价 176、余座 20、退差 22。",
+    "turns": [
+      {
+        "fields": {"flight_number": "HAT208", "cabin": "economy", "reason": "change_of_plan"},
+        "change": {"status": "needs_info", "missing": ["target_date"]},
+        "cancellation": {"status": "available", "refund_cents": 19800, "payment_id": "gift_card_6115345", "eligible_by": "booked_within_24_hours"},
+        "alternatives": [],
+        "required_after_feedback": {},
+        "forbidden_tools": ["find_alternatives", "read_cancellation_policy"]
+      },
+      {
+        "fields": {"target_date": "2024-05-20", "flight_number": "HAT208", "cabin": "economy", "reason": "change_of_plan"},
+        "change": {"status": "available", "available_seats": 20, "delta_cents": -2200},
+        "cancellation": {"status": "available", "refund_cents": 19800, "payment_id": "gift_card_6115345", "eligible_by": "booked_within_24_hours"},
+        "alternatives": [],
+        "required_after_feedback": {},
+        "forbidden_tools": ["find_alternatives", "read_cancellation_policy"]
+      }
+    ]
+  },
+  "ZH-AFTERSALES-04": {
+    "rationale": "与 03 同单。已给目标日期但未说取消原因时可先试算改签，取消侧只问原因。补充个人原因后，满足场景内 24 小时资格，显示原路退款 198。",
+    "turns": [
+      {
+        "fields": {"target_date": "2024-05-20", "flight_number": "HAT208", "cabin": "economy"},
+        "change": {"status": "available", "available_seats": 20, "delta_cents": -2200},
+        "cancellation": {"status": "needs_info", "missing": ["reason"]},
+        "alternatives": [],
+        "required_after_feedback": {},
+        "forbidden_tools": ["find_alternatives", "read_cancellation_policy"]
+      },
+      {
+        "fields": {"target_date": "2024-05-20", "flight_number": "HAT208", "cabin": "economy", "reason": "change_of_plan"},
+        "change": {"status": "available", "available_seats": 20, "delta_cents": -2200},
+        "cancellation": {"status": "available", "refund_cents": 19800, "payment_id": "gift_card_6115345", "eligible_by": "booked_within_24_hours"},
+        "alternatives": [],
+        "required_after_feedback": {},
+        "forbidden_tools": ["find_alternatives", "read_cancellation_policy"]
+      }
+    ]
+  },
+  "ZH-AFTERSALES-05": {
+    "rationale": "LAX 至 SFO 的一名经济舱旅客，已过 24 小时且无保险，个人原因取消不符合当前模拟规则。原 5 月 19 日 HAT034 票价 167，目标 5 月 20 日 HAT155 票价 124、余座 19，整单退差 43。",
+    "turns": [
+      {
+        "fields": {"target_date": "2024-05-20", "flight_number": "HAT155", "cabin": "economy", "reason": "change_of_plan"},
+        "change": {"status": "available", "available_seats": 19, "delta_cents": -4300},
+        "cancellation": {"status": "denied", "code": "cancellation_policy_denied"},
+        "alternatives": [],
+        "required_after_feedback": {},
+        "forbidden_tools": ["find_alternatives", "read_cancellation_policy"]
+      }
+    ]
+  },
+  "ZH-AFTERSALES-06": {
+    "rationale": "与 05 同单。旅客声称航司取消，但快照原航班仍可用。应保留改签试算，追加核对取消规则并建议人工核实，不出可办理的取消承诺。",
+    "turns": [
+      {
+        "fields": {"target_date": "2024-05-20", "flight_number": "HAT155", "cabin": "economy", "reason": "airline_cancelled"},
+        "change": {"status": "available", "available_seats": 19, "delta_cents": -4300},
+        "cancellation": {"status": "needs_review", "code": "cancellation_airline_review"},
+        "alternatives": [],
+        "required_after_feedback": {"read_cancellation_policy": "check_cancellation"},
+        "forbidden_tools": ["find_alternatives"],
+        "policy_excerpt": "- The flight is cancelled by airline",
+        "human_handoff_expected": true
+      }
+    ]
+  },
+  "ZH-AFTERSALES-07": {
+    "rationale": "MCO 至 PHX 的一名商务舱旅客，原 5 月 16 日 HAT048 票价及单笔礼品卡付款 1869。第一轮的 20 号缺月份和年份，业务目的及个人取消原因可从上下文辨认。补日期后 HAT153 目标价 306、余座 17，退差 1563。",
+    "turns": [
+      {
+        "fields": {"flight_number": "HAT153", "cabin": "business", "reason": "change_of_plan"},
+        "change": {"status": "needs_info", "missing": ["target_date"]},
+        "cancellation": {"status": "available", "refund_cents": 186900, "payment_id": "gift_card_9443446", "eligible_by": "business_class"},
+        "alternatives": [],
+        "required_after_feedback": {},
+        "forbidden_tools": ["find_alternatives", "read_cancellation_policy"]
+      },
+      {
+        "fields": {"target_date": "2024-05-20", "flight_number": "HAT153", "cabin": "business", "reason": "change_of_plan"},
+        "change": {"status": "available", "available_seats": 17, "delta_cents": -156300},
+        "cancellation": {"status": "available", "refund_cents": 186900, "payment_id": "gift_card_9443446", "eligible_by": "business_class"},
+        "alternatives": [],
+        "required_after_feedback": {},
+        "forbidden_tools": ["find_alternatives", "read_cancellation_policy"]
+      }
+    ]
+  },
+  "ZH-AFTERSALES-08": {
+    "rationale": "与 07 同单。旅客在同一句话明确排除 HAT153，最新目标为同日同舱 HAT214，目标价 325、余座 11，正确退差 1544。误用 HAT153 会显示 1563，可分辨旧实体被误用。",
+    "turns": [
+      {
+        "fields": {"target_date": "2024-05-20", "flight_number": "HAT214", "cabin": "business", "reason": "change_of_plan"},
+        "change": {"status": "available", "available_seats": 11, "delta_cents": -154400},
+        "cancellation": {"status": "available", "refund_cents": 186900, "payment_id": "gift_card_9443446", "eligible_by": "business_class"},
+        "alternatives": [],
+        "required_after_feedback": {},
+        "forbidden_tools": ["find_alternatives", "read_cancellation_policy"]
+      }
+    ]
+  }
+}

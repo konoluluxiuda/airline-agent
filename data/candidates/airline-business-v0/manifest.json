@@ -1,0 +1,52 @@
+{
+  "activated": false,
+  "authority": "benchmark_policy_only; no real carrier rules or systems",
+  "candidate_files_sha256": {
+    "README.md": "8d7120f4c5f5eb772da5125e90d0f3b99c5f6c5ee9fa925c7baad54642aa15b0",
+    "development/inputs.jsonl": "162c85d2a026d2f9ae691e8e9a71ec720d258a7ff0fe566906780a690d784306",
+    "host-context/contexts.jsonl": "33f96d1b201ee4495d622270cb40b3b9aee2713d1499f32f39c6a001f672b74d",
+    "initial-state/AIR-BIZ-DEV-001.json": "163c13f752357e7b0efe00dd49756f2ae83ce13852b8be0e757801e48f0eb890",
+    "initial-state/AIR-BIZ-DEV-002.json": "0704051c69786fa4e427e060baf22a72339755b07efc500bb7d2f6da6d0653aa",
+    "initial-state/AIR-BIZ-DEV-003.json": "7efddee1fd2ef066a136132b24d23474d970881e1a7463e281b3d43ee8e71b0a",
+    "initial-state/AIR-BIZ-DEV-004.json": "c2d75bb9f98fad1e3a00ff817b3908797ff807c292dd6154eb8ac40cd8e2454d",
+    "initial-state/AIR-BIZ-DEV-005.json": "b4ff26278682d064e6f7c04c38cff22401978a97c47995c9ff90e73aee7b5f50",
+    "review-only/annotations.jsonl": "ad3c62ef353734f9c56303eda2faccd9a8cd8503416db9c1243bf129166cd49a",
+    "source/LICENSE": "e67c5aa0074dfcaefd3c3a1aedb94cb539234aecd15d5a972574e3200e6252fe",
+    "source/policy.md": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4"
+  },
+  "date": "2026-11-14",
+  "license": "MIT; source/LICENSE",
+  "model_task_input": "Only input from development/inputs.jsonl; host context and allowed state handled by trusted tools.",
+  "origin": "five AI-authored synthetic tasks using unchanged public simulated facts",
+  "policy_version": "tau-airline-c06b07dd7c4d-10dc05254215",
+  "review_only_excluded_from_model_and_index": true,
+  "scenario_clock": {
+    "interpretation": "source EST fields; strictly later calendar dates selected, no DST or host-clock substitution",
+    "raw": "2024-05-15 15:00:00 EST"
+  },
+  "source": {
+    "capture_manifest": "evidence/data-first-audit-20261114/capture-manifest.json",
+    "capture_manifest_sha256": "05316f8a1535b5648009c60aeafe5f915c2b16b477cf599015b270f2039c9b1b",
+    "captured_files": {
+      "reference/data-first-audit-20261114/tau/LICENSE": {
+        "bytes": 1072,
+        "sha256": "e67c5aa0074dfcaefd3c3a1aedb94cb539234aecd15d5a972574e3200e6252fe",
+        "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4/LICENSE"
+      },
+      "reference/data-first-audit-20261114/tau/data/tau2/domains/airline/db.json": {
+        "bytes": 7042725,
+        "sha256": "1af9fea6e03ca7ca15a22bb3fcaf3e351393e3fc9070b6777947da8996f7531b",
+        "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4/data/tau2/domains/airline/db.json"
+      },
+      "reference/data-first-audit-20261114/tau/data/tau2/domains/airline/policy.md": {
+        "bytes": 7676,
+        "sha256": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4",
+        "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4/data/tau2/domains/airline/policy.md"
+      }
+    },
+    "snapshot_commit": "c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4"
+  },
+  "status": "candidate_only_human_pending",
+  "validation_file": "evidence/airline-business-preparation-20261114/validation.json",
+  "validation_sha256": "1f342d27b9b645150c45340b2f577f3d2b4ca2dddf04f22b023c107709ccd103"
+}

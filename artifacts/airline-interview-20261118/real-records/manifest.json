@@ -1,0 +1,35 @@
+{
+  "asset_sha256": {
+    "LICENSE.tau2-bench": "e67c5aa0074dfcaefd3c3a1aedb94cb539234aecd15d5a972574e3200e6252fe",
+    "README.txt": "d50a5272ad0ce07bd796ce4541852198b6151fc341c2da8049c69513a570b6b6",
+    "index.html": "1c4cb5870552f0c7dafdad9af2409f0da15fe55b3a915b7db640d21e97414939",
+    "records.json": "fb67e41569ec5de5eda116eac34df3311e0cb960d49e9d76df87335731cab461"
+  },
+  "authenticity_scope": "local consistency, not a provider signature",
+  "contains_runtime_credentials_or_raw_traces": false,
+  "mode": "read_only_historical_records",
+  "provider_calls_by_export": 0,
+  "schema_version": 1,
+  "source_commit": "c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4",
+  "source_sha256": {
+    "evidence/airline-a5-live-20261116/business-before.json": "831f4f41b33bd191e8afc71a1f5b36c20a0c212d33b3a1d22cd73c6c9c08ebe3",
+    "evidence/airline-a5-live-20261116/report.json": "7e8a259538f24c57134b5b1166128d623232a67ea08066b504d364bd4f8651f7",
+    "evidence/airline-a5-protocol-20261116/PROTO-001-result.json": "940859ed530ba52a6ebc737b506f99a5be214eda7b92332c5ba0d3f18817b100",
+    "evidence/airline-a5-protocol-20261116/PROTO-002-request.json": "94011fb595436ec8115285e72d268feeab97b101ac114c631c238fc6cd15e1cc",
+    "evidence/airline-a5-protocol-20261116/PROTO-002-result.json": "af3f02f15ff4b816026575c124902d6620030e80880765ff12595aeaba360bc8",
+    "evidence/airline-a5-protocol-20261116/plan.json": "1747eb9911c5e7ecd904e91f1325547d8a361440889ff35e8ed531661b232224",
+    "evidence/airline-a5-protocol-20261116/report.json": "5bef919504a383ec4a5cafa0b6c24be7ef69b8901e464e8b73ebfe7a52ca6e27",
+    "evidence/airline-a7-clarification-20261116/CLARIFY-001-request.json": "b48dad119b524876d4bdc0f0d9082d844d371b4c7c9f949cb05dbf99439e4d21",
+    "evidence/airline-a7-clarification-20261116/CLARIFY-001-result.json": "630b6c9abe2fc65d82e5c9070426f75ae5dbf9d15aa519a60b547c6c99178ea0",
+    "evidence/airline-a7-clarification-20261116/plan.json": "4ed9efc36fa607f36ff7e03fd2626b8dc9a3857327f3a6e4c1459c798e8fdf81",
+    "evidence/airline-a7-clarification-20261116/postflight-check.json": "086ee7827d3322ed13a5ad8685ab354f91007a69edb85f2e9fde8dc7454b63c2",
+    "evidence/airline-a7-clarification-20261116/report.json": "2e27ff759be6ebf4d0b7c57ccae224650e04ddbef7518a8f07421eef96593fb3",
+    "evidence/airline-a7-clarification-offline-20261116/full-airline-tests.log": "eef42710011965b81d1c42721dfeddb7264dd62a41bb693804703aae95061903",
+    "reference/data-first-audit-20261114/tau/LICENSE": "e67c5aa0074dfcaefd3c3a1aedb94cb539234aecd15d5a972574e3200e6252fe",
+    "reference/data-first-audit-20261114/tau/data/tau2/domains/airline/db.json": "1af9fea6e03ca7ca15a22bb3fcaf3e351393e3fc9070b6777947da8996f7531b",
+    "reference/data-first-audit-20261114/tau/data/tau2/domains/airline/policy.md": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4",
+    "scripts/airline_delivery.py": "a6061cc6c13a6ea496a71f57f9260c6491cf4fb5738f79ace4c2ac18e3f0fc76",
+    "src/support_workbench/airline_delivery.py": "11fa48120b2fcfb3eb25f75a3c4f690e00cd1e33703c8400a744ef1bed295754",
+    "src/support_workbench/airline_delivery_view.html": "ec9154d3a1fcbddc77c7057690f2cd6b7fc63dc2e2deda7809fb185d28758cf7"
+  }
+}

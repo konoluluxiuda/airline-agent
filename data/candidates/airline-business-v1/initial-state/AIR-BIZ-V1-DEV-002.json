@@ -1,0 +1,97 @@
+{
+  "case_id": "AIR-BIZ-V1-DEV-002",
+  "owner_restricted_visible_state": {
+    "flight_instances": [
+      {
+        "available_seats": {
+          "basic_economy": 19,
+          "business": 12,
+          "economy": 15
+        },
+        "date": "2024-05-19",
+        "destination": "PHL",
+        "flight_number": "HAT158",
+        "origin": "DEN",
+        "prices": {
+          "basic_economy": 58,
+          "business": 414,
+          "economy": 122
+        },
+        "scheduled_arrival_time_est": "09:30:00",
+        "scheduled_departure_time_est": "06:00:00",
+        "status": "available"
+      },
+      {
+        "available_seats": {
+          "basic_economy": 20,
+          "business": 10,
+          "economy": 9
+        },
+        "date": "2024-05-17",
+        "destination": "PHL",
+        "flight_number": "HAT080",
+        "origin": "DEN",
+        "prices": {
+          "basic_economy": 81,
+          "business": 378,
+          "economy": 134
+        },
+        "scheduled_arrival_time_est": "10:30:00",
+        "scheduled_departure_time_est": "07:00:00",
+        "status": "available"
+      }
+    ],
+    "payment_methods": {
+      "certificate_4765255": {
+        "amount": 250.0,
+        "id": "certificate_4765255",
+        "source": "certificate"
+      },
+      "gift_card_8608365": {
+        "amount": 68.0,
+        "id": "gift_card_8608365",
+        "source": "gift_card"
+      }
+    },
+    "selected_reservation": {
+      "cabin": "economy",
+      "created_at": "2024-05-02T23:58:45",
+      "destination": "PHL",
+      "flight_type": "one_way",
+      "flights": [
+        {
+          "date": "2024-05-19",
+          "destination": "PHL",
+          "flight_number": "HAT158",
+          "origin": "DEN",
+          "price": 139
+        }
+      ],
+      "insurance": "no",
+      "nonfree_baggages": 0,
+      "origin": "DEN",
+      "passengers": [
+        {
+          "dob": "1969-01-18",
+          "first_name": "Chen",
+          "last_name": "Taylor"
+        },
+        {
+          "dob": "1983-08-07",
+          "first_name": "Yusuf",
+          "last_name": "Taylor"
+        }
+      ],
+      "payment_history": [
+        {
+          "amount": 278,
+          "payment_id": "gift_card_8608365"
+        }
+      ],
+      "reservation_id": "3JMYP3",
+      "total_baggages": 1,
+      "user_id": "chen_taylor_3219"
+    },
+    "user_id": "chen_taylor_3219"
+  }
+}

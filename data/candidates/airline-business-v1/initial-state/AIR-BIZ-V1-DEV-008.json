@@ -1,0 +1,102 @@
+{
+  "case_id": "AIR-BIZ-V1-DEV-008",
+  "owner_restricted_visible_state": {
+    "flight_instances": [
+      {
+        "available_seats": {
+          "basic_economy": 3,
+          "business": 17,
+          "economy": 16
+        },
+        "date": "2024-05-26",
+        "destination": "BOS",
+        "flight_number": "HAT194",
+        "origin": "SEA",
+        "prices": {
+          "basic_economy": 94,
+          "business": 330,
+          "economy": 162
+        },
+        "scheduled_arrival_time_est": "01:30:00+1",
+        "scheduled_departure_time_est": "20:00:00",
+        "status": "available"
+      },
+      {
+        "available_seats": {
+          "basic_economy": 16,
+          "business": 0,
+          "economy": 13
+        },
+        "date": "2024-05-16",
+        "destination": "BOS",
+        "flight_number": "HAT253",
+        "origin": "SEA",
+        "prices": {
+          "basic_economy": 72,
+          "business": 316,
+          "economy": 198
+        },
+        "scheduled_arrival_time_est": "01:30:00+1",
+        "scheduled_departure_time_est": "20:00:00",
+        "status": "available"
+      }
+    ],
+    "payment_methods": {
+      "certificate_4639803": {
+        "amount": 150.0,
+        "id": "certificate_4639803",
+        "source": "certificate"
+      },
+      "gift_card_8266587": {
+        "amount": 179.0,
+        "id": "gift_card_8266587",
+        "source": "gift_card"
+      },
+      "gift_card_9433216": {
+        "amount": 24.0,
+        "id": "gift_card_9433216",
+        "source": "gift_card"
+      }
+    },
+    "selected_reservation": {
+      "cabin": "economy",
+      "created_at": "2024-05-14T19:34:44",
+      "destination": "BOS",
+      "flight_type": "one_way",
+      "flights": [
+        {
+          "date": "2024-05-26",
+          "destination": "BOS",
+          "flight_number": "HAT194",
+          "origin": "SEA",
+          "price": 175
+        }
+      ],
+      "insurance": "yes",
+      "nonfree_baggages": 0,
+      "origin": "SEA",
+      "passengers": [
+        {
+          "dob": "1956-04-24",
+          "first_name": "Mohamed",
+          "last_name": "Ahmed"
+        },
+        {
+          "dob": "1964-08-17",
+          "first_name": "Liam",
+          "last_name": "Muller"
+        }
+      ],
+      "payment_history": [
+        {
+          "amount": 410,
+          "payment_id": "gift_card_8266587"
+        }
+      ],
+      "reservation_id": "4N6DW4",
+      "total_baggages": 1,
+      "user_id": "mohamed_ahmed_6263"
+    },
+    "user_id": "mohamed_ahmed_6263"
+  }
+}

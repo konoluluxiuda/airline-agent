@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "freeze_date_asia_shanghai": "2026-11-27",
+  "purpose": "independent raw Chinese aftersales input and same-tool diagnostic",
+  "case_count": 8,
+  "user_message_count": 11,
+  "orders": [
+    "4G94T6",
+    "4WSQIE",
+    "6ZQNOS",
+    "JEPRZB"
+  ],
+  "directed_routes": [
+    [
+      "EWR",
+      "MSP"
+    ],
+    [
+      "LAX",
+      "SFO"
+    ],
+    [
+      "MCO",
+      "PHX"
+    ],
+    [
+      "PHX",
+      "DTW"
+    ]
+  ],
+  "isolation": {
+    "prior_order_count": 20,
+    "prior_owner_count": 20,
+    "prior_directed_route_count": 19,
+    "overlapping_orders": [],
+    "overlapping_owners": [],
+    "overlapping_directed_routes": [],
+    "explicit_inventory_mutations": 1
+  },
+  "scenario_clock": "2024-05-15T15:00:00",
+  "source_provenance": {
+    "db": {
+      "path": "reference/data-first-audit-20261114/tau/data/tau2/domains/airline/db.json",
+      "sha256": "1af9fea6e03ca7ca15a22bb3fcaf3e351393e3fc9070b6777947da8996f7531b",
+      "bytes": 7042725,
+      "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4/data/tau2/domains/airline/db.json"
+    },
+    "policy": {
+      "path": "reference/data-first-audit-20261114/tau/data/tau2/domains/airline/policy.md",
+      "sha256": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4",
+      "bytes": 7676,
+      "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4/data/tau2/domains/airline/policy.md"
+    },
+    "license": {
+      "path": "reference/data-first-audit-20261114/tau/LICENSE",
+      "sha256": "e67c5aa0074dfcaefd3c3a1aedb94cb539234aecd15d5a972574e3200e6252fe",
+      "bytes": 1072,
+      "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4/LICENSE"
+    }
+  },
+  "frozen_files": {
+    "inputs.json": "8be80878d08544e953157b75c864954c357b2c397969ee36f2a9263ff0c4fec4",
+    "review-labels.json": "c49fd779f6efd20279c880d7a938e22deeebbb8e839e97051627164a79e5661a",
+    "README.md": "c482a3d71b654f9e8019494aca70717dbf0143ed90fe1649657bd0ddd579cf31"
+  },
+  "prior_case_sources_sha256": {
+    "experiments/airline_business/aftersales_pair_cases.json": "f91dbac705ed4fa1281e63c28f155255654d379449c356981da8f87211471619",
+    "experiments/airline_business/aftersales_holdout_cases.json": "cd725ae97a4d744d742085eb45ba402f1a6dd37052ca5a5e6c05f01fac696de6",
+    "experiments/airline_business/aftersales_protocol_v2_holdout.json": "0da9c7b2fbbdcc75958202da33f30e8555a4eefe551a6568ed66d8ec729c2a4c",
+    "data/candidates/airline-business-v0/host-context/contexts.jsonl": "33f96d1b201ee4495d622270cb40b3b9aee2713d1499f32f39c6a001f672b74d",
+    "data/candidates/airline-business-v1/host-context/contexts.jsonl": "008dd68eb7833fad8eeec8b608a20eb697236119ff9909b772f58a176640d1d1"
+  },
+  "label_check_source_sha256": {
+    "experiments/airline_business/run_aftersales_pair.py": "fdc1de0e810f1cb765d31a514d1af9f89239fb901a2e9b00df9413aa5fff96dd",
+    "scripts/airline_aftersales.py": "97618290aca3e6f2cf29100415343334f7318b82a6608a68eaf778c5af524d43",
+    "scripts/airline_aftersales_agent.py": "a840b95fe23578d03db111c3378c8a79a1e9de60078ed168322bb8d2196af1da",
+    "src/support_workbench/airline/cancellation.py": "12dc29ac67b8e23d6848964515882561be559599705683ed3a48f4d22f5d337c",
+    "src/support_workbench/airline/service.py": "b9a95b64d4871581910f84bd71ab7955396989ad882e1de2e8167983f9a5a6ee"
+  },
+  "label_check": {
+    "method": "same-tool deterministic comparison on label fields, with protected state checked after each result",
+    "matching_turns": 11,
+    "real_provider_calls": 0
+  },
+  "browser_raw_message_evaluation": "not_run",
+  "real_agent_evaluation": "not_run",
+  "human_review": "pending"
+}
