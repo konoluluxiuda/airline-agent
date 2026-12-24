@@ -105,8 +105,10 @@ def main(argv=None):
 
         from support_workbench.airline.repository import SQLiteRepository
         from support_workbench.airline.service import AirlineService
-        from support_workbench.airline.agent_runtime import AgentController
+        from support_workbench.airline.context_runtime import BudgetedAgentController, mount_session_routes
         from support_workbench.airline.api import create_app
+        from support_workbench.airline.context_budget import ContextBudgetManager
+        from support_workbench.airline.session_hub import SessionHub
         import uvicorn
 
         repo = SQLiteRepository(state.path / 'airline.sqlite3')
@@ -114,8 +116,10 @@ def main(argv=None):
         service = AirlineService(repo, workspace=state.workspace)
         store = AgentStore(state.path / AGENT_DB)
         recovered = store.recover(state.workspace)
-        controller = AgentController(service, store, policy_index=index)
+        controller = BudgetedAgentController(
+            service, store, policy_index=index, context_manager=ContextBudgetManager())
         app = create_app(service, state.token_hashes, agent=controller)
+        mount_session_routes(app, session_hub=SessionHub(state.path / 'airline-sessions.sqlite3', service))
         print(json.dumps({'status': 'starting', 'runtime_mode': 'langchain-langgraph-rag-fixture',
                           'url': 'http://127.0.0.1:' + str(args.port), 'state': str(state.path),
                           'recovered_runs': recovered['recovered'], 'real_model_configured': False}), flush=True)
