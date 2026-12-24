@@ -4,3 +4,16 @@
 .agent-panel{margin-top:22px;border-top:3px solid #678d80}.agent-disclosure{background:#edf5f1;border-left:3px solid #678d80;padding:12px 15px;font-size:13px}.agent-help{margin:10px 0 18px;font-size:13px}.agent-help summary{font-family:inherit;font-size:13px}.agent-help code{overflow-wrap:anywhere}.agent-actions{display:flex;gap:10px;flex-wrap:wrap}.agent-summary{border-top:1px solid #dfe8ee;margin-top:16px;padding-top:10px;font-size:13px}.agent-summary p{margin:6px 0;overflow-wrap:anywhere}.agent-budget{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.budget-item{border:1px solid #dce6e9;border-radius:7px;padding:10px;font-size:12px;color:#566e7d}.budget-item strong{display:block;color:#234a60;font-size:20px}.agent-trace-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.agent-trace-grid h3{font-size:13px;margin:12px 0 8px}.agent-trace{font-size:12px;max-height:280px;overflow:auto}.agent-trace pre{font-family:ui-monospace,monospace;font-size:11px;margin:8px 0}.agent-trace details{margin-top:6px;padding-top:6px}#agentNotice{margin:12px 0 6px;color:#385f68}#agentNotice.error{color:#893d25}@media(max-width:650px){.agent-budget{grid-template-columns:1fr 1fr}.agent-trace-grid{grid-template-columns:1fr}.agent-actions button{white-space:normal}}
 .policy-rag-panel{border-top:1px solid #dce4e9;margin-top:18px;padding-top:14px}.policy-rag-panel h3,#agentPolicyEvidence h3{font-size:15px;margin:12px 0}.policy-record{margin:12px 0;padding:12px;border:1px solid #dce7ed;border-radius:8px;background:#fafcfd}.policy-record summary{font-family:inherit;font-size:13px}.policy-record p,.policy-search-meta p{font-size:12px;margin:6px 0;overflow-wrap:anywhere}.policy-record pre{max-height:320px;overflow:auto}.policy-search-meta{background:#f2f7fa;padding:10px 14px;border-radius:7px}.evidence-list h4{font-size:13px;margin:15px 0 8px}#policyQueryNotice.error{color:#893d25}
 .agent-financial{background:#f6f8fb;border:1px solid #d6e1e9;border-radius:8px;padding:12px 15px;margin:12px 0}.agent-financial p{margin:5px 0;overflow-wrap:anywhere}
+.run-steps{counter-reset:step;list-style:none;margin:16px 0;padding:14px 16px;border:1px solid #d4e4e2;border-radius:10px;background:#f8fbfa;font-size:13px;overflow-wrap:anywhere}
+.run-steps>li{position:relative;margin-left:12px;padding:0 0 16px 25px;border-left:2px solid #c5dcd7}
+.run-steps>li:last-child{border-color:transparent;padding-bottom:0}
+.run-steps>li::before{counter-increment:step;content:counter(step);position:absolute;left:-13px;top:0;width:24px;line-height:24px;text-align:center;border-radius:50%;background:#20645d;color:white;font-weight:600}
+.run-steps>li>strong{display:block;line-height:24px;margin-bottom:3px}
+.run-tool{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;padding:5px 0}
+#agentContextMeter{display:block;width:100%;height:12px;accent-color:#20766c;margin:5px 0}
+#agentContextMeter.trim_tool_outputs{accent-color:#ac6c0a}
+#agentContextMeter.summarize_history,#agentContextMeter.exceeded{accent-color:#ae4226}
+#timelineMode{display:inline-block;background:#e1efec;color:#164f48;padding:4px 9px;border-radius:6px}
+.chat-run-steps{margin:10px 0;padding:10px 12px;font-size:12px;color:#244957}
+.chat-run-steps>li{line-height:20px;padding:0 0 6px 19px}
+.chat-run-steps>li::before{width:18px;line-height:18px;left:-10px;font-size:11px}

@@ -1,7 +1,7 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const demoAccount = $("demoAccount");
+const demoAccount = $("authControls").querySelector?.("select#demoAccount");
 const state = {token: "", session: null, reservation: null, request: null, candidate: null,
   quote: null, busy: false, unknownSubmit: false, submitKeys: new Map(),
   agentCaps: null, agentRun: null, agentEpoch: 0, agentTimer: null,
@@ -125,6 +125,7 @@ function realAgentMode() { return state.agentCaps?.mode === "deepseek"; }
 function agentCanStart() { return agentEnabled() && (!realAgentMode() || state.agentCaps.live_calls_enabled === true); }
 function renderAgentMode() {
   const real = realAgentMode();
+  renderTimelineMode(state.agentRun);
   $("agent-title").textContent = real ? "真实模型 Agent · 受限工具" : "替身 Agent 工程验证";
   $("agentDisclosure").textContent = real
     ? "本实例配置 DeepSeek · deepseek-flash 真实模型。" + (state.agentCaps.live_calls_enabled === true
@@ -258,6 +259,7 @@ function clearAgentRun() {
   $("lookupAgentRunId").value = ""; $("agentStartKey").textContent = "尚未分配";
   $("agentState").textContent = agentEnabled() ? "尚无运行" : "未启用";
   $("agentSummary").textContent = "尚无运行。";
+  renderTimeline(null);
   $("agentEvents").textContent = "尚无事件。"; $("agentDispatches").textContent = "尚无调用。";
   clear("agentPolicyEvidence");
   clear("agentBudget");
@@ -303,6 +305,91 @@ async function loadAgentCapabilities() {
   }
   $("agentState").textContent = agentEnabled() ? "尚无运行" : "未启用";
 }
+function renderTimelineMode(record) {
+  const budget = record?.provider_budget || state.agentCaps?.provider_budget;
+  $("timelineMode").textContent = realAgentMode()
+    ? `DeepSeek · 实例待结算预占 ${providerMoney(budget?.unresolved_reserved_microusd)} · 已结算估算 ${providerMoney(budget?.settled_estimate_microusd)}`
+    : state.agentCaps?.mode === "fixture" ? "Fixture 本地替身 · 0 外部模型调用 · $0.00" : "等待识别运行模式。";
+}
+
+function toolSummary(result, dispatch) {
+  const data = result?.data;
+  if (result?.reason) return result.reason;
+  if (data?.quote_id) return `方案 ${data.quote_id} · 差额 ${money(data.proposal?.delta_cents)}`;
+  if (data?.reservation_id) return `订单 ${data.reservation_id} · ${data.origin} → ${data.destination}`;
+  if (data?.hits) return `命中 ${data.hits.length} 条政策依据`;
+  if (data?.items) return `${data.items.length} 个候选`;
+  if (data?.evidence?.evidence_id) return data.evidence.evidence_id;
+  if (result?.artifact_ref) return "长结果已外置";
+  return dispatch?.result_bytes != null ? `返回 ${dispatch.result_bytes} B` : "等待反馈详情";
+}
+
+function renderContextMeter(record, transcript, tools) {
+  const meter = $("agentContextMeter"), box = $("timelineBudget");
+  const stats = record?.context_telemetry;
+  meter.value = 0;
+  meter.className = "";
+  if (!stats && !transcript.length) {
+    box.textContent = "等待上下文数据。";
+    return;
+  }
+  // Older hosts persist the final answer too. Exclude it from the input estimate.
+  const input = transcript.at(-1)?.role === "assistant" ? transcript.slice(0, -1) : transcript;
+  const used = stats?.effective_bytes ?? new TextEncoder().encode(JSON.stringify(input)).length;
+  const level = stats?.watermark || (used > 120000 ? "exceeded" : used > 108000 ? "summarize_history"
+    : used >= 96000 ? "trim_tool_outputs" : "normal");
+  const labels = {normal: "正常 <80%", trim_tool_outputs: "工具裁剪 80%~90%",
+    summarize_history: "历史摘要 >90%", exceeded: "超限 · 已阻断"};
+  meter.value = used;
+  meter.className = level;
+  const quotes = new Set(), evidence = new Set();
+  const retained = stats?.preserved_ids ? new Set(stats.preserved_ids) : null;
+  function collect(value) {
+    if (!value || typeof value !== "object") return;
+    for (const [key, item] of Object.entries(value)) {
+      if (key === "quote_id" && item && (!retained || retained.has(item))) quotes.add(item);
+      if (key === "evidence_id" && item && (!retained || retained.has(item))) evidence.add(item);
+      if (key === "evidence_ids" && Array.isArray(item)) {
+        for (const id of item) if (!retained || retained.has(id)) evidence.add(id);
+      }
+      collect(item);
+    }
+  }
+  tools.forEach(tool => collect(tool.content));
+  const counts = !tools.length && retained?.size ? "等待明细" : `报价 ${quotes.size} · 依据 ${evidence.size}`;
+  box.textContent = `${stats ? "" : "估算 "}${used} B / 120 KB · ${(used / 1200).toFixed(1)}% · `
+    + `${stats ? "原始水位" : "估算水位"} ${labels[level] || "未知"} · 保留 ${counts}`;
+}
+
+function renderTimeline(record) {
+  const saved = state.request;
+  $("timelineRequest").textContent = record && saved
+    ? `${saved.reservation_id} · 修订 ${record.revision} · ${saved.text || "未填写文字需求"}` : "等待载入运行。";
+  const transcript = record?.transcript || [];
+  const tools = transcript.filter(item => item.role === "tool");
+  const steps = record?.timeline?.length ? record.timeline : record?.dispatches || [];
+  const dispatches = steps.filter(item => item.kind === "tool");
+  const track = $("timelineTools");
+  track.replaceChildren();
+  const labels = {ok: "成功", completed: "已返回", reserved_unknown: "待核实", empty: "无结果", unavailable: "不可用"};
+  const count = Math.max(tools.length, dispatches.length);
+  if (!count) track.textContent = "尚无调用。";
+  for (let i = 0; i < count; i++) {
+    const tool = tools[i], result = tool?.content, dispatch = dispatches[i];
+    const status = result?.status || dispatch?.state;
+    const row = node("div", undefined, "run-tool");
+    row.append(node("code", tool?.name || result?.tool || `工具 ${i + 1}`),
+      node("span", labels[status] || labelStatus(status), "pill"), node("span", toolSummary(result, dispatch)));
+    track.append(row);
+  }
+  renderContextMeter(record, transcript, tools);
+  const outcome = $("timelineOutcome");
+  if (!record) outcome.textContent = "尚无结论。";
+  else if (record.state === "proposal_ready") outcome.textContent = `方案 ${record.action?.quote_id || ""} 已准备，请核对报价并确认。尚未办理。`;
+  else outcome.textContent = [$("agentState").textContent, record.action?.message].filter(Boolean).join(" · ");
+  renderTimelineMode(record);
+}
+
 function renderAgentRun(runData) {
   state.agentRun = runData; state.agentWriteUnknown = false;
   const blocked = runData.delivery_blocked === true || runData.policy_stale === true;
@@ -310,6 +397,7 @@ function renderAgentRun(runData) {
   const labels = {running: "运行中", proposal_ready: "方案就绪", needs_info: "需要补充", completed: "已结束",
     failed: "失败", limit: "预算或时限停止", cancelled: "已取消", unknown: "结果未知"};
   $("agentState").textContent = blocked ? "交付阻断" : labels[runData.state] || "状态待核对";
+  renderTimeline(blocked || runData.stale ? null : runData);
   clear("agentSummary"); const box = $("agentSummary");
   line("运行 ID", runData.run_id, box); line("申请 / 修订", `${runData.request_id} / ${runData.revision}`, box);
   // Real-model prose can contradict the host quote. Show the structured quote
@@ -390,7 +478,7 @@ function scheduleAgentPoll(context) {
       if (error.status === 401) invalidateIdentity();
       agentNotice("状态查询已暂停。请按运行 ID 或当前申请恢复；不会自动重新启动。", true); controls();
     }
-  }, 1000);
+  }, 400);
 }
 
 function passengerScope(count, reservation) {

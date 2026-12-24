@@ -90,6 +90,16 @@
       </fieldset>
       <p id="agentNotice" class="small" role="status" aria-live="polite">仅旅客可为当前已保存申请显式启动。页面加载和状态查询不会启动运行。</p>
       <p class="small muted">本次启动标识：<span id="agentStartKey" class="mono">尚未分配</span>。响应未知时先按申请或运行 ID 查询，页面不会自动重发写请求。</p>
+      <ol id="agentTimeline" class="run-steps" aria-label="Agent 执行时间线">
+        <li><strong>已保存需求</strong><div id="timelineRequest">等待载入运行。</div></li>
+        <li><strong>工具调用</strong><div id="timelineTools">尚无调用。</div></li>
+        <li><strong>上下文预算</strong>
+          <progress id="agentContextMeter" aria-label="上下文占用" max="120000" value="0"></progress>
+          <div id="timelineBudget">等待上下文数据。</div>
+        </li>
+        <li><strong>分析结论</strong><div id="timelineOutcome">尚无结论。</div></li>
+        <li><strong>模式与费用</strong><div id="timelineMode">等待识别运行模式。</div></li>
+      </ol>
       <div id="agentSummary" class="agent-summary muted">尚无运行。</div>
       <div id="agentBudget" class="agent-budget"></div>
       <div id="agentPolicyEvidence" class="evidence-list"></div>

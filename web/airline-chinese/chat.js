@@ -990,24 +990,42 @@ function renderAftersalesRunDetails(reply, runRecord, comparison) {
     }
     reply.append(alternatives);
   }
-  const details = disclosure("查看退改分析依据");
-  line("运行 ID", runRecord.run_id, details);
-  const delivery = runRecord.flight_options?.delivery_mode;
-  if (delivery === "fixed_rules") line("决策方式", "固定规则", details);
-  else if (delivery === "fixed_fallback") line("决策方式", "模型中断后由固定规则接续", details);
-  else if (runRecord.provider_mode === "postgres-worker-v2-live") line("决策模型", "DeepSeek", details);
-  else if (runRecord.provider_mode === "postgres-worker-v2-mock") line("决策方式", "本地模型替身", details);
-  if (runRecord.counters) {
-    line("决策次数", runRecord.counters.model_calls, details);
-    line("工具次数", runRecord.counters.tool_calls, details);
-    if (runRecord.counters.routing_calls) line("意图识别次数", runRecord.counters.routing_calls, details);
-  }
+  const steps = node("ol", undefined, "run-steps chat-run-steps");
+  steps.setAttribute("aria-label", "本轮分析步骤");
+  const options = runRecord.flight_options;
+  const fields = runRecord.fields || {};
+  const conditions = [fields.target_date || options?.target_date, fields.flight_number,
+    cabins[fields.cabin || options?.cabin], fields.reason].filter(Boolean);
+  if (conditions.length) steps.append(node("li", "核对条件 · " + conditions.join(" · ")));
   for (const step of runRecord.trace || []) {
     const outcome = step.code ? comparisonUnavailable({code: step.code}) : aftersalesToolStatuses[step.status];
-    const label = aftersalesToolLabels[step.tool];
+    const label = aftersalesToolLabels[step.tool] || step.tool;
     const source = ["fixed_fallback", "fixed_rules"].includes(step.decision_source) ? "固定规则 · " : "";
-    line(source + (label ? `${label}（${step.tool}）` : step.tool), outcome || step.status, details);
+    steps.append(node("li", source + label + " · " + (outcome || step.status || "待核验")));
   }
+  for (const trial of options?.tradeoffs || runRecord.tradeoffs || []) {
+    const budget = trial.dimension === "budget";
+    const change = budget ? "保留时段，调整预算" : "保留预算，推迟起飞";
+    const result = trial.status === "available" && trial.item
+      ? trial.item.flight_number + " · " + (budget ? "超出 " + money(trial.over_budget_cents)
+        : "晚 " + trial.minutes_later + " 分钟") : "无可用航班";
+    steps.append(node("li", change + " · " + result));
+  }
+  const modes = {"postgres-worker-v2-live": "DeepSeek", "postgres-worker-v2-mock": "本地模型替身"};
+  const delivery = options?.delivery_mode;
+  const mode = delivery === "fixed_rules" ? "固定规则" : delivery === "fixed_fallback"
+    ? "模型中断后由固定规则接续" : modes[runRecord.provider_mode] || runRecord.provider_mode || "分析记录";
+  const counts = runRecord.counters;
+  const summary = [mode];
+  if (counts) {
+    summary.push(`决策 ${counts.model_calls ?? "—"} 次`, `工具 ${counts.tool_calls ?? "—"} 次`);
+    if (counts.routing_calls) summary.push(`意图识别 ${counts.routing_calls} 次`);
+  }
+  steps.append(node("li", summary.join(" · ")));
+  reply.append(steps);
+  const details = disclosure("查看退改分析依据");
+  line("运行 ID", runRecord.run_id, details);
+  for (const step of runRecord.trace || []) line(step.tool, step.code || step.status, details);
   reply.append(details);
 }
 
