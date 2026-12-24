@@ -20,7 +20,12 @@ const chatTitle = node("h2", "改签对话");
 chatTitle.id = "chatTitle";
 const newChat = node("button", "新建对话", "secondary");
 newChat.type = "button";
-chatHeading.append(chatTitle, newChat);
+const developerToggle = node("button", "开发者详情", "secondary");
+developerToggle.type = "button";
+developerToggle.setAttribute("aria-expanded", "false");
+const headingActions = node("div", undefined, "agent-actions");
+headingActions.append(developerToggle, newChat);
+chatHeading.append(chatTitle, headingActions);
 const consultationSelect = node("select");
 consultationSelect.id = "consultation-history";
 const consultationLabel = node("label", "已保存会话");
@@ -117,6 +122,19 @@ chatWorkspace.replaceChildren(chatPanel, operatorReviews, handoff);
 const diagnostics = disclosure("运行与政策详情", agentPanel, policyPanel);
 const auditTools = disclosure("验收工具", manualPanel, diagnostics);
 chatWorkspace.after(auditTools);
+let developerVisible = false;
+function showDeveloperDetails(enabled) {
+  developerVisible = enabled && state.session?.role === "traveler";
+  developerToggle.setAttribute("aria-expanded", String(developerVisible));
+  auditTools.hidden = !developerVisible;
+  auditTools.open = diagnostics.open = developerVisible;
+  for (const details of chatLog.querySelectorAll(".analysis-audit")) {
+    details.hidden = !developerVisible;
+    details.open = developerVisible;
+  }
+}
+showDeveloperDetails(false);
+developerToggle.addEventListener("click", () => showDeveloperDetails(!developerVisible));
 document.body.classList.add("chat-workbench");
 document.querySelector(".masthead .badge").textContent = "τ²-Bench 模拟班表 · 2024 年 5 月";
 
@@ -893,7 +911,10 @@ function analysisReply(text, message, pending) {
 
 function renderAftersalesComparison(text, result, comparison, analysis = null, pending = null) {
   const labels = {target_date: "目标出发日期", flight_number: "目标航班号", cabin: "目标舱位"};
-  const reply = analysisReply(text, analysis?.action?.message || "以下为当前订单的模拟试算。选择一个选项后可准备待确认方案。", pending);
+  const cancellationOnly = comparison.cancellationOnly;
+  const message = cancellationOnly ? "以下为当前订单的取消资格试算，尚未退票。"
+    : analysis?.action?.message || "以下为当前订单的模拟试算。选择一个选项后可准备待确认方案。";
+  const reply = analysisReply(text, message, pending);
   comparison.reply = reply;
   const cards = node("div", undefined, "aftersales-options");
   reply.append(cards);
@@ -960,13 +981,14 @@ function renderAftersalesComparison(text, result, comparison, analysis = null, p
       }
     }
   }
-  cards.append(changeCard, cancellationCard);
+  if (!cancellationOnly) cards.append(changeCard);
+  cards.append(cancellationCard);
   if (analysis) renderAftersalesRunDetails(reply, analysis, comparison);
   chatLog.scrollTop = chatLog.scrollHeight;
 }
 
 function renderAftersalesRunDetails(reply, runRecord, comparison) {
-  if (comparison && runRecord.alternatives?.length) {
+  if (comparison && !comparison.cancellationOnly && runRecord.alternatives?.length) {
     const alternatives = disclosure("查看候选航班");
     for (const flight of runRecord.alternatives) {
       const delta = flight.delta_cents;
@@ -995,9 +1017,10 @@ function renderAftersalesRunDetails(reply, runRecord, comparison) {
   const options = runRecord.flight_options;
   const fields = runRecord.fields || {};
   const conditions = [fields.target_date || options?.target_date, fields.flight_number,
-    cabins[fields.cabin || options?.cabin], fields.reason].filter(Boolean);
+    cabins[fields.cabin || options?.cabin], reviewReasons[fields.reason] || fields.reason].filter(Boolean);
   if (conditions.length) steps.append(node("li", "核对条件 · " + conditions.join(" · ")));
   for (const step of runRecord.trace || []) {
+    if (comparison?.cancellationOnly && ["preview_change", "find_alternatives"].includes(step.tool)) continue;
     const outcome = step.code ? comparisonUnavailable({code: step.code}) : aftersalesToolStatuses[step.status];
     const label = aftersalesToolLabels[step.tool] || step.tool;
     const source = ["fixed_fallback", "fixed_rules"].includes(step.decision_source) ? "固定规则 · " : "";
@@ -1021,9 +1044,12 @@ function renderAftersalesRunDetails(reply, runRecord, comparison) {
     summary.push(`决策 ${counts.model_calls ?? "—"} 次`, `工具 ${counts.tool_calls ?? "—"} 次`);
     if (counts.routing_calls) summary.push(`意图识别 ${counts.routing_calls} 次`);
   }
-  steps.append(node("li", summary.join(" · ")));
-  reply.append(steps);
+  if (steps.childElementCount) reply.append(steps);
   const details = disclosure("查看退改分析依据");
+  details.classList.add("analysis-audit");
+  details.hidden = !developerVisible;
+  details.open = developerVisible;
+  details.append(node("p", summary.join(" · ")));
   line("运行 ID", runRecord.run_id, details);
   for (const step of runRecord.trace || []) line(step.tool, step.code || step.status, details);
   reply.append(details);
@@ -1094,14 +1120,19 @@ async function showAftersalesAnalysis(text, record, pending = null) {
   } else if (["invalid_date", "outside_booking_window"].includes(result.change.code)) {
     followup.add("target_date");
   }
+  if (pending?.cancellationOnly) {
+    comparison.cancellationOnly = true;
+    followup.clear();
+    if (result.cancellation.status === "needs_info") followup.add("reason");
+  }
   if (followup.size) {
-    pendingComparison = {params: context, missing: [...followup], reservationId,
+    pendingComparison = {params: context, cancellationOnly: comparison.cancellationOnly, missing: [...followup], reservationId,
       previousTurnKey: record.state === "needs_info" ? record.run_id : null};
   }
   renderAftersalesComparison(text, result, comparison, record, pending);
 }
 
-// Only identifiers survive a reload. Results are read again with the active traveler's permissions.
+// Persist only identifiers and display mode. Reauthorize results on every read.
 function aftersalesStorageKey() {
   const actor = state.session;
   return actor?.role === "traveler" ? `airline-aftersales:${actor.workspace}:${actor.user_id}` : null;
@@ -1112,7 +1143,11 @@ function rememberAnalysis(turnKey, reservationId, mode = "change") {
   if (!key) return;
   try {
     if (turnKey && mode === "schedule") sessionStorage.setItem(key, JSON.stringify({turnKey, mode}));
-    else if (turnKey && reservationId) sessionStorage.setItem(key, JSON.stringify({turnKey, reservationId}));
+    else if (turnKey && reservationId) {
+      const saved = {turnKey, reservationId};
+      if (mode === "cancellation") saved.cancellationOnly = true;
+      sessionStorage.setItem(key, JSON.stringify(saved));
+    }
     else sessionStorage.removeItem(key);
   } catch { /* The manual run lookup also works without session storage. */ }
 }
@@ -1127,9 +1162,9 @@ function forgetAnalysis() {
   rememberAnalysis(null);
 }
 
-function watchAnalysis(turnKey, reservationId) {
+function watchAnalysis(turnKey, reservationId, cancellationOnly = false) {
   stopWatchingAnalysis();
-  pendingAftersalesRun = {turnKey, reservationId, delay: 800, deadline: Date.now() + 90000};
+  pendingAftersalesRun = {turnKey, reservationId, cancellationOnly, delay: 800, deadline: Date.now() + 90000};
   return pendingAftersalesRun;
 }
 
@@ -1171,10 +1206,11 @@ async function startAftersalesRun(text, input, mode = "change") {
     throw agentLocalError("上一轮退改分析仍在等待结果，请先查看本轮进度。");
   }
   const turnKey = crypto.randomUUID();
-  const pending = watchAnalysis(turnKey, reservationId);
+  const pending = watchAnalysis(turnKey, reservationId, mode === "cancellation");
   pending.discovery = input.search_flights === true;
   pending.params = input.text === undefined ? new URLSearchParams(input) : null;
-  pending.previousComparison = input.previous_turn_key ? pendingComparison : null;
+  pending.previousComparison = input.previous_turn_key || (pending.cancellationOnly && pendingComparison?.cancellationOnly)
+    ? pendingComparison : null;
   const previousOffers = flightOffers;
   flightOffers = null;
   pendingComparison = null;
@@ -1202,7 +1238,8 @@ async function startAftersalesRun(text, input, mode = "change") {
       flightOffers = previousOffers;
       if (previousOffers) rememberAnalysis(previousOffers.turnKey, previousOffers.reservationId, previousOffers.mode);
       pendingComparison = pending.previousComparison;
-      if (pendingComparison?.previousTurnKey) rememberAnalysis(pendingComparison.previousTurnKey, reservationId);
+      if (pendingComparison?.previousTurnKey) rememberAnalysis(pendingComparison.previousTurnKey, reservationId,
+        pendingComparison.cancellationOnly ? "cancellation" : "change");
       throw agentLocalError("当前退改分析较多，请稍后再发送。");
     }
     throw error;
@@ -1219,7 +1256,8 @@ async function readAftersalesAnalysis(turnKey, command) {
   if (pendingAftersalesRun && pendingAftersalesRun.turnKey !== turnKey) {
     throw agentLocalError("请先查看当前退改分析，或新建对话后读取其他分析。");
   }
-  const pending = pendingAftersalesRun || watchAnalysis(turnKey, null);
+  const pending = pendingAftersalesRun || watchAnalysis(turnKey, null,
+    lastComparison?.selectionKey === turnKey && lastComparison.cancellationOnly === true);
   if (pending.reading) return;
   clearTimeout(pending.timer);
   pending.reading = true;
@@ -1240,7 +1278,9 @@ async function readAftersalesAnalysis(turnKey, command) {
     if (pending !== pendingAftersalesRun) return;
     const reservationId = record.flight_options?.reservation_id || record.comparison?.reservation_id;
     if (record.flight_options?.mode === "schedule") rememberAnalysis(turnKey, null, "schedule");
-    else if (reservationId === state.reservation?.reservation_id && reservationId) rememberAnalysis(turnKey, reservationId);
+    else if (reservationId === state.reservation?.reservation_id && reservationId) {
+      rememberAnalysis(turnKey, reservationId, pending.cancellationOnly ? "cancellation" : "change");
+    }
     stopWatchingAnalysis();
   } catch (error) {
     if (pending !== pendingAftersalesRun) return;
@@ -1273,7 +1313,7 @@ async function restoreAftersalesAnalysis() {
     forgetAnalysis();
     return;
   }
-  watchAnalysis(saved.turnKey, saved.reservationId);
+  watchAnalysis(saved.turnKey, saved.reservationId, owned && saved.cancellationOnly === true);
   await readAftersalesAnalysis(saved.turnKey, null);
 }
 
@@ -1285,7 +1325,52 @@ recoverAftersales.addEventListener("click", () => run(async () => {
   }
 }));
 
-async function answerAftersalesComparison(text, fromPending = false, shownText = text) {
+function wantsCancellation(text) {
+  // Only explicit single-order requests. Policy questions, negation and comparisons keep their own routing.
+  const intent = text.replace(/[，。！？、,!? ]/g, "");
+  return /^(?:行程有变|个人原因|航司取消航班|改变计划)?(?:请问|请|麻烦)?(?:我想要|我要|我想|我需要|想要|想|能否|可以)?(?:帮我|给我)?(?:取消(?:我的|这个|这笔|当前|这张)?(?:订单|行程|机票|航班|票)|退票|退(?:掉)?这张(?:机)?票|办理退票)(?:吗|可以吗|能退多少|行程有变|个人原因)?$/.test(intent);
+}
+
+async function chooseCancellationOrder(text) {
+  const session = state.session;
+  await refreshChineseOrders();
+  if (session !== state.session || state.reservation) return;
+  const select = $("reservationSelect");
+  const orders = Array.from(select.options).filter(option => option.value);
+  const bubble = analysisReply(text, orders.length ? "请选择要退票的订单，我会先核对取消资格。" : "当前没有可见的本人订单。");
+  const choice = {buttons: []};
+  flightOfferOrderChoice = choice;
+  const actions = node("div", undefined, "agent-actions");
+  for (const option of orders) {
+    const button = node("button", option.textContent, "secondary");
+    button.type = "button";
+    choice.buttons.push(button);
+    button.addEventListener("click", () => {
+      if (choice !== flightOfferOrderChoice || state.session !== session || state.busy || chatText.disabled) return;
+      clearFlightOfferOrderChoice();
+      if (state.reservation || state.request || state.quote || state.unknownSubmit || pendingAftersalesRun) {
+        say("请先核对当前订单或正在处理的申请。", true);
+        return;
+      }
+      run(async () => {
+        forgetAnalysis();
+        resetConversation();
+        clearChineseOrderInputs();
+        select.value = option.value;
+        await loadSelectedReservation(option.value);
+        if (session === state.session && state.reservation?.reservation_id === option.value) {
+          await answerAftersalesComparison(text, false, text, true);
+        }
+      });
+    });
+    actions.append(button);
+  }
+  bubble.append(actions);
+  chatLog.scrollTop = chatLog.scrollHeight;
+}
+
+async function answerAftersalesComparison(text, fromPending = false, shownText = text, cancellationOnly = false) {
+  if (fromPending && pendingComparison?.cancellationOnly) cancellationOnly = true;
   if (!state.reservation) {
     appendChatExchange(text, "请先选择一笔本人订单，我才能比较改签和取消退款。");
     return;
@@ -1301,7 +1386,7 @@ async function answerAftersalesComparison(text, fromPending = false, shownText =
   if (choices.length) params.set("cabin", choices[0]);
   const reason = comparisonReason(text);
   if (reason) params.set("reason", reason);
-  if (aftersalesAgentEnabled()) return startAftersalesRun(shownText, Object.fromEntries(params));
+  if (aftersalesAgentEnabled()) return startAftersalesRun(shownText, Object.fromEntries(params), cancellationOnly ? "cancellation" : "change");
   const reservationId = state.reservation.reservation_id;
   const result = await request(`/reservations/${encodeURIComponent(reservationId)}/aftersales-comparison?${params}`);
   if (result.reservation_version !== state.reservation.version) {
@@ -1309,11 +1394,11 @@ async function answerAftersalesComparison(text, fromPending = false, shownText =
     showReservation(latest);
   }
   const comparison = {reservationId, reservationVersion: result.reservation_version,
-    reason: params.get("reason"), selectionKey: crypto.randomUUID(), reply: null};
+    cancellationOnly, reason: params.get("reason"), selectionKey: crypto.randomUUID(), reply: null};
   lastComparison = comparison;
-  const missing = result.change.status === "needs_info" ? [...result.change.missing] : [];
+  const missing = !cancellationOnly && result.change.status === "needs_info" ? [...result.change.missing] : [];
   if (result.cancellation.status === "needs_info") missing.push("reason");
-  pendingComparison = missing.length ? {params, missing, reservationId} : null;
+  pendingComparison = missing.length ? {params, missing, reservationId, cancellationOnly} : null;
   renderAftersalesComparison(text, result, comparison);
 }
 
@@ -1635,7 +1720,7 @@ renderAgentRun = function (record) {
     }
   }
   const help = {
-    failed: "本轮运行失败。可以在「验收工具」中查看已保存的状态。",
+    failed: "本轮运行失败。打开「开发者详情」可查看已保存的状态。",
     limit: requestBudgetExhausted(record)
       ? "这笔申请的累计 Agent 预算已用完。可以继续查询航班、差额和付款方式。要准备新方案，请新建对话。"
       : "本轮已达到运行预算或时限。当前申请的累计预算已保留。",
@@ -1654,6 +1739,7 @@ renderAgentRun = function (record) {
 const resetChatBusiness = resetBusiness;
 resetBusiness = function () {
   resetChatBusiness();
+  showDeveloperDetails(false);
   consultation = null;
   pendingConsultation = null;
   consultationHistory.open = false;
@@ -1836,7 +1922,8 @@ controls = function () {
   }
   orderGroup.disabled = $("travelerControls").disabled;
   chatPanel.hidden = role === "operator" || role === "viewer";
-  auditTools.hidden = role !== "traveler";
+  developerToggle.hidden = !traveler;
+  auditTools.hidden = !traveler || !developerVisible;
   travelerPanel.hidden = role === "operator" || role === "viewer";
   quotePanel.hidden = role === "viewer";
   travelerReviews.hidden = !review;
@@ -2103,7 +2190,7 @@ chatForm.addEventListener("submit", async (event) => {
     if (readAnalysis) {
       const turnKey = readAnalysis[1] || pendingAftersalesRun?.turnKey;
       if (turnKey) await run(() => readAftersalesAnalysis(turnKey, text));
-      else appendChatExchange(text, "请发送「查看退改分析 运行ID」。运行 ID 可在「查看退改分析依据」中复制。");
+      else appendChatExchange(text, "请发送「查看退改分析 运行ID」。打开「开发者详情」后可在「查看退改分析依据」中复制运行 ID。");
       return;
     }
     const aftersalesReply = /^退改比较补充[:：]\s*(.+)$/s.exec(text);
@@ -2129,6 +2216,14 @@ chatForm.addEventListener("submit", async (event) => {
       await run(() => sendReviewTask(text));
       return;
     }
+  }
+  if (comparisonEnabled() && wantsCancellation(text)) {
+    await run(() => state.reservation ? answerAftersalesComparison(text, false, text, true) : chooseCancellationOrder(text));
+    return;
+  }
+  if (comparisonEnabled() && pendingComparison?.cancellationOnly && comparisonFollowup(text)) {
+    await run(() => answerAftersalesComparison(text, true));
+    return;
   }
   const browsingFares = currentFlightOffers()?.mode === "schedule";
   if (!browsingFares && rawAftersalesEnabled() && asksForAftersalesComparison(text) && !consultationPrompt(text)) {
