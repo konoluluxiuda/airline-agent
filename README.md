@@ -9,6 +9,7 @@
 - **服务端交易一致性**。宿主按当前价格、可用席位和历史票价复核退改报价。旅客显式确认方案摘要，坐席凭幂等键提交，重试可读回原凭据。
 - **PostgreSQL 事务持久队列与故障恢复**。独立 Worker 按租约接管未派发任务，派发结果未知时停止自动重放。竞争提交只产生一张凭据和一条业务账本记录。
 - **票规 PDF 证据检索与成本治理**。固定 Top 3，在同版本内按舱位补回脚注关联的费率行，负例回归零误补。真实 DeepSeek 请求先预占额度，再按用量结算。
+- **三层上下文预算与展开式执行轨迹**。宿主按 `<80% / 80–90% / >90%` 水位线分层管理上下文，始终保留订单版本、`quote_id` 与 `evidence_id` 等不可压缩业务真相，超阈值工具输出外置引用、超 120 KB 硬顶仍 Fail-Closed 熔断，并提供独立 `SessionHub` 统一会话串联。前端默认展开每步工具轨迹与上下文水位条，中文工作台支持单意图取消直通，审计细节收进「开发者详情」开关。
 
 [六分钟演示与验收证据](docs/AIRLINE_INTERVIEW_DELIVERY.md) · [可复制的业务对话](docs/AIRLINE_POSTGRES_USER_MANUAL.md) · [项目实战课](docs/airline-course/README.md)
 
@@ -44,8 +45,9 @@ PDF 咨询由宿主提供确定性检索和原页引用。图中汇总了不同�
 | 旅客确认 | 校验方案摘要与有效期，过期或内容变化时要求重新报价 |
 | 坐席提交 | 校验角色、确认状态及订单版本，同键重试读回原凭据，竞争失败的旧方案被拒绝 |
 | Worker 接管 | 未派发时允许重新领取，已派发且结果未知时保留预占，拒绝迟到回写 |
+| 上下文与会话 | 分层裁剪冗余文本、外置超大工具输出，绝不丢失订单版本/`quote_id`/`evidence_id`；超 120 KB 熔断，会话摘要不具交易授权 |
 
-可沿 [工具协议](src/support_workbench/airline/AGENT_CONTRACT.md) → [业务服务](src/support_workbench/airline/service.py) → [队列实现](src/support_workbench/airline_queue.py) 核对各层职责。
+可沿 [工具协议](src/support_workbench/airline/AGENT_CONTRACT.md) → [上下文预算](src/support_workbench/airline/context_budget.py) → [统一会话](src/support_workbench/airline/session_hub.py) → [业务服务](src/support_workbench/airline/service.py) → [队列实现](src/support_workbench/airline_queue.py) 核对各层职责。
 
 ## 快速开始
 
@@ -90,10 +92,10 @@ reference/framework-review-20261113/framework-packages/langgraph-1.2.10-py3-none
 ```
 
 打开 [http://127.0.0.1:18299/](http://127.0.0.1:18299/)，按终端提示找到本地身份凭据。
-同配置独立临时实例已实测首页 **HTTP 200**，返回 11,387 字节 HTML，标题为「航空客票变更工作台」。
+首页返回 **HTTP 200**（12,109 字节 HTML，标题为「航空客票变更工作台」），内置展开式执行时间线与上下文预算水位条。
 
 - 按 `Ctrl+C` 停止服务。再次使用同一实例时只执行带 `--port` 的启动命令。
-- 此入口使用固定模型替身和本地政策索引，可检查工具循环、政策引用与方案确认。
+- 此入口使用固定模型替身、三层上下文预算器和本地政策索引，可检查工具循环、展开式执行时间线、上下文水位条、政策引用与方案确认。
 - 操作步骤见 [A3 离线手册](docs/AIRLINE_A3_RUNBOOK.md)。完整 PDF 咨询与独立 Worker 演示见方式 C。
 
 ### 方式 B · 全套航空自动化回归
@@ -102,10 +104,10 @@ reference/framework-review-20261113/framework-packages/langgraph-1.2.10-py3-none
 PYTHONPATH=src .venv-airline-agent/bin/python -m unittest discover -s tests -p 'test_airline_*.py' -v
 ```
 
-本地实测 **745/745 通过**，对应 68 个航空测试文件。运行耗时随环境变化。
+本地实测 **756/756 通过**，对应 70 个航空测试文件（新增三层上下文预算器与统一会话层单测）。运行耗时随环境变化。
 
 ```text
-Ran 745 tests in 132.740s
+Ran 756 tests in 105.011s
 
 OK
 ```
@@ -125,8 +127,8 @@ OK
 **建议现场演示一笔两人改签**
 
 1. 旅客输入「5 月 16 日从迈阿密到洛杉矶，两人，经济舱，最晚 15:00 起飞，预算 30 元，帮我选航班。」
-2. 补充「我说的是整单最多补 30 元。」对比 HAT019 退差 24 与 HAT232 补差 28，核对 HAT008 因补差 42 被排除。
-3. 选第一班，指定礼品卡并确认方案。切换至「管理人员」提交，再回到旅客页查凭据与余额。
+2. 补充「我说的是整单最多补 30 元。」对比 HAT019 退差 24 与 HAT232 补差 28，核对 HAT008 因补差 42 被排除；也可单说「我要取消订单」直通取消退款评估。
+3. 选第一班，指定礼品卡并确认方案；切换至「管理人员」提交，再回到旅客页查凭据与余额。需要查看运行 ID、预算与审计记录时，点右上角「开发者详情」展开。
 
 [操作手册与预期结果](docs/AIRLINE_POSTGRES_USER_MANUAL.md) · [面试演示顺序](docs/AIRLINE_INTERVIEW_DELIVERY.md)
 
@@ -134,7 +136,7 @@ OK
 
 | 验证项 | 实测结果 | 可核验来源 |
 |---|---|---|
-| 航空自动化回归 | 68 个测试文件，**745 项单测全绿**，本地用时 132.740 s | [测试目录](tests/) 与方式 B 的运行记录 |
+| 航空自动化回归 | 70 个测试文件，**756 项单测全绿**，本地用时 105.011 s | [测试目录](tests/) 与方式 B 的运行记录 |
 | PDF 脚注召回 | 可答轮次证据齐全率 **20/29（68.97%）→ 29/29（100%）**，补回 9 条正确费率行 | [交付汇总](docs/AIRLINE_INTERVIEW_DELIVERY.md) · [分题集结果](docs/AIRLINE_PDF_FOOTNOTE_EVALUATION.md) |
 | 检索负例与稳定性 | 缺条件、错版本、范围外及无答案场景误补 **0 次**，16 个既有基准排序与分数精确复验通过 | [脚注评测](docs/AIRLINE_PDF_FOOTNOTE_EVALUATION.md) · [Top 3 实现](experiments/airline_rag/pdf_policy_context.py) |
 | PG 混合并发 | 2 个 Worker，最多 12 个并发客户端，与 MinerU 并行，**4.33 s 完成 26 个流程，约 6.01 流程/s** | [混合流量验收](docs/AIRLINE_POSTGRES_MIXED_ACCEPTANCE.md) |
@@ -162,7 +164,7 @@ OK
 
 ### 按岗位阅读
 
-- **AI Agent 应用开发** · [退改 Agent 设计](docs/AIRLINE_AFTERSALES_AGENT.md) · [LangGraph 工具循环](src/support_workbench/airline/aftersales_graph.py)
+- **AI Agent 应用开发** · [退改 Agent 设计](docs/AIRLINE_AFTERSALES_AGENT.md) · [LangGraph 工具循环](src/support_workbench/airline/aftersales_graph.py) · [三层上下文预算器](src/support_workbench/airline/context_budget.py) · [统一会话层](src/support_workbench/airline/session_hub.py)
 - **Forward Deployed Engineer** · [业务交付范围](docs/AIRLINE_PROJECT_SCOPE.md) · [操作与验收手册](docs/AIRLINE_POSTGRES_USER_MANUAL.md)
 - **Python 后端** · [系统架构](docs/AIRLINE_ARCHITECTURE.md) · [交易契约](src/support_workbench/airline/CONTRACT.md) · [持久队列](docs/AIRLINE_A9_QUEUE.md)
 - **AI 模型评测与测试** · [检索契约](src/support_workbench/airline/RAG_CONTRACT.md) · [PDF 评测入口](experiments/airline_rag/run_pdf_policy_holdout.py) · [真实模型失败与修复](docs/AIRLINE_AFTERSALES_LIVE_REMAINING.md)
@@ -174,7 +176,7 @@ OK
 
 ## 已知边界与说明
 
-- 内部 Python 包名沿用 `support_workbench`，保持已有导入路径与 745 项航空测试稳定。
+- 内部 Python 包名沿用 `support_workbench`，保持已有导入路径与 756 项航空测试稳定。
 - HAT 班表、旅客订单和钱包使用公开基准快照与模拟数据。项目不含私有密钥或真实客户数据。
 - 真实模型调用可能产生费用。改签、退款与余额变化只作用于演示实例，不连接真实航司或支付系统。
 - PostgreSQL 故障回放覆盖单机独立进程。跨主机接管、生产容量与未见题泛化仍需单独验证。
